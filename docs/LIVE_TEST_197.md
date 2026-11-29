@@ -146,3 +146,23 @@ Geprüfte Primärquellen:
 - [HA Recorder 2026.11.3](https://github.com/home-assistant/core/blob/2026.11.3/homeassistant/components/recorder/core.py)
 - [MariaDB-App 4.0.0: Benutzer und Rechte](https://github.com/home-assistant/app-mariadb/blob/4.0.0/mariadb/rootfs/etc/s6-overlay/s6-rc.d/mariadb-post/run)
 - [Supervisor: Optionen und App-Neustart](https://contributors.home-assistant.io/apps/supervisor-api/apps/)
+
+## Gesicherter Übergabestand auf Nutzerwunsch
+
+Der Nutzer beendet die Sitzung; Teststand auf .197 ausdrücklich stehen lassen.
+
+- Installiert und laufend bleibt 0.1.1 mit reparierter Anmeldung und eingelesenen
+  Echtdaten. Beide Löschfreigaben aus, keine Löschintegration.
+- 0.1.2 ist lokal getestet, als ZIP gesichert und mit vier geänderten Dateien in
+  Z:/ugso_mariadb_hygiene vorbereitet, aber nicht installiert oder gestartet.
+  Keine Update-/Neuaufbauaktion ausführen, bevor der Nutzer fortsetzen möchte.
+- ZIP: M:/backups/UGSo-mariadb-hygiene-manager-0.1.2-local-test.zip.
+- Vorherige bereitgestellte App-Dateien zusätzlich gesichert unter
+  M:/backups/UGSo-mariadb-hygiene-0.1.1-staged-before-0.1.2.zip.
+- Git-Bundle vor der Korrektur:
+  M:/backups/UGSo-mariadb-hygiene-manager-before-connection-fix-20261129.bundle.
+- Fortsetzung: 0.1.2 nach Freigabe aktualisieren; Haupt- und Attribut-Analyse
+  einschließlich Struktursnapshot auf .197 prüfen. Danach EN/FR-/Kontrastmängel.
+  Bestehende Anmeldedaten nicht erneut aus maskierten Browserfeldern übernehmen.
+- Nichts veröffentlicht. Lokaler MariaDB-Testserver ist beendet; keine künstlichen
+  lokalen Testdatenbanken zurückgeblieben. Alle HA-Backups erhalten.
