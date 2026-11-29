@@ -7,6 +7,8 @@ import sys
 import tempfile
 import time
 import unittest
+from datetime import datetime
+from decimal import Decimal
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,6 +27,14 @@ spec.loader.exec_module(kern)
 
 
 class SQLTests(unittest.TestCase):
+    def test_recorder_datetime_snapshot_is_json_serializable(self):
+        cursor = unittest.mock.Mock()
+        cursor.fetchone.side_effect = [(53, datetime(2026,11,29,12,34,56,123456), Decimal('33.25')), None]
+        rows = datenbank.StreamErgebnis(cursor).fetchall()
+        self.assertEqual(rows, [(53, '2026-11-29 12:34:56.123456', 33.25)])
+        self.assertEqual(json.loads(json.dumps({'schema': rows}))['schema'][0][1],
+                         '2026-11-29 12:34:56.123456')
+
     def test_integer_bucket_truncates(self):
         self.assertEqual(datenbank.sql_mariadb('SELECT CAST((x + 3600) / ? AS INTEGER)'), 'SELECT TRUNCATE((x + 3600) / %s, 0)')
 
@@ -157,6 +167,8 @@ class MariaDBTests(unittest.TestCase):
         self.assertEqual(result['zeilen']['states'],5)
         self.assertTrue(result['datei']['geschaetzt'])
         self.assertIn('states',result['spalten'])
+        self.assertEqual(result['details']['schema'][0][1], '2026-11-29 12:34:56')
+        json.dumps(result)
         db.close()
         self.assertEqual(kompatibilitaet.schema_der_db('mariadb'),53)
         self.assertGreater(datenbank.groesse('mariadb'),0)

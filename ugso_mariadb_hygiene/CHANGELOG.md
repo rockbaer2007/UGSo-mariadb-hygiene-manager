@@ -1,5 +1,11 @@
 # Changelog
 
+## UGSo 0.1.2 – MariaDB-Strukturprüfung
+
+- Native DATETIME-Werte von MariaDB für JSON-Strukturstände als kompatiblen Text zurückgeben.
+- Echte DATETIME-Spalte in den lokalen Recorder-Testdaten ergänzen.
+- Verbindung des Teststands 0.1.1 auf HA 2026.11.3 korrigiert und Schema 53 geprüft; 4.462 Entitäten lesend ausgewertet. Keine Löschintegration installiert.
+
 ## UGSo 0.1.1 – Linux-Paketierung
 
 Linux-Zeilenenden beim Erstellen von ZIP und lokalem App-Ordner erzwingen.

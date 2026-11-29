@@ -3,8 +3,12 @@
 Fork indépendant de [RS DB Hygiene Manager](https://github.com/Raketenschnecke/rs-db-hygiene-manager)
 d’Andreas Felsch. La [licence MIT et les droits d’auteur](../../LICENSE) sont conservés.
 
-**0.1.1 est une version de test locale. L’installation sur .197 est préparée, mais pas encore lancée.**
-La prochaine validation réelle, soumise à une autorisation distincte, aura lieu sur **192.168.178.197**.
+**La version de test locale 0.1.1 fonctionne sur .197 : connexion et schéma Recorder 53 vérifiés.**
+L’analyse principale en lecture seule a trouvé 4 462 entités ; le cockpit et les diagrammes affichent des données réelles.
+La version locale 0.1.2 corrige l’erreur de sérialisation DATETIME des instantanés de structure ;
+30 tests Python et 5 tests d’interface réussissent. La vérification réelle de cette correction reste à faire.
+Les deux autorisations de suppression restent désactivées et l’intégration de suppression n’est pas installée.
+Voir le [rapport de test réel](../LIVE_TEST_197.md).
 
 ## Affichage
 

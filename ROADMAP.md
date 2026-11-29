@@ -1,17 +1,20 @@
 # UGSo MariaDB Hygiene Manager – Roadmap
 
-## Stand 0.1.0 – 29.11.2026
+## Stand 0.1.2 lokal / 0.1.1 auf .197 – 29.11.2026
 
 Die Bereiche 1 bis 4 sind lokal umgesetzt: eigene Paketidentität, MariaDB-
 Analyse, UGSo-Oberfläche mit DE/EN/FR sowie angepasste Recorder-Löschaufträge.
 Die vorhandenen Cockpit-, Diagramm-, Tabellen- und Prognoseansichten bleiben erhalten.
-29 Python-Tests, 5 UI-Tests und ein vollständiger lokaler DOM/API-Test bestanden.
+30 Python-Tests und 5 UI-Tests bestanden; ein vollständiger lokaler DOM/API-Test
+war bereits mit dem vorherigen Stand erfolgreich.
 Ein Datenbank-Dump wurde in eine zweite künstliche MariaDB-Datenbank zurückgespielt.
 
-Offen bleiben die visuelle Browserprüfung, vollständige menschliche Sprachprüfung
-der EN/FR-Hilfe, Containerbuild und die echte HA-/Recorder-Qualifizierung.
-**Späteres Live-Testziel ist ausdrücklich .197**, weil dort MariaDB installiert ist.
-Auf HA wurde bisher nichts installiert. Siehe [Prüfbericht](docs/LOCAL_TESTS.md).
+0.1.1 wurde auf .197 nativ gebaut, installiert und lesend geprüft: Verbindung,
+Schema 53, 4.462 Entitäten sowie Cockpit mit Kennzahlen und Ringdiagrammen.
+0.1.2 behebt lokal den dabei gefundenen DATETIME-Fehler der Strukturansicht.
+Offen bleiben dessen Live-Prüfung, vollständige Attribut-/Strukturauswertung,
+EN/FR-Sprachkorrekturen, Kontrast im hellen Design und jede Löschqualifizierung.
+Die Löschintegration wurde nicht installiert. Siehe [Live-Prüfbericht](docs/LIVE_TEST_197.md).
 
 ## Ausgangspunkt und Status
 
@@ -20,7 +23,8 @@ Auf HA wurde bisher nichts installiert. Siehe [Prüfbericht](docs/LOCAL_TESTS.md
 - Original: https://github.com/Raketenschnecke/rs-db-hygiene-manager
 - MIT-Lizenz und Copyright von Andreas Felsch erhalten; eigene Änderungen klar kennzeichnen.
 - MariaDB-Unterstützung ist lokal implementiert; noch keine Freigabe für reale Löschläufe.
-- Keine Änderung an einer Home-Assistant-Installation oder bestehenden Recorder-Daten.
+- Auf .197 ist ausschließlich die eigene App installiert und deren Anmeldung korrigiert;
+  bestehende Recorder-Daten und HA-Einstellungen wurden nicht geändert.
 
 ## Verbindlich erhaltene Übersichten
 

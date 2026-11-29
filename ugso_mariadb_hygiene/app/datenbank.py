@@ -12,6 +12,7 @@ import sqlite3
 from contextlib import contextmanager
 from contextvars import ContextVar
 from decimal import Decimal
+from datetime import datetime
 from functools import wraps
 from urllib.parse import quote
 
@@ -175,7 +176,10 @@ class StreamErgebnis:
         if row is None:
             self.close()
             return None
-        return tuple(float(v) if isinstance(v, Decimal) else v for v in row)
+        # SQLite returns Recorder DATETIME columns as text. Keep that contract
+        # for MariaDB too, including schema_changes.changed in JSON snapshots.
+        return tuple(v.isoformat(sep=' ') if isinstance(v, datetime)
+                     else float(v) if isinstance(v, Decimal) else v for v in row)
 
     def fetchall(self):
         return list(self)

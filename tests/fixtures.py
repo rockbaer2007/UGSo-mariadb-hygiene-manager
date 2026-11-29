@@ -13,7 +13,7 @@ TABLES = {
  'statistics_short_term': 'id INTEGER PRIMARY KEY, metadata_id INTEGER, start_ts DOUBLE, mean DOUBLE, mean_weight DOUBLE, min DOUBLE, max DOUBLE, state DOUBLE, sum DOUBLE, last_reset_ts DOUBLE',
  'recorder_runs': 'run_id INTEGER PRIMARY KEY, closed_incorrect INTEGER',
  'statistics_runs': 'run_id INTEGER PRIMARY KEY',
- 'schema_changes': 'change_id INTEGER PRIMARY KEY, schema_version INTEGER, changed VARCHAR(255)',
+ 'schema_changes': 'change_id INTEGER PRIMARY KEY, schema_version INTEGER, changed DATETIME',
  'migration_changes': 'migration_id INTEGER PRIMARY KEY',
 }
 
@@ -27,7 +27,7 @@ def seed(con, maria=False):
             con.execute(sql, values)
     for table, columns in TABLES.items():
         run(f'CREATE TABLE {table} ({columns})')
-    run("INSERT INTO schema_changes VALUES (1,53,'2026-11-29')")
+    run("INSERT INTO schema_changes VALUES (1,53,'2026-11-29 12:34:56')")
     run("INSERT INTO states_meta VALUES (1,'sensor.ugso_test'),(2,'sensor.shared_test')")
     run('INSERT INTO state_attributes VALUES (1,1,?),(2,2,?)', ('{"unit_of_measurement":"W","name":"Lüfter"}', '{"unit_of_measurement":"W"}'))
     run("INSERT INTO event_types VALUES (1,'call_service')")

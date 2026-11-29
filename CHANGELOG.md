@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2 – MariaDB structure snapshots – 2026-11-29
+
+- Convert native MariaDB DATETIME results to SQLite-compatible text before JSON snapshots.
+- Reproduce the real Recorder schema_changes DATETIME column in local integration tests.
+- Live 0.1.1 on HA 2026.11.3: corrected a stored password placeholder without changing other options; connection and schema 53 verified, 4,462 entities analysed. No Recorder deletion or deletion integration.
+
 ## 0.1.1 – Linux package preparation – 2026-11-29
 
 - Enforce LF line endings for shell scripts and Dockerfile, including Windows checkouts.

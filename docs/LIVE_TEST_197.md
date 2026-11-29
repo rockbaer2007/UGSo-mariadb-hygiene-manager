@@ -106,3 +106,43 @@ in den Container übernimmt. Home Assistant und MariaDB wurden nicht neu gestart
 
 Offen bleiben ein vom Server akzeptierter Zugang und danach die vollständige
 Analyse-/Diagrammprüfung sowie die genannten Übersetzungs-/Kontrastkorrekturen.
+
+## Verbindung repariert und Echtdaten gelesen
+
+Die abschließende Diagnose ersetzt die obige vorläufige Fehlerzuordnung:
+
+- Der HA-2026.11.3-Recorder verwendet SQLAlchemy mit MySQL/MariaDB und utf8mb4.
+  Die MariaDB-App 4.0.0 erstellt konfigurierte Benutzer als `Benutzer@%`.
+  Ein generelles Zugriffsverbot für andere App-Container besteht dort nicht.
+- Ein Vergleich innerhalb von .197 bestätigte weiterhin einen wörtlich gespeicherten
+  Passwortplatzhalter in der Hygiene-App. Das echte Passwort wurde nicht ausgegeben,
+  in Shellargumente eingefügt oder auf dem PC gespeichert.
+- Beim separaten MariaDB-CLI-Test störten lokale Clientvorgaben; mit `--no-defaults`
+  funktionierte der vorhandene MariaDB-Zugang. Das war ein Diagnose-Clientproblem,
+  kein zusätzlicher Fehler des Datenbankkontos oder des HA-Recorders.
+- Vor der Korrektur eigene lokale App-Sicherung erstellt: `2277c951`,
+  „Vor UGSo MariaDB Anmeldungskorrektur 0.1.1 - 2026-11-29“.
+  Die vorher geprüfte HA-/MariaDB-Gesamtsicherung `a2feeed2` bleibt erhalten.
+- Ausschließlich `db_passwort` der Hygiene-App direkt innerhalb von .197 aus der
+  vorhandenen MariaDB-Konfiguration übernommen. Alle anderen Optionswerte vor und
+  nach der Übernahme auf Gleichheit geprüft; beide Löschfreigaben false.
+- Nur die Hygiene-App neu gestartet. Verbindungstest danach erfolgreich:
+  `mariadb · Verbindung erfolgreich · Schema 53`.
+- Hauptanalyse in 35,5 Sekunden; anschließend Zuwachs und Bestand verarbeitet.
+  Bestand meldet 4.462 Entitäten. Cockpit zeigt Kennzahlen und echte Ringdiagramme.
+- Verbleibender Fehler in 0.1.1: `schema_changes.changed` wird von MariaDB als
+  datetime geliefert und kann deshalb nicht im JSON-Strukturstand gespeichert
+  werden. Kennzahlen funktionieren, die Strukturansicht ist noch nicht freigegeben.
+- 0.1.2 konvertiert native DATETIME-Ergebnisse wie SQLite in Text. Regressionstest
+  mit Mikrosekunden und echter DATETIME-Spalte im lokalen MariaDB-Testbestand:
+  alle 30 Python- und 5 UI-Tests erfolgreich, ohne ausgelassene Python-Tests.
+  Keine Testdatenbanken zurückgeblieben; lokalen Testserver wieder beendet.
+  Live-Prüfung von 0.1.2 steht noch aus. EN/FR-/Kontrastmängel bleiben offen.
+- Keine Änderungen an HA-Konfiguration, MariaDB-Konto, Passwort oder Rechten,
+  keine Recorder-Löschung und keine Löschintegration.
+
+Geprüfte Primärquellen:
+
+- [HA Recorder 2026.11.3](https://github.com/home-assistant/core/blob/2026.11.3/homeassistant/components/recorder/core.py)
+- [MariaDB-App 4.0.0: Benutzer und Rechte](https://github.com/home-assistant/app-mariadb/blob/4.0.0/mariadb/rootfs/etc/s6-overlay/s6-rc.d/mariadb-post/run)
+- [Supervisor: Optionen und App-Neustart](https://contributors.home-assistant.io/apps/supervisor-api/apps/)
