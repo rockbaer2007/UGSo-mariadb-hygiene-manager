@@ -1,0 +1,83 @@
+# UGSo MariaDB Hygiene Manager – Roadmap
+
+## Ausgangspunkt und Status
+
+- Eigenständiger Fork von RS DB Hygiene Manager, Ausgangsstand 0.7.0,
+  Commit `f2571f60e2a443aad4d026040517a3470d873ff7`.
+- Original: https://github.com/Raketenschnecke/rs-db-hygiene-manager
+- MIT-Lizenz und Copyright von Andreas Felsch erhalten; eigene Änderungen klar kennzeichnen.
+- Derzeit nur Projektgrundlage: MariaDB-Unterstützung ist noch nicht implementiert.
+- Keine Änderung an einer Home-Assistant-Installation oder bestehenden Recorder-Daten.
+
+## Verbindlich erhaltene Übersichten
+
+- Cockpit mit Bestand, Löschpotenzial und Prognose je Tabelle.
+- Aufschlüsselung nach Integration, Gerät und Entität einschließlich Ringdiagrammen.
+- Entitäten-, Event- und Statistiktabellen mit Suche, Filtern und Sortierung.
+- Empfehlungen, Regeln und Regelwerk-Check.
+- Löschvorschau, begrenzte Löschläufe und Löschprotokolle.
+- Prognosen je Regel und zeitlicher Verlauf des Datenbankwachstums.
+- Vorhandene Schutzregeln und Hinweise für Energie- und Langzeitstatistiken.
+- Kennzeichnung von geschätzten MariaDB-Speichergrößen; SQLite-Dateigrößen nicht als MariaDB-Messwerte ausgeben.
+
+## 1. Eigene Paketidentität
+
+- Eigene App-Kennung, Integrationsdomain, Dienste, Discovery und Datenspeicher.
+- Keine Übernahme fremder gespeicherter Einstellungen ohne ausdrücklichen Import.
+- Getrennte Versionsführung, README, Änderungsprotokoll und Pakete.
+- Originalverweis in README und unter „Über / Lizenzen“.
+- Installationshinweise erst auf UGSo umstellen, wenn beide Pakete tatsächlich verfügbar sind.
+
+## 2. MariaDB zunächst nur lesend
+
+- Datenbankzugriffe hinter einer Schnittstelle bündeln; interne Cache- und
+  Protokolldatenbanken dürfen weiterhin SQLite nutzen.
+- Host, Port, Datenbank und eigener Benutzer mit Leserechten; Passwort geschützt
+  konfigurieren und niemals in Statusantworten, URLs der Oberfläche oder Logs ausgeben.
+- Verbindungstest, Zeitlimits, Abbruch und verständliche Fehlermeldungen.
+- Tabellen- und Schema-Prüfung vor der Analyse; keine stille Auswertung einer alten SQLite-Datei.
+- Parameterbindung, Tagesgrenzen, Sommer-/Winterzeit und Zahlenumwandlung für MariaDB prüfen.
+- Tabelleninformationen aus information_schema; Daten und Indizes getrennt darstellen,
+  soweit verfügbar, Schätzungen und fehlende Messwerte kennzeichnen.
+- Analyseumfang und Laufzeit begrenzen; Recorder-Schreibbetrieb berücksichtigen.
+
+## 3. UGSo-Oberfläche
+
+- Alle oben genannten Anzeigen und Funktionen erhalten.
+- Abgetrennter Kopfbereich mit Name, Version und Betriebsstatus.
+- Volle Arbeitsbreite, kompakte Felder und konsistente Aktionsgruppen.
+- UGSo-Türkis als Akzent; Warnungen gelb, Fehler/Löschaktionen rot, Erfolg grün.
+- Auto / Hell / Dunkel sowie Sprachbuttons DE / EN / FR statt Sprach-Dropdown.
+- Vollständige Übersetzung einschließlich Dialogen, Diagrammtexten und Fehlermeldungen.
+- Tablet- und Smartphone-Darstellung; bestehende Diagrammfarben sinnvoll beibehalten.
+- Gespeicherte Sprache und Darstellungspräferenzen bei Updates erhalten.
+
+## 4. MariaDB-Bereinigung
+
+- Löschaufträge weiterhin über die HA-Recorder-Warteschlange ausführen.
+- SQLite-Dialektsperre erst nach geprüfter MariaDB-Implementierung erweitern.
+- MariaDB-taugliche paketweise Löschabfragen; keine bloße Freigabe vorhandenen SQLs.
+- Recorder-Caches, gemeinsam verwendete Attribute/Eventdaten und jüngste Zustände beachten.
+- Vorschau, Mengenbegrenzung, Abbruch und Protokollierung beibehalten.
+- Wartung nach Backend trennen: SQLite-VACUUM nicht auf MariaDB übertragen;
+  kein automatisches OPTIMIZE TABLE ohne gesonderte Untersuchung.
+- Aufbewahrungsregeln mit HA-Purge abstimmen. Automatische HA-Bereinigung nicht
+  deaktivieren, solange der Ersatz nicht zuverlässig eingerichtet und geprüft ist.
+
+## 5. Tests und Veröffentlichung
+
+- Automatisierte MariaDB-Tests mit künstlichen Recorder-Daten und unterstützten HA-Schemata.
+- Gleichheit von Analyse und Löschvorschau gegen bekannte Testdaten prüfen.
+- Löschgrenzen, Vorschau ohne Änderungen, gemeinsame Referenzen und Wiederholung testen.
+- Gleichzeitiges Schreiben, Verbindungsabbruch, Transaktionen und Sperrzeiten prüfen.
+- Bestehende SQLite-Funktionen bei gemeinsamen Änderungen auf Regressionen prüfen.
+- Sicherung und Wiederherstellung der Recorder-Datenbank nachweisen.
+- Live-Testziel erst ausdrücklich festlegen; keine automatische Installation auf .193 oder .197.
+- DE/EN/FR-Dokumentation und geprüfte Pakete vor einer ersten nutzbaren Veröffentlichung.
+
+## Erledigt
+
+- GitHub-Fork und lokale Arbeitskopie angelegt bzw. geprüft.
+- Vollständige Upstream-Historie und MIT-Lizenz erhalten.
+- Unveränderten Ausgangsstand als Git-Bundle gesichert und verifiziert.
+- Erhalt der Übersichten und UGSo-Gestaltung als Anforderungen festgehalten.

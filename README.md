@@ -1,4 +1,27 @@
-# RS DB Hygiene Manager
+# UGSo MariaDB Hygiene Manager
+
+**Development fork — MariaDB support is planned and is not implemented yet.**
+
+This project builds on [RS DB Hygiene Manager](https://github.com/Raketenschnecke/rs-db-hygiene-manager)
+by Andreas Felsch, distributed under the [MIT license](LICENSE). The upstream
+history, copyright notice and original documentation below are retained.
+
+The UGSo variant will add MariaDB support while preserving the original cockpit,
+summary tiles, charts, entity and event tables, rule checks, deletion previews,
+logs and forecasts. Its interface will use the shared UGSo layout and colors,
+Auto/Light/Dark controls and DE/EN/FR language buttons.
+
+**Entwicklungsstand:** Die MariaDB-Anbindung und die UGSo-Oberfläche sind noch
+nicht umgesetzt. Die übernommenen App- und Integrationskennungen gehören noch
+zum Original; dieser Stand ist keine separat installierbare MariaDB-Version.
+Die bestehenden übersichtlichen Anzeigen bleiben Grundlage der Weiterentwicklung.
+
+See [ROADMAP.md](ROADMAP.md) for the agreed scope and implementation order.
+
+## Original project documentation (SQLite version)
+
+The badges, installation instructions and screenshots below describe the upstream
+SQLite project, not a released UGSo MariaDB package.
 
 [![Marketplace](https://img.shields.io/badge/Marketplace-Default-41BDF5.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=Raketenschnecke&repository=rs-db-hygiene-manager&category=integration)
 [![Release](https://img.shields.io/github/v/release/Raketenschnecke/rs-db-hygiene-manager)](https://github.com/Raketenschnecke/rs-db-hygiene-manager/releases/latest)
