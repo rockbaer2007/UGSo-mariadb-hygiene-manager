@@ -1,5 +1,11 @@
 # Changelog
 
+## UGSo 0.1.1 – Linux-Paketierung
+
+Linux-Zeilenenden beim Erstellen von ZIP und lokalem App-Ordner erzwingen.
+Beim Vorabtest auf Windows erkannte CRLF-Zeilenenden im Startskript werden
+vor dem Linux-Build korrigiert. Keine Änderung an Datenbankoperationen oder Freigaben.
+
 ## UGSo 0.1.0 – lokaler Teststand
 
 MariaDB-Anbindung, eigene App-/Integrationskennung, UGSo-Oberfläche mit DE/EN/FR

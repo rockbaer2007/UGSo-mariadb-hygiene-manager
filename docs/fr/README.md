@@ -3,7 +3,7 @@
 Fork indépendant de [RS DB Hygiene Manager](https://github.com/Raketenschnecke/rs-db-hygiene-manager)
 d’Andreas Felsch. La [licence MIT et les droits d’auteur](../../LICENSE) sont conservés.
 
-**0.1.0 est une version de test locale. Aucune installation Home Assistant n’a été modifiée.**
+**0.1.1 est une version de test locale. L’installation sur .197 est préparée, mais pas encore lancée.**
 La prochaine validation réelle, soumise à une autorisation distincte, aura lieu sur **192.168.178.197**.
 
 ## Affichage

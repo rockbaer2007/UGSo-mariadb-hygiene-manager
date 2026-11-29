@@ -1,0 +1,53 @@
+# Testauftrag .197 – ausschließlich lesende Prüfung
+
+Auftrag vom 29.11.2026: Vorher Home Assistant und MariaDB sichern, den lokalen
+Teststand installieren und Verbindung, Analyse und Oberfläche prüfen.
+Keine Recorder-Daten löschen und bestehende Einstellungen erhalten.
+
+## Vorbereiteter Stand
+
+- Lokaler Quellstand: `3efb598af36a3dbaedcad1c5e106ad18eb269347` (0.1.0).
+- Git-Bundle vor der Installation erstellt und verifiziert.
+- Z: zeigt auf `\\Homeassistant2\addons`; Homeassistant2 wurde als .197 aufgelöst.
+- Neue App kommt in einen eigenen Ordner; vorhandene Apps werden nicht überschrieben.
+- Die HA-Integration mit Löschdiensten wird für diese erste Analyseprüfung nicht installiert.
+- `loeschen_freigegeben` und `automatik_freigegeben` bleiben auf `false`.
+- Recorder-Konfiguration, vorhandene MariaDB-Benutzer und Rechte bleiben unverändert.
+
+## Sicherung
+
+- Native manuelle Sicherung gestartet:
+  „Vor UGSo MariaDB Hygiene 0.1.0 – HA und MariaDB – 2026-11-29“.
+- Home Assistant, alle Apps einschließlich MariaDB 4.0.0, Medien und Share ausgewählt.
+- Ziel: ausschließlich „Dieses System“, keine zusätzlichen Cloud-/SFTP-Übertragungen.
+- Supervisor-Aufgabe `a2feeed2`: HA-Konfiguration abgeschlossen; MariaDB-Teilbackup
+  um 21:25:30 Serverzeit erfolgreich abgeschlossen. Das laufende Gesamtarchiv
+  enthält `core_mariadb.tar.gz` mit 1.747.910.605 Bytes.
+- Gesamtsicherung erfolgreich abgeschlossen: `a2feeed2`, 7,46 GB. Native HA-
+  Detailansicht bestätigt Einstellungen und Verlauf 2026.11.3 sowie MariaDB 4.0.0.
+  Alle Apps, SSL, Medien und Share sind enthalten; verschlüsselt auf diesem System.
+- Die offizielle MariaDB-App verwendet für ihre Sicherung Lock-/Unlock-Hooks.
+  Es wird kein zusätzlicher Wartungs- oder Löschlauf ausgeführt.
+
+## Noch auszuführen
+
+- Erfolgreichen Backup-Abschluss und enthaltene MariaDB-App dokumentieren.
+- App-Dateien bereitstellen, native Installation/Build und lesende Verbindung konfigurieren.
+- Verbindung und Schema prüfen; danach Analyse, erhaltene Übersichten und DE/EN/FR.
+- Keine Bereinigungsfunktion, keine Änderungen an Aufbewahrung oder Recorder-Purge.
+
+## Linux-Paketvorbereitung 0.1.1
+
+Vor dem Kopieren wurde CRLF im Windows-Arbeitsverzeichnis erkannt. Die Paketierer
+normalisieren jetzt ausschließlich generierte Shell-/Docker-Dateien auf LF.
+42 App-Dateien wurden in den neuen Ordner Z:/ugso_mariadb_hygiene kopiert und
+gegen die erwarteten Bytes geprüft. Der native App-Store erkennt 0.1.1.
+Noch nicht installiert oder gestartet; konkrete Browserbestätigung angefragt.
+Keine Integration mit Löschdiensten bereitgestellt. Beide Freigaben sind false.
+
+## Lesender Konfigurationsbefund
+
+Der Recorder-Hauptblock in configuration.yaml verwendet mysql / core-mariadb /
+homeassistant. Zusätzlich ist ein Recorder-Eintrag unter bluetooth vorhanden;
+dieser verursacht einen bereits bestehenden HA-Protokollhinweis. Die Datei wurde
+nicht verändert. Zugangsdaten werden nicht in diesem Bericht gespeichert.

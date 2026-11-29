@@ -13,7 +13,12 @@ def package(destination):
         files.extend(p for p in (ROOT/name).rglob('*') if p.is_file() and '__pycache__' not in p.parts and p.suffix not in ['.pyc','.bak'])
     files += [ROOT/name for name in ['README.md','README.de.md','LICENSE','CHANGELOG.md','ROADMAP.md','repository.yaml','hacs.json']]
     with zipfile.ZipFile(destination,'w',zipfile.ZIP_DEFLATED) as archive:
-        for path in sorted(files):archive.write(path,'UGSo-mariadb-hygiene-manager/'+path.relative_to(ROOT).as_posix())
+        for path in sorted(files):
+            name='UGSo-mariadb-hygiene-manager/'+path.relative_to(ROOT).as_posix()
+            if path.suffix=='.sh' or path.name=='Dockerfile':
+                archive.writestr(name,path.read_bytes().replace(b'\r\n',b'\n'))
+            else:
+                archive.write(path,name)
     with zipfile.ZipFile(destination) as archive:
         assert archive.testzip() is None
         assert not any('/.local-test/' in n or '/.venv/' in n or n.endswith('options.json') for n in archive.namelist())

@@ -37,7 +37,7 @@ class SQLTests(unittest.TestCase):
     def test_identity(self):
         manifest = json.loads((ROOT/'custom_components/ugso_mariadb_hygiene/manifest.json').read_text())
         self.assertEqual(manifest['domain'], 'ugso_mariadb_hygiene')
-        self.assertEqual(manifest['version'], '0.1.0')
+        self.assertEqual(manifest['version'], json.loads((ROOT/'package.json').read_text())['version'])
         self.assertIn('Andreas Felsch', (ROOT/'LICENSE').read_text())
 
     def test_ha_locale_keys_and_placeholders(self):

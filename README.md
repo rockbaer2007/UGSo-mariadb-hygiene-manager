@@ -4,7 +4,7 @@ MariaDB support and a multilingual UGSo interface for the Home Assistant Recorde
 Fork of [RS DB Hygiene Manager](https://github.com/Raketenschnecke/rs-db-hygiene-manager)
 by Andreas Felsch. The original [MIT license and copyright](LICENSE) are retained.
 
-**0.1.0 is a local test build. No Home Assistant installation has been changed.**
+**0.1.1 is a local test build. Installation on .197 is prepared, not yet started.**
 The next separately authorized live qualification is on **192.168.178.197**.
 Do not enable scheduled deletion before that qualification and a verified database backup.
 
