@@ -1,0 +1,198 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "UGSo MariaDB Hygiene Manager",
+        "description": "Provides the ugso_mariadb_hygiene.purge service for the “UGSo MariaDB Hygiene Manager” app (purging 5-min statistics, long-term statistics and events). No settings necessary."
+      },
+      "hassio_confirm": {
+        "title": "UGSo MariaDB Hygiene Manager",
+        "description": "The “UGSo MariaDB Hygiene Manager” app reported. Set up to make status entities, buttons and the ugso_mariadb_hygiene.loeschlauf_starten service available to automations?"
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "The integration is already set up.",
+      "already_configured": "The integration is already set up; Connection details have been updated."
+    }
+  },
+  "services": {
+    "purge": {
+      "name": "Delete recorder data (UGSo MariaDB Hygiene Manager)",
+      "description": "Deletes lines of the 5-min statistics, the long-term statistics or events older than keep_days or before vor_ts - only for the named statistic_ids or event types. Called by the app.",
+      "fields": {
+        "tabelle": {
+          "name": "Table",
+          "description": "statistics (long term), statistics_short_term (5 min) or events"
+        },
+        "namen": {
+          "name": "Names",
+          "description": "List of statistic_ids or event types (never empty)"
+        },
+        "keep_days": {
+          "name": "Keep days",
+          "description": "Rows older than this many days will be deleted"
+        },
+        "alle": {
+          "name": "All",
+          "description": "Delete all rows (long term \"none\"), only statistics"
+        },
+        "mit_meta": {
+          "name": "With meta",
+          "description": "Additionally delete statistics_meta (only with all, only statistics)"
+        },
+        "max_zeilen": {
+          "name": "Lines at most",
+          "description": "Upper limit per call"
+        },
+        "nur_zaehlen": {
+          "name": "Count only",
+          "description": "Don't delete anything, just count"
+        },
+        "vor_ts": {
+          "name": "Before time",
+          "description": "Unix time; Lines before it are deleted (e.g. local midnight). Takes precedence over keep_days."
+        }
+      }
+    },
+    "purge_states": {
+      "name": "Delete states until point in time (UGSo MariaDB Hygiene Manager)",
+      "description": "Deletes the states of the named entities before an exact point in time - like recorder.purge_entities, but without rounding to whole days from now. Called by the app.",
+      "fields": {
+        "entity_id": {
+          "name": "Entities",
+          "description": "List of entities (never empty)"
+        },
+        "vor_ts": {
+          "name": "Before time",
+          "description": "Unix time; States before this are deleted (e.g. local midnight)"
+        }
+      }
+    },
+    "loeschlauf_starten": {
+      "name": "Start deletion run (UGSo MariaDB Hygiene Manager)",
+      "description": "Starts a deletion run in the app with all active rules or one rule. Needs “Delete enabled” and “Automatically enabled” in the app; The upper limit and locks apply as in the “Delete” tab.",
+      "fields": {
+        "regel": {
+          "name": "Rule",
+          "description": "Optional: only this rule (e.g. EV:call_service); empty = all active rules"
+        }
+      }
+    },
+    "analyse_starten": {
+      "name": "Start analysis (UGSo MariaDB Hygiene Manager)",
+      "description": "Starts the (reading) analysis in the app."
+    },
+    "attribut_analyse_starten": {
+      "name": "Start attribute analysis (UGSo MariaDB Hygiene Manager)",
+      "description": "Starts the (reading) attribute analysis in the app (≈ 5–10 min). It provides the attribute rows for plan, forecast and entities."
+    },
+    "bericht_erstellen": {
+      "name": "Create status report (UGSo MariaDB Hygiene Manager)",
+      "description": "Gets a status report from the app and returns it as response data (dead patterns, rule check, new entities without a rule).",
+      "fields": {
+        "zeitraum_tage": {
+          "name": "Period (days)",
+          "description": "Period the report covers (1-90)"
+        },
+        "top_n": {
+          "name": "Top N",
+          "description": "Number of entries per list (1–50)"
+        },
+        "details": {
+          "name": "Details",
+          "description": "numbers = numbers only, ids = with entity IDs"
+        },
+        "stichtag_setzen": {
+          "name": "Set key date",
+          "description": "Sets the deadline for the next report in the app"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "bereit": "ready",
+          "nichts_zu_tun": "nothing to do",
+          "gesperrt": "blocked",
+          "analyse": "Analysis",
+          "attribut_analyse": "Attribute analysis",
+          "loeschlauf": "Delete run",
+          "fehler": "Error",
+          "nicht_erreichbar": "not reachable"
+        }
+      },
+      "fortschritt": {
+        "name": "Progress"
+      },
+      "geplante_zeilen": {
+        "name": "Scheduled rows"
+      },
+      "letzter_lauf": {
+        "name": "Last run"
+      },
+      "letzter_lauf_geloescht": {
+        "name": "Last run deleted"
+      },
+      "db_groesse": {
+        "name": "SQLite DB size"
+      },
+      "prognose": {
+        "name": "Forecast DB size (retention time)"
+      },
+      "analyse_stand": {
+        "name": "Final analysis"
+      },
+      "letzte_attribut_analyse": {
+        "name": "Last attribute analysis"
+      },
+      "version_integration": {
+        "name": "Integration version"
+      },
+      "tote_muster": {
+        "name": "Dead patterns"
+      },
+      "regelcheck_rot": {
+        "name": "Rule check red"
+      },
+      "neu_ohne_regel": {
+        "name": "New without rule"
+      },
+      "ampel": {
+        "name": "Report traffic light",
+        "state": {
+          "gruen": "green",
+          "gelb": "yellow",
+          "rot": "red"
+        }
+      }
+    },
+    "binary_sensor": {
+      "laeuft": {
+        "name": "Running"
+      }
+    },
+    "button": {
+      "loeschlauf_starten": {
+        "name": "Start deletion run"
+      },
+      "analyse_starten": {
+        "name": "Start analysis"
+      },
+      "attribut_analyse_starten": {
+        "name": "Start attribute analysis"
+      },
+      "abbrechen": {
+        "name": "Cancel deletion run"
+      }
+    }
+  },
+  "issues": {
+    "schema_nicht_freigegeben": {
+      "title": "UGSo MariaDB Hygiene Manager: Delete paused",
+      "description": "{grund} Until then, the UGSo MariaDB Hygiene Manager does not delete anything; Analyzes continue, your data remains unchanged. Details: Database schema {schema}, released {freigegeben}."
+    }
+  }
+}

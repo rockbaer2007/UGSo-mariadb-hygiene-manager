@@ -1,0 +1,17 @@
+{
+  "domain": "ugso_mariadb_hygiene",
+  "name": "UGSo MariaDB Hygiene Manager",
+  "codeowners": [
+    "@rockbaer2007"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "recorder"
+  ],
+  "documentation": "https://github.com/rockbaer2007/UGSo-mariadb-hygiene-manager",
+  "integration_type": "service",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/rockbaer2007/UGSo-mariadb-hygiene-manager/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

@@ -1,0 +1,22 @@
+{
+  "en": {
+    "MariaDB-Port": "MariaDB port", "MariaDB-Lesebenutzer": "MariaDB read-only user", "Passwort des Lesebenutzers": "Read-only user password",
+    "Eigener Benutzer mit SELECT-Rechten auf die Recorder-Datenbank. Keine Schreibrechte erforderlich.": "Separate user with SELECT privileges on the Recorder database. No write privileges required.",
+    "Hell": "Light", "Dunkel": "Dark", "Darstellung": "Appearance", "Sprache": "Language",
+    "Analyse starten": "Start analysis", "Entitäten": "Entities", "Empfehlungen": "Recommendations",
+    "Regeln": "Rules", "Löschen": "Delete", "Löschprotokolle": "Deletion logs", "Prognose": "Forecast",
+    "Hilfe": "Help", "Statistik ohne Entität": "Statistics without an entity", "Über / Lizenzen": "About / Licenses",
+    "Bestand": "Current data", "Vorhaltezeit": "Retention period", "Löschvorschau": "Deletion preview",
+    "Analyse, Aufbewahrung und kontrollierte Bereinigung": "Analysis, retention and controlled cleanup"
+  },
+  "fr": {
+    "MariaDB-Port": "Port MariaDB", "MariaDB-Lesebenutzer": "Utilisateur MariaDB en lecture seule", "Passwort des Lesebenutzers": "Mot de passe de l’utilisateur en lecture seule",
+    "Eigener Benutzer mit SELECT-Rechten auf die Recorder-Datenbank. Keine Schreibrechte erforderlich.": "Utilisateur distinct disposant du droit SELECT sur la base Recorder. Aucun droit d’écriture requis.",
+    "Hell": "Clair", "Dunkel": "Sombre", "Darstellung": "Apparence", "Sprache": "Langue",
+    "Analyse starten": "Lancer l’analyse", "Entitäten": "Entités", "Empfehlungen": "Recommandations",
+    "Regeln": "Règles", "Löschen": "Supprimer", "Löschprotokolle": "Journaux de suppression", "Prognose": "Prévisions",
+    "Hilfe": "Aide", "Statistik ohne Entität": "Statistiques sans entité", "Über / Lizenzen": "À propos / Licences",
+    "Bestand": "Données actuelles", "Vorhaltezeit": "Durée de conservation", "Löschvorschau": "Aperçu des suppressions",
+    "Analyse, Aufbewahrung und kontrollierte Bereinigung": "Analyse, conservation et nettoyage contrôlé"
+  }
+}

@@ -6,11 +6,11 @@ name: Build app
 on:
   push:
     paths:
-      - "rs_db_hygiene/**"
+      - "ugso_mariadb_hygiene/**"
       - ".github/workflows/build.yml"
   pull_request:
     paths:
-      - "rs_db_hygiene/**"
+      - "ugso_mariadb_hygiene/**"
       - ".github/workflows/build.yml"
   workflow_dispatch:
 
@@ -39,11 +39,11 @@ jobs:
 
       - name: Build image
         run: |
-          version="$(sed -n 's/^version: *"\(.*\)"/\1/p' rs_db_hygiene/config.yaml)"
+          version="$(sed -n 's/^version: *"\(.*\)"/\1/p' ugso_mariadb_hygiene/config.yaml)"
           docker build \
             --build-arg BUILD_ARCH="$ARCH" \
             --build-arg BUILD_VERSION="$version" \
-            -t dbh-ci rs_db_hygiene
+            -t dbh-ci ugso_mariadb_hygiene
 
       - name: Check architecture and packages
         run: |

@@ -1,12 +1,25 @@
 # UGSo MariaDB Hygiene Manager – Roadmap
 
+## Stand 0.1.0 – 29.11.2026
+
+Die Bereiche 1 bis 4 sind lokal umgesetzt: eigene Paketidentität, MariaDB-
+Analyse, UGSo-Oberfläche mit DE/EN/FR sowie angepasste Recorder-Löschaufträge.
+Die vorhandenen Cockpit-, Diagramm-, Tabellen- und Prognoseansichten bleiben erhalten.
+29 Python-Tests, 5 UI-Tests und ein vollständiger lokaler DOM/API-Test bestanden.
+Ein Datenbank-Dump wurde in eine zweite künstliche MariaDB-Datenbank zurückgespielt.
+
+Offen bleiben die visuelle Browserprüfung, vollständige menschliche Sprachprüfung
+der EN/FR-Hilfe, Containerbuild und die echte HA-/Recorder-Qualifizierung.
+**Späteres Live-Testziel ist ausdrücklich .197**, weil dort MariaDB installiert ist.
+Auf HA wurde bisher nichts installiert. Siehe [Prüfbericht](docs/LOCAL_TESTS.md).
+
 ## Ausgangspunkt und Status
 
 - Eigenständiger Fork von RS DB Hygiene Manager, Ausgangsstand 0.7.0,
   Commit `f2571f60e2a443aad4d026040517a3470d873ff7`.
 - Original: https://github.com/Raketenschnecke/rs-db-hygiene-manager
 - MIT-Lizenz und Copyright von Andreas Felsch erhalten; eigene Änderungen klar kennzeichnen.
-- Derzeit nur Projektgrundlage: MariaDB-Unterstützung ist noch nicht implementiert.
+- MariaDB-Unterstützung ist lokal implementiert; noch keine Freigabe für reale Löschläufe.
 - Keine Änderung an einer Home-Assistant-Installation oder bestehenden Recorder-Daten.
 
 ## Verbindlich erhaltene Übersichten
@@ -72,7 +85,7 @@
 - Gleichzeitiges Schreiben, Verbindungsabbruch, Transaktionen und Sperrzeiten prüfen.
 - Bestehende SQLite-Funktionen bei gemeinsamen Änderungen auf Regressionen prüfen.
 - Sicherung und Wiederherstellung der Recorder-Datenbank nachweisen.
-- Live-Testziel erst ausdrücklich festlegen; keine automatische Installation auf .193 oder .197.
+- Live-Testziel .197 ist vorgemerkt; keine Installation ohne gesonderten Auftrag.
 - DE/EN/FR-Dokumentation und geprüfte Pakete vor einer ersten nutzbaren Veröffentlichung.
 
 ## Erledigt

@@ -1,0 +1,198 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Responsable Hygiène UGSo MariaDB",
+        "description": "Fournit le service ugso_mariadb_hygiene.purge pour l'application « UGSo MariaDB Hygiene Manager » (purge des statistiques de 5 minutes, des statistiques à long terme et des événements). Aucun réglage nécessaire."
+      },
+      "hassio_confirm": {
+        "title": "Responsable Hygiène UGSo MariaDB",
+        "description": "L'application « UGSo MariaDB Hygiene Manager » a été signalée. Configurer pour mettre les entités de statut, les boutons et le service ugso_mariadb_hygiene.loeschlauf_starten à la disposition des automatisations ?"
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "l'intégration est déjà configurée.",
+      "already_configured": "l'intégration est déjà configurée ; Les détails de connexion ont été mis à jour."
+    }
+  },
+  "services": {
+    "purge": {
+      "name": "Supprimer les données de l'enregistreur (UGSo MariaDB Hygiene Manager)",
+      "description": "Supprime les lignes des statistiques de 5 minutes, les statistiques à long terme ou les événements plus anciens que keep_days ou avant vor_ts - uniquement pour les statistic_ids ou types d'événements nommés. Appelé par l'application.",
+      "fields": {
+        "tabelle": {
+          "name": "Tableau",
+          "description": "statistiques (long terme), stats_short_term (5 min) ou événements"
+        },
+        "namen": {
+          "name": "Noms",
+          "description": "Liste des statistic_ids ou types d'événements (jamais vide)"
+        },
+        "keep_days": {
+          "name": "Conserver les jours",
+          "description": "les lignes datant de plus de ce nombre de jours seront supprimées"
+        },
+        "alle": {
+          "name": "Tous",
+          "description": "Supprimer toutes les lignes (à long terme \"aucune\"), uniquement les statistiques"
+        },
+        "mit_meta": {
+          "name": "Avec méta",
+          "description": "supprimez en outre Statistics_meta (uniquement avec all, uniquement les statistiques)"
+        },
+        "max_zeilen": {
+          "name": "Lignes au maximum",
+          "description": "Limite supérieure par appel"
+        },
+        "nur_zaehlen": {
+          "name": "Comptage uniquement",
+          "description": "Ne supprimez rien, comptez simplement"
+        },
+        "vor_ts": {
+          "name": "Avant l'heure",
+          "description": "heure Unix ; Les lignes précédant sa suppression (par exemple minuit local). A la priorité sur keep_days."
+        }
+      }
+    },
+    "purge_states": {
+      "name": "Supprimer les états jusqu'à un moment donné (UGSo MariaDB Hygiene Manager)",
+      "description": "supprime les états des entités nommées avant un instant précis - comme recorder.purge_entities, mais sans arrondir aux jours entiers à partir de maintenant. Appelé par l'application.",
+      "fields": {
+        "entity_id": {
+          "name": "Entités",
+          "description": "Liste des entités (jamais vide)"
+        },
+        "vor_ts": {
+          "name": "Avant l'heure",
+          "description": "heure Unix ; Les états avant cela sont supprimés (par exemple, minuit local)"
+        }
+      }
+    },
+    "loeschlauf_starten": {
+      "name": "Démarrer l'exécution de la suppression (UGSo MariaDB Hygiene Manager)",
+      "description": "démarre une opération de suppression dans l'application avec toutes les règles actives ou une seule règle. Nécessite « Suppression activée » et « Activation automatique » dans l'application ; La limite supérieure et les verrous s'appliquent comme dans l'onglet « Supprimer ».",
+      "fields": {
+        "regel": {
+          "name": "Règle",
+          "description": "Facultatif : uniquement cette règle (par exemple EV:call_service) ; vide = toutes les règles actives"
+        }
+      }
+    },
+    "analyse_starten": {
+      "name": "Démarrer l'analyse (UGSo MariaDB Hygiene Manager)",
+      "description": "démarre l'analyse (lecture) dans l'application."
+    },
+    "attribut_analyse_starten": {
+      "name": "Démarrer l'analyse des attributs (UGSo MariaDB Hygiene Manager)",
+      "description": "démarre l'analyse des attributs (lecture) dans l'application (≈ 5–10 min). Il fournit les lignes d'attributs pour le plan, les prévisions et les entités."
+    },
+    "bericht_erstellen": {
+      "name": "Créer un rapport d'état (UGSo MariaDB Hygiene Manager)",
+      "description": "obtient un rapport d'état de l'application et le renvoie sous forme de données de réponse (modèles morts, vérification des règles, nouvelles entités sans règle).",
+      "fields": {
+        "zeitraum_tage": {
+          "name": "Période (jours)",
+          "description": "Période couverte par le rapport (1-90)"
+        },
+        "top_n": {
+          "name": "N supérieur",
+          "description": "Nombre d'entrées par liste (1 à 50)"
+        },
+        "details": {
+          "name": "Détails",
+          "description": "nombres = nombres uniquement, identifiants = avec identifiants d'entité"
+        },
+        "stichtag_setzen": {
+          "name": "Définir la date de référence",
+          "description": "Définit la date limite pour le prochain rapport dans l'application"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "name": "Statut",
+        "state": {
+          "bereit": "prêt",
+          "nichts_zu_tun": "rien à faire",
+          "gesperrt": "bloqué",
+          "analyse": "Analyse",
+          "attribut_analyse": "Analyse des attributs",
+          "loeschlauf": "Supprimer l'exécution",
+          "fehler": "Erreur",
+          "nicht_erreichbar": "inaccessible"
+        }
+      },
+      "fortschritt": {
+        "name": "Progrès"
+      },
+      "geplante_zeilen": {
+        "name": "lignes planifiées"
+      },
+      "letzter_lauf": {
+        "name": "Dernière exécution"
+      },
+      "letzter_lauf_geloescht": {
+        "name": "dernière exécution supprimée"
+      },
+      "db_groesse": {
+        "name": "taille de la base de données SQLite"
+      },
+      "prognose": {
+        "name": "Taille de la base de données prévue (durée de conservation)"
+      },
+      "analyse_stand": {
+        "name": "Analyse finale"
+      },
+      "letzte_attribut_analyse": {
+        "name": "Dernière analyse d'attribut"
+      },
+      "version_integration": {
+        "name": "Version d'intégration"
+      },
+      "tote_muster": {
+        "name": "modèles morts"
+      },
+      "regelcheck_rot": {
+        "name": "Vérification des règles rouge"
+      },
+      "neu_ohne_regel": {
+        "name": "Nouveau sans règle"
+      },
+      "ampel": {
+        "name": "Signaler un feu tricolore",
+        "state": {
+          "gruen": "vert",
+          "gelb": "jaune",
+          "rot": "rouge"
+        }
+      }
+    },
+    "binary_sensor": {
+      "laeuft": {
+        "name": "En cours d'exécution"
+      }
+    },
+    "button": {
+      "loeschlauf_starten": {
+        "name": "Démarrer le cycle de suppression"
+      },
+      "analyse_starten": {
+        "name": "Lancer l’analyse"
+      },
+      "attribut_analyse_starten": {
+        "name": "Démarrer l'analyse des attributs"
+      },
+      "abbrechen": {
+        "name": "Annuler l'exécution de la suppression"
+      }
+    }
+  },
+  "issues": {
+    "schema_nicht_freigegeben": {
+      "title": "UGSo MariaDB Hygiene Manager : suppression en pause",
+      "description": "{grund} Jusque-là, le gestionnaire d'hygiène UGSo MariaDB ne supprime rien ; Les analyses continuent, vos données restent inchangées. Détails : Schéma de base de données {schema}, publié {freigegeben}."
+    }
+  }
+}

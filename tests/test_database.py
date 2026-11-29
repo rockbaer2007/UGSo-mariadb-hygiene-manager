@@ -1,0 +1,225 @@
+import importlib.util
+import json
+import os
+from pathlib import Path
+import sqlite3
+import sys
+import tempfile
+import time
+import unittest
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'ugso_mariadb_hygiene/app'))
+import analyse
+import datenbank
+import eventsplit
+import struktur
+import werte
+import kompatibilitaet
+from fixtures import seed
+
+spec = importlib.util.spec_from_file_location('kern', ROOT / 'custom_components/ugso_mariadb_hygiene/kern.py')
+kern = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(kern)
+
+
+class SQLTests(unittest.TestCase):
+    def test_integer_bucket_truncates(self):
+        self.assertEqual(datenbank.sql_mariadb('SELECT CAST((x + 3600) / ? AS INTEGER)'), 'SELECT TRUNCATE((x + 3600) / %s, 0)')
+
+    def test_literals_and_percent(self):
+        self.assertEqual(datenbank.sql_mariadb("SELECT '?' WHERE v LIKE 'x%' AND n=?"), "SELECT '?' WHERE v LIKE 'x%%' AND n=%s")
+
+    def test_json(self):
+        self.assertIn('JSON_UNQUOTE(JSON_EXTRACT', datenbank.sql_mariadb("SELECT json_extract(x, '$.domain')"))
+
+    def test_identity(self):
+        manifest = json.loads((ROOT/'custom_components/ugso_mariadb_hygiene/manifest.json').read_text())
+        self.assertEqual(manifest['domain'], 'ugso_mariadb_hygiene')
+        self.assertEqual(manifest['version'], '0.1.0')
+        self.assertIn('Andreas Felsch', (ROOT/'LICENSE').read_text())
+
+    def test_ha_locale_keys_and_placeholders(self):
+        import re
+        import yaml
+        def flatten(value,prefix=''):
+            out={}
+            for key,item in value.items():
+                path=prefix+'.'+key
+                if isinstance(item,dict):out.update(flatten(item,path))
+                else:out[path]=item
+            return out
+        de=flatten(json.loads((ROOT/'custom_components/ugso_mariadb_hygiene/translations/de.json').read_text(encoding='utf-8')))
+        for locale in ['en','fr']:
+            data=flatten(json.loads((ROOT/f'custom_components/ugso_mariadb_hygiene/translations/{locale}.json').read_text(encoding='utf-8')))
+            self.assertEqual(set(data),set(de))
+            for key in de:
+                self.assertEqual(set(re.findall(r'\{\w+\}',de[key])),set(re.findall(r'\{\w+\}',data[key])),(locale,key))
+            app=yaml.safe_load((ROOT/f'ugso_mariadb_hygiene/translations/{locale}.yaml').read_text(encoding='utf-8'))
+            original=yaml.safe_load((ROOT/'ugso_mariadb_hygiene/translations/de.yaml').read_text(encoding='utf-8'))
+            self.assertEqual(set(flatten(app)),set(flatten(original)))
+
+    def test_source_identity_and_redaction(self):
+        with patch.object(datenbank,'optionen',return_value={'db_name':'one'}):
+            one=datenbank.identitaet('mariadb')
+        with patch.object(datenbank,'optionen',return_value={'db_name':'two'}):
+            self.assertNotEqual(one,datenbank.identitaet('mariadb'))
+        self.assertEqual(datenbank.public_options({'db_passwort':'secret','db_host':'core-mariadb'}),{'db_host':'core-mariadb'})
+
+    def test_running_job_keeps_its_database_options(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ,{'DBH_DATA':tmp}):
+            path=Path(tmp)/'options.json';path.write_text(json.dumps({'db_name':'original'}))
+            with datenbank.feste_optionen(datenbank.optionen()):
+                path.write_text(json.dumps({'db_name':'changed'}))
+                self.assertEqual(datenbank.optionen()['db_name'],'original')
+            self.assertEqual(datenbank.optionen()['db_name'],'changed')
+
+
+class SQLiteTests(unittest.TestCase):
+    def test_read_only_and_schema(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = str(Path(tmp)/'recorder.db')
+            con = sqlite3.connect(path); seed(con); con.close()
+            db = datenbank.oeffne(path)
+            with self.assertRaises(sqlite3.Error): db.execute('DELETE FROM states')
+            db.close()
+            self.assertEqual(kompatibilitaet.schema_der_db(path), 53)
+            self.assertGreater(datenbank.groesse(path), 0)
+
+
+@unittest.skipUnless(os.environ.get('UGSO_TEST_MARIADB_PORT'), 'local MariaDB not configured')
+class MariaDBTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import pymysql
+        cls.port = int(os.environ['UGSO_TEST_MARIADB_PORT'])
+        cls.name = 'ugso_hygiene_test_' + str(os.getpid())
+        cls.admin = pymysql.connect(host='127.0.0.1',port=cls.port,user='root',autocommit=True)
+        cls.password = __import__('secrets').token_urlsafe(30)
+        with cls.admin.cursor() as c:
+            c.execute(f'CREATE DATABASE `{cls.name}` CHARACTER SET utf8mb4')
+            c.execute("CREATE USER IF NOT EXISTS 'ugso_readonly'@'%%' IDENTIFIED BY %s", (cls.password,))
+            c.execute(f"GRANT SELECT ON `{cls.name}`.* TO 'ugso_readonly'@'%'")
+        cls.admin.select_db(cls.name)
+        seed(cls.admin, True)
+        cls.temp = tempfile.TemporaryDirectory()
+        cls.opts = dict(db_host='127.0.0.1',db_port=cls.port,db_name=cls.name,db_benutzer='ugso_readonly',db_passwort=cls.password)
+        cls.env = patch.dict(os.environ, {'DBH_DATA':cls.temp.name}); cls.env.start()
+        (Path(cls.temp.name)/'options.json').write_text(json.dumps(cls.opts))
+
+    @classmethod
+    def tearDownClass(cls):
+        with cls.admin.cursor() as c:
+            c.execute(f'DROP DATABASE `{cls.name}`')
+            c.execute("DROP USER 'ugso_readonly'@'%'")
+        cls.admin.close(); cls.env.stop(); cls.temp.cleanup()
+
+    def test_connection_and_readonly(self):
+        db = datenbank.oeffne('mariadb')
+        self.assertEqual(db.execute('SELECT COUNT(*) FROM states').fetchone()[0],5)
+        for sql in ['DELETE FROM states','UPDATE states SET state=1','SET autocommit=1']:
+            with self.assertRaises(sqlite3.DatabaseError): db.execute(sql)
+        self.assertEqual(db.execute("SELECT CAST(1.9 AS INTEGER), CAST('33.25' AS REAL)").fetchone(),(1,33.25))
+        db.close()
+
+    @unittest.skipUnless(os.environ.get('UGSO_TEST_MARIADB_BIN'), 'MariaDB dump/client not configured')
+    def test_backup_restore(self):
+        import subprocess
+        binaries=Path(os.environ['UGSO_TEST_MARIADB_BIN'])
+        common=['--no-defaults','--host=127.0.0.1',f'--port={self.port}','--user=root']
+        dump=subprocess.run([str(binaries/'mariadb-dump.exe'),*common,'--single-transaction','--skip-lock-tables',self.name],capture_output=True,check=True).stdout
+        restored=self.name+'_restored'
+        with self.admin.cursor() as c:c.execute(f'CREATE DATABASE `{restored}`')
+        try:
+            subprocess.run([str(binaries/'mariadb.exe'),*common,restored],input=dump,capture_output=True,check=True)
+            with self.admin.cursor() as c:
+                c.execute(f'SELECT COUNT(*) FROM `{restored}`.states');self.assertEqual(c.fetchone()[0],5)
+                c.execute(f'SELECT schema_version FROM `{restored}`.schema_changes');self.assertEqual(c.fetchone()[0],53)
+        finally:
+            with self.admin.cursor() as c:c.execute(f'DROP DATABASE `{restored}`')
+
+    def test_server_enforces_readonly(self):
+        db = datenbank.oeffne('mariadb')
+        with db.con.cursor() as c:
+            with self.assertRaises(Exception): c.execute('DELETE FROM states')
+        db.close()
+
+    def test_secret_is_not_in_error(self):
+        opts = dict(self.opts,db_passwort='incorrect-secret-@:%')
+        with self.assertRaises(sqlite3.DatabaseError) as ctx: datenbank.MariaDB(opts)
+        self.assertNotIn(opts['db_passwort'], str(ctx.exception))
+
+    def test_structure_and_schema(self):
+        db = datenbank.oeffne('mariadb')
+        target = str(Path(self.temp.name)/'structure.db')
+        result = struktur.erfasse(db,target)
+        self.assertEqual(result['zeilen']['states'],5)
+        self.assertTrue(result['datei']['geschaetzt'])
+        self.assertIn('states',result['spalten'])
+        db.close()
+        self.assertEqual(kompatibilitaet.schema_der_db('mariadb'),53)
+        self.assertGreater(datenbank.groesse('mariadb'),0)
+
+    def test_full_analysis_and_attributes(self):
+        cache = str(Path(self.temp.name)/'cache.db')
+        result = analyse.analyse('mariadb',cache,[],set(),set(),3650,
+            zuwachs_pfad=str(Path(self.temp.name)/'growth.db'),zuwachs_monate=24,
+            struktur_pfad=str(Path(self.temp.name)/'structure.db'),bestand_pfad=str(Path(self.temp.name)/'stock.db'))
+        self.assertEqual(result['entitaeten'],2)
+        con=sqlite3.connect(cache)
+        self.assertEqual(con.execute('SELECT SUM(n) FROM st_tage').fetchone()[0],5)
+        con.close()
+        analyse.attribut_analyse('mariadb',str(Path(self.temp.name)/'attributes.db'))
+
+    def test_values_and_event_drilldown(self):
+        data=werte.lies('mariadb','sensor.ugso_test',tage=90)
+        self.assertEqual(data['reihen']['states']['zeilen'],3)
+        self.assertTrue(data['reihen']['lts']['punkte'])
+        data=eventsplit.lies('mariadb','call_service')
+        self.assertEqual(data['zeilen'][0]['name'],'light.turn_on')
+
+    def test_statistics_delete_preview_and_limits(self):
+        class Db:
+            def query(_,sql,params=None):
+                with MariaDBTests.admin.cursor() as c:
+                    c.execute(sql.replace(':grenze','%(grenze)s'),params or {});return c.fetchall()
+            def execute(_,sql,params=None):
+                with MariaDBTests.admin.cursor() as c:
+                    c.execute(sql.replace(':grenze','%(grenze)s'),params or {});return c.rowcount
+            def commit(_): MariaDBTests.admin.commit()
+        db=Db(); limit=time.time()-2*86400
+        preview=kern.loesche(db,'statistics_short_term',['sensor.ugso_test'],limit,1,True)
+        self.assertEqual(preview['vorher'],2)
+        deleted=kern.loesche(db,'statistics_short_term',['sensor.ugso_test'],limit,1)
+        self.assertEqual(deleted['geloescht'],1)
+        self.assertEqual(deleted['rest'],1)
+
+    def test_shared_event_data_retained(self):
+        class Db:
+            def query(_,sql,params=None):
+                with MariaDBTests.admin.cursor() as c:
+                    c.execute(sql.replace(':grenze','%(grenze)s'),params or {});return c.fetchall()
+            def execute(_,sql,params=None):
+                with MariaDBTests.admin.cursor() as c:
+                    c.execute(sql.replace(':grenze','%(grenze)s'),params or {});return c.rowcount
+            def commit(_): MariaDBTests.admin.commit()
+        result=kern.loesche(Db(),'events',['call_service'],time.time()-2*86400,1)
+        self.assertEqual(result['geloescht'],1)
+        self.assertEqual(result['event_data_geloescht'],0)
+
+    def test_shared_attribute_data_retained(self):
+        class Db:
+            def query(_,sql,params=None):
+                with MariaDBTests.admin.cursor() as c:
+                    c.execute(sql.replace(':grenze','%(grenze)s'),params or {});return c.fetchall()
+            def execute(_,sql,params=None):
+                with MariaDBTests.admin.cursor() as c:
+                    c.execute(sql.replace(':grenze','%(grenze)s'),params or {});return c.rowcount
+            def commit(_):MariaDBTests.admin.commit()
+        result=kern.kuerze_attribute(Db(),['sensor.ugso_test'],time.time()-2*86400)
+        self.assertEqual(result['geloescht'],0)
+        self.assertEqual(result['behalten'],2)
+
+
+if __name__ == '__main__': unittest.main()
