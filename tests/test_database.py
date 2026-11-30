@@ -9,6 +9,7 @@ import time
 import unittest
 from datetime import datetime
 from decimal import Decimal
+from contextlib import closing
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -183,6 +184,46 @@ class MariaDBTests(unittest.TestCase):
         self.assertEqual(con.execute('SELECT SUM(n) FROM st_tage').fetchone()[0],5)
         con.close()
         analyse.attribut_analyse('mariadb',str(Path(self.temp.name)/'attributes.db'))
+
+    def test_attribute_batches_match_sqlite_and_protect_latest_for_every_entity(self):
+        # A second entity with unique old and newest attributes catches a nested
+        # streaming cursor closing the outer ID iterator after its first entity.
+        local = str(Path(self.temp.name)/'attribute-reference.db')
+        reference = sqlite3.connect(local)
+        seed(reference)
+        now = time.time()
+        additions = [
+            ("INSERT INTO state_attributes VALUES (101,101,?),(102,102,?)", ('old', 'new')),
+            ("INSERT INTO states (state_id,metadata_id,attributes_id,state,last_updated_ts) VALUES (101,2,101,?,?),(102,2,102,?,?)", ('1',now-3*86400,'2',now+60)),
+            ("INSERT INTO states (state_id,metadata_id,attributes_id,state,last_updated_ts) VALUES (103,999,1,?,?)", ('3',now)),
+            ("INSERT INTO states (state_id,metadata_id,attributes_id,state,last_updated_ts) VALUES (104,NULL,1,?,?)", ('4',now)),
+        ]
+        try:
+            for sql, params in additions:
+                reference.execute(sql, params)
+                with self.admin.cursor() as c:
+                    c.execute(sql.replace('?', '%s'), params)
+            reference.commit()
+            reference.close()
+            maria_cache = str(Path(self.temp.name)/'attribute-batched.db')
+            sqlite_cache = str(Path(self.temp.name)/'attribute-reference-cache.db')
+            analyse.attribut_analyse('mariadb', maria_cache)
+            analyse.attribut_analyse(local, sqlite_cache)
+            def rows(path):
+                with closing(sqlite3.connect(path)) as cache:
+                    # MariaDB LENGTH counts UTF-8 bytes; SQLite counts characters.
+                    # The grouping, dates and eligibility must still match exactly.
+                    return cache.execute('SELECT metadata_id,tag,art,zeilen FROM attr_tage ORDER BY metadata_id,tag,art').fetchall()
+            self.assertEqual(rows(maria_cache), rows(sqlite_cache))
+            with closing(sqlite3.connect(maria_cache)) as cache:
+                free = cache.execute("SELECT SUM(zeilen) FROM attr_tage WHERE metadata_id=2 AND art='frei'").fetchone()[0]
+                self.assertEqual(free, 1)
+                self.assertGreater(cache.execute('SELECT COUNT(*) FROM attr_tage WHERE metadata_id=999').fetchone()[0], 0)
+        finally:
+            reference.close()
+            with self.admin.cursor() as c:
+                c.execute('DELETE FROM states WHERE state_id IN (101,102,103,104)')
+                c.execute('DELETE FROM state_attributes WHERE attributes_id IN (101,102)')
 
     def test_values_and_event_drilldown(self):
         data=werte.lies('mariadb','sensor.ugso_test',tage=90)

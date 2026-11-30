@@ -454,11 +454,27 @@ def attribut_analyse(db_pfad, attr_pfad):
     _LOG.info("Attribut-Analyse gestartet%s", f" (letztes Mal {erwartet:,} Zuordnungen)".replace(",", ".") if erwartet else "")
     ha = oeffne_ha_db(db_pfad)
     abschnitte = _abschnitte_fuer(ha, time.time())          # Punkt 121: lokale Kalendertage wie die Analyse
-    cur = ha.execute(
+    gruppen_sql = (
         f"SELECT s.metadata_id, {tag_sql('MIN(s.last_updated_ts)', abschnitte)}, "
         f"{tag_sql('MAX(s.last_updated_ts)', abschnitte)}, MAX(LENGTH(a.shared_attrs)), s.attributes_id "
-        "FROM states s JOIN state_attributes a ON a.attributes_id = s.attributes_id "
-        "GROUP BY s.attributes_id, s.metadata_id")
+        "FROM states s JOIN state_attributes a ON a.attributes_id = s.attributes_id ")
+
+    def gruppen():
+        if getattr(ha, 'dialect', None) != 'mariadb':
+            yield from ha.execute(gruppen_sql + "GROUP BY s.attributes_id, s.metadata_id")
+            return
+        # Limit each GROUP BY to one indexed entity instead of sorting the entire
+        # Recorder at once. Keep the per-statement timeout and include orphaned
+        # and NULL metadata IDs as in the original query.
+        mids = ha.execute("SELECT DISTINCT metadata_id FROM states ORDER BY metadata_id").fetchall()
+        for nr, (mid,) in enumerate(mids, 1):
+            FORTSCHRITT.update(schritt=f"Attribute je Entität lesen ({nr}/{len(mids)})")
+            where = "s.metadata_id IS NULL" if mid is None else "s.metadata_id = ?"
+            params = () if mid is None else (mid,)
+            yield from ha.execute(gruppen_sql + "WHERE " + where +
+                                  " GROUP BY s.attributes_id, s.metadata_id", params)
+
+    cur = gruppen()
     agg = {}
     anzahl = 0
     # Punkt 382: Merker für die Art „frei“ – wie oft wird eine Attributzeile von verschiedenen Entitäten benutzt?
@@ -487,7 +503,9 @@ def attribut_analyse(db_pfad, attr_pfad):
     # Attribut-Aufträgen im Plan, die nichts abtrennen können (z. B. selten schreibende Entitäten, geteilte Attribute).
     FORTSCHRITT.update(zeilen=anzahl, schritt="Neueste States je Entität lesen")
     neueste = {}
-    for (mid,) in ha.execute("SELECT DISTINCT metadata_id FROM states_meta"):
+    # A MariaDB connection has only one streaming cursor. Materialize this small
+    # ID list before issuing the per-entity queries, so none are skipped.
+    for (mid,) in ha.execute("SELECT DISTINCT metadata_id FROM states_meta").fetchall():
         z = ha.execute("SELECT attributes_id FROM states WHERE metadata_id = ? ORDER BY last_updated_ts DESC LIMIT 1", (mid,)).fetchone()
         if z and z[0] is not None:
             neueste[mid] = z[0]

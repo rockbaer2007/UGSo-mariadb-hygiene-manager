@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.3 – Bounded attribute queries – 2026-11-30
+
+- Group MariaDB attributes per entity instead of one whole-Recorder GROUP BY. Retain read-only sessions and the existing statement timeout.
+- Read all entity IDs before checking their newest states, avoiding nested streaming cursors skipping later entities.
+- Compare attribute grouping against SQLite, including latest-state protection, shared attributes, orphaned IDs and NULL IDs.
+- Live 0.1.2: preserved connection and schema 53; DATETIME structure snapshots verified. Full attribute analysis still requires the 0.1.3 live check.
+
 ## 0.1.2 – MariaDB structure snapshots – 2026-11-29
 
 - Convert native MariaDB DATETIME results to SQLite-compatible text before JSON snapshots.

@@ -4,10 +4,11 @@ MariaDB support and a multilingual UGSo interface for the Home Assistant Recorde
 Fork of [RS DB Hygiene Manager](https://github.com/Raketenschnecke/rs-db-hygiene-manager)
 by Andreas Felsch. The original [MIT license and copyright](LICENSE) are retained.
 
-**Local test build 0.1.1 runs on .197: connection and Recorder schema 53 are verified.**
-The read-only main analysis found 4,462 entities; the cockpit and ring charts show real data.
-Local build 0.1.2 fixes the resulting DATETIME serialization error in structure snapshots;
-30 Python and 5 UI tests pass. Live verification of that fix is still pending.
+**Local test build 0.1.2 runs on .197: connection, Recorder schema 53 and structure snapshots are verified.**
+The cockpit, ring charts and structure views show real data. Full attribute analysis
+hit the 120-second statement limit. Local build 0.1.3 groups attributes per entity
+and checks every entity's newest state; 31 Python and 5 UI tests pass.
+Live verification of the attribute fix is still pending.
 Both deletion switches remain off and the deletion integration is not installed.
 See the [live test report](docs/LIVE_TEST_197.md).
 

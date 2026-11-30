@@ -1,5 +1,12 @@
 # Changelog
 
+## UGSo 0.1.3 – Attributanalyse je Entität
+
+- MariaDB gruppiert Attribute je Entität statt in einer einzigen Abfrage über den gesamten Recorder. Lesender Zugriff und Statement-Zeitlimit bleiben erhalten.
+- Den neuesten Zustand für alle Entitäten prüfen; ein verschachtelter Streaming-Cursor darf keine nachfolgenden Entitäten überspringen.
+- Vergleich gegen SQLite einschließlich gemeinsam genutzter Attribute und verwaister/NULL-IDs ergänzt.
+- Strukturkorrektur von 0.1.2 auf .197 erfolgreich geprüft; Live-Prüfung der Attributkorrektur steht noch aus.
+
 ## UGSo 0.1.2 – MariaDB-Strukturprüfung
 
 - Native DATETIME-Werte von MariaDB für JSON-Strukturstände als kompatiblen Text zurückgeben.

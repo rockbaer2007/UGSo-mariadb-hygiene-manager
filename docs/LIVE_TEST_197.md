@@ -166,3 +166,32 @@ Der Nutzer beendet die Sitzung; Teststand auf .197 ausdrücklich stehen lassen.
   Bestehende Anmeldedaten nicht erneut aus maskierten Browserfeldern übernehmen.
 - Nichts veröffentlicht. Lokaler MariaDB-Testserver ist beendet; keine künstlichen
   lokalen Testdatenbanken zurückgeblieben. Alle HA-Backups erhalten.
+
+## Fortsetzung am 30.11.2026 – 0.1.2 vom Nutzer installiert
+
+- Native HA-Seite bestätigt installiert und laufend: 0.1.2. Verbindungstest
+  weiterhin erfolgreich mit Schema 53; keine erneute Anmeldeübernahme.
+- Beide Löschfreigaben in der Oberfläche aus. Keine Löschintegration installiert.
+- Strukturansicht erfolgreich: Stand 30.11.2026 00:05, 4.414 registrierte
+  Recorder-Metadatensätze, ca. elf Millionen Zustände und geschätzte 5,0 GB
+  Tabellengröße. Schemaänderung 53 wird mit Datum angezeigt. Der DATETIME-Fehler
+  ist im echten Betrieb behoben. Die Zahlen sind ein Analysezeitpunkt, keine
+  Behauptung eines unveränderlichen Datenbestands.
+- Hauptkennzahlen vorhanden; vollständige Attributanalyse meldet Fehler 1969,
+  `max_statement_time exceeded`. Keine erneute belastende Wiederholung derselben
+  Gesamtgruppierung gestartet.
+- Ursache im Code: einmalige Gruppierung des gesamten Recorders nach Attribut
+  und Entität. Zusätzlich schloss eine verschachtelte Abfrage den äußeren
+  Streaming-Cursor der Metadatenliste; dadurch fehlten spätere neueste Zustände.
+- Lokale Korrektur 0.1.3: Gruppierung je metadata_id, einschließlich verwaister
+  und NULL-IDs. Den neuesten Zustand für alle Entitäten prüfen. Lesende Sessions
+  und Zeitlimit bleiben unverändert; keine DB-Indizes oder Serveroptionen ändern.
+- Neuer Vergleichstest gegen SQLite prüft Gruppierung, Tage und freie Attribute,
+  einschließlich gemeinsam genutzter Attribute und neuester Zustände mehrerer
+  Entitäten. 31 Python- und 5 UI-Tests erfolgreich; lokaler MariaDB-Testserver
+  beendet, keine synthetischen Testdatenbanken zurückgeblieben.
+- Zusätzliche lokale App-Sicherung vor der Korrektur erfolgreich: `e2aadd81`,
+  „Vor UGSo MariaDB Attributkorrektur 0.1.3 - 2026-11-30“.
+- 0.1.3 ist vorbereitet, aber noch nicht auf HA ausgeführt. Haupt- und vollständige
+  Attributanalyse nach Aktualisierung erneut prüfen. Übersetzungs- und
+  Kontrastmängel sind weiterhin offen. Keine Veröffentlichung.
