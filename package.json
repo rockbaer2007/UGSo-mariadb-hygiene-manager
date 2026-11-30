@@ -1,10 +1,10 @@
 {
   "name": "ugso-mariadb-hygiene-manager",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "private": true,
   "type": "module",
   "scripts": {
-    "test:ui": "node --test tests/ui.test.mjs",
+    "test:ui": "node --test tests/*.test.mjs",
     "i18n:extract": "node scripts/extract-i18n.mjs"
   },
   "devDependencies": {

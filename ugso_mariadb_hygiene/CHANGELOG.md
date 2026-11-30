@@ -1,5 +1,13 @@
 # Changelog
 
+## UGSo 0.1.6 – Laufzeit und Abbruchanzeige
+
+- Laufzeit aus monotoner Serveruhr statt Differenz zwischen Browser- und Serveruhr.
+- Abbruch ohne blockierenden Browserdialog; angeforderter Abbruch und angehaltener Lauf neutral sichtbar.
+- Status nach Abbruch prüfen, Abfragen serialisieren und Timer auch nach Fehlern erneut setzen.
+- EN „Auto“ korrigiert. Optionen, Anmeldungen und Attribut-Zwischenstände bleiben erhalten.
+- 41 Python- und zehn UI-/DOM-Tests lokal erfolgreich. Noch kein Update auf .197.
+
 ## UGSo 0.1.5 – Fortsetzbare Attributanalyse
 
 - MariaDB liest maximal 500 States je Primärschlüsselblock statt vollständiger Gruppen je Entität.

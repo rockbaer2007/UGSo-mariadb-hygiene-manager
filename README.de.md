@@ -3,6 +3,11 @@
 Eigenständiger Fork von [RS DB Hygiene Manager](https://github.com/Raketenschnecke/rs-db-hygiene-manager)
 von Andreas Felsch. [MIT-Lizenz und Urheberrecht](LICENSE) bleiben erhalten.
 
+**Lokaler Teststand 0.1.6:** Laufzeit serverseitig mit monotoner Uhr statt aus der
+Browseruhr berechnen; Abbruch ohne blockierenden Dialog und mit neutralem Status.
+Statusabfragen werden serialisiert und nach Fehlern erneut eingeplant. EN „Auto“
+korrigiert. Noch nicht auf .197 installiert; gespeicherte Checkpoints bleiben kompatibel.
+
 **0.1.5 ist auf .197 installiert: Start, Verbindung und Oberfläche geprüft.**
 Die App läuft ohne Analyse; automatische Analysen, Attribute und Löschfreigaben sind aus.
 Zwei kurze Attributläufe mit Abbruch und Fortsetzung sind ebenfalls geprüft.
@@ -42,7 +47,7 @@ Das Ergebnis ist eine Beobachtung über den Scanzeitraum, kein Transaktions-Snap
 Zwischenstände enthalten IDs, Zeitstempel und Längen, keine Attribut-JSON-Inhalte oder Passwörter.
 Beide Löschfreigaben bleiben aus; die Löschintegration ist nicht installiert.
 Details stehen im [Live-Prüfbericht](docs/LIVE_TEST_197.md).
-Lokal geprüft: 40 Python-Tests einschließlich MariaDB 11.4.5 und fünf UI-Tests.
+Lokal geprüft: 41 Python-Tests einschließlich MariaDB 11.4.5 und zehn UI-/DOM-Tests.
 Auf .197: ca. 10,5 und 12,5 Sekunden Laufzeit laut Serverlog. An den sechs Messpunkten
 0 bis 1,16 Prozent App-CPU und 0,08 bis 0,26 Prozent MariaDB-CPU. Das sind App-Statistiken,
 keine Messung der gesamten Hostlast und keine Obergrenze für einen langen Scan.

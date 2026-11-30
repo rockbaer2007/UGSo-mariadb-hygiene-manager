@@ -13,6 +13,7 @@ import logging
 import os
 import threading
 import time
+from time import monotonic as _monotonic
 
 from aiohttp import web
 
@@ -262,6 +263,7 @@ async def starte_job(art, fn=None, zusatz=None, danach=None):
     if Z.job:
         return False
     Z.job = {"art": art, "start": time.time(), **(zusatz or {})}
+    Z.job_monoton = _monotonic()
     stop = threading.Event()
     Z.analyse_stop = stop
 
@@ -337,7 +339,7 @@ if IM_ADDON and os.environ.get("DBH_ERLAUBT"):
 
 # Punkt 164 (0.5.4): Name und Version dieser App (vom Supervisor; ohne Supervisor aus DBH_APP_NAME/DBH_APP_VERSION) –
 # die Oberfläche zeigt damit, ob sie zur stabilen App oder zur Beta gehört
-APP = {"name": os.environ.get("DBH_APP_NAME", "UGSo MariaDB Hygiene Manager"), "version": os.environ.get("DBH_APP_VERSION", "0.1.5")}
+APP = {"name": os.environ.get("DBH_APP_NAME", "UGSo MariaDB Hygiene Manager"), "version": os.environ.get("DBH_APP_VERSION", "0.1.6")}
 SCHLUESSEL = {"wert": None}     # Zugang der Integration (Punkt 62), beim Start aus /data gelesen bzw. erzeugt
 
 
@@ -407,7 +409,10 @@ async def status(_request):
     await asyncio.to_thread(_integration_abfragen)
     integration = {"da": _INTEGRATION["da"], "exakt": _INTEGRATION["exakt"],      # Punkt 272: Chips in der Oberfläche
                    "version": _INTEGRATION["version"] if time.time() - _INTEGRATION["version_zeit"] < 300 else None}
-    return web.json_response({"job": Z.job, "letzter_job": Z.letzter_job, "fehler": Z.letzter_fehler,
+    job = dict(Z.job) if Z.job else None
+    if job is not None:
+        job['dauer_s'] = max(0, _monotonic() - getattr(Z, 'job_monoton', _monotonic()))
+    return web.json_response({"job": job, "letzter_job": Z.letzter_job, "fehler": Z.letzter_fehler,
                               "analyse": info, "attribute": attr, "optionen": datenbank.public_options(optionen()), "integration": integration,
                               "regeln_geaendert": Z.mtime(REGELN), "app": APP,
                               "pruefung": await asyncio.to_thread(pkd_pruefung),

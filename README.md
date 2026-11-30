@@ -4,6 +4,11 @@ MariaDB support and a multilingual UGSo interface for the Home Assistant Recorde
 Fork of [RS DB Hygiene Manager](https://github.com/Raketenschnecke/rs-db-hygiene-manager)
 by Andreas Felsch. The original [MIT license and copyright](LICENSE) are retained.
 
+**Local test build 0.1.6:** elapsed time comes from the server's monotonic clock,
+independent of browser time. Cancellation no longer blocks with an alert and has
+a neutral status. Polls are serialized and rearmed after errors. Corrected English
+“Auto”. Not installed on .197 yet; saved checkpoints remain compatible.
+
 **0.1.5 is installed on .197: startup, connection and interface verified.**
 The App is running without analysis; automatic scans, attributes and deletion permissions are off.
 Two short attribute runs with cancellation and resume have also been verified.
@@ -40,7 +45,7 @@ results are observations over the scan period, not a transaction snapshot.
 Checkpoints store IDs, timestamps and sizes, not attribute JSON contents or passwords.
 Both deletion switches remain off and the deletion integration is not installed.
 See the [live test report](docs/LIVE_TEST_197.md).
-Local verification: 40 Python tests including MariaDB 11.4.5 and five UI tests passed.
+Local verification: 41 Python tests including MariaDB 11.4.5 and ten UI/DOM tests passed.
 On .197: approximately 10.5 and 12.5 seconds according to server logs. Across six
 samples, App CPU was 0–1.16 percent and MariaDB CPU 0.08–0.26 percent. These are
 per-App statistics, not total host load or a guarantee for a long scan.

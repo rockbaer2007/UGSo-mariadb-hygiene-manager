@@ -58,6 +58,15 @@ class AppTests(unittest.IsolatedAsyncioTestCase):
         self.assertNotIn('never-return-this',text)
         self.assertNotIn('db_passwort',text)
 
+    async def test_job_elapsed_uses_server_monotonic_clock(self):
+        main.Z.job = {'art': 'attribute', 'start': 99999999999}
+        main.Z.job_monoton = 100
+        with patch.object(main, '_monotonic', return_value=112.5):
+            data = await (await self.client.get('/api/status')).json()
+        self.assertEqual(data['job']['dauer_s'], 12.5)
+        self.assertEqual(data['job']['start'], 99999999999)
+        self.assertNotIn('dauer_s', main.Z.job)
+
     async def test_readonly_connection_test(self):
         response=await self.client.post('/api/database/test',json={})
         self.assertEqual(response.status,200)

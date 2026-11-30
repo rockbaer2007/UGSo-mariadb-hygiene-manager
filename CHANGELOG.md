@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.6 – Reliable elapsed time and cancellation status – 2026-11-30
+
+- Return monotonic server elapsed time so browser clock differences cannot inflate job duration.
+- Replace the blocking cancellation alert with pending-button and neutral paused status.
+- Refresh after cancellation, serialize status requests and rearm polling even after errors.
+- Correct English Auto label. Preserve credentials, analysis permissions and resumable checkpoints.
+- Local verification: 41 Python tests including MariaDB and ten UI/DOM tests; no HA update yet.
+
 ## 0.1.5 – Resumable attribute pages – 2026-11-30
 
 - Replace MariaDB attribute grouping per entity with primary-key pages of at most 500 states.

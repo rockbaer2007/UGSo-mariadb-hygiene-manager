@@ -1,11 +1,11 @@
 # UGSo MariaDB Hygiene Manager – Roadmap
 
-## Stand 0.1.5 lokal und auf .197 – 30.11.2026
+## Stand 0.1.6 lokal / 0.1.5 auf .197 – 30.11.2026
 
 Die Bereiche 1 bis 4 sind lokal umgesetzt: eigene Paketidentität, MariaDB-
 Analyse, UGSo-Oberfläche mit DE/EN/FR sowie angepasste Recorder-Löschaufträge.
 Die vorhandenen Cockpit-, Diagramm-, Tabellen- und Prognoseansichten bleiben erhalten.
-40 Python-Tests und 5 UI-Tests bestanden; ein vollständiger lokaler DOM/API-Test
+41 Python-Tests und 10 UI-/DOM-Tests bestanden; ein vollständiger lokaler DOM/API-Test
 war bereits mit dem vorherigen Stand erfolgreich.
 Ein Datenbank-Dump wurde in eine zweite künstliche MariaDB-Datenbank zurückgespielt.
 
@@ -28,9 +28,10 @@ Zwei freigegebene Kurzläufe auf .197 (10,5/12,5 Sekunden) mit Laststichproben,
 Abbruch und fortgesetztem Cursor geprüft. Attributfreigabe danach wieder aus.
 Offen bleiben Langzeit-Lastmessung und die vollständige Attributauswertung,
 EN/FR-Sprachkorrekturen, Kontrast im hellen Design und jede Löschqualifizierung.
-Die Laufzeitanzeige und automatische Aktualisierung nach dem Abbruchdialog prüfen:
-UI zeigte mehrere Minuten bei wenigen tatsächlichen Sekunden; nach dem zweiten
-Abbruch war Neuladen nötig. Serverprotokoll bestätigte beide Abbrüche korrekt.
+0.1.6 korrigiert lokal die Laufzeit über die monotone Serveruhr, entfernt den
+blockierenden Abbruchdialog und serialisiert Statusabfragen mit Timer-Wiederaufnahme.
+Abbruch neutral darstellen und EN „Auto“ korrigiert. Die Live-Prüfung dieser
+Oberflächenkorrekturen steht noch aus; .197 bleibt auf 0.1.5 ohne Analysefreigaben.
 Die Löschintegration wurde nicht installiert. Siehe [Live-Prüfbericht](docs/LIVE_TEST_197.md).
 
 ## Ausgangspunkt und Status

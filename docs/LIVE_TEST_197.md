@@ -308,3 +308,22 @@ Der Nutzer beendet die Sitzung; Teststand auf .197 ausdrücklich stehen lassen.
   vermutlich Uhrabweichung, noch zu prüfen. Nach zweitem Abbruchdialog erst nach
   Neuladen korrekte Anzeige. Serverlog und Checkpoints belegen korrektes Stoppen.
 - Alle Freigaben abschließend aus. Nichts gelöscht oder veröffentlicht.
+
+## Lokale Korrektur 0.1.6 – noch nicht auf .197
+
+- Git-Sicherung vor Änderung:
+  M:/backups/UGSo-mariadb-hygiene-manager-before-status-fix-20261130.bundle.
+- API liefert die Laufzeit aus monotoner Serveruhr; Frontend verwendet keine
+  Differenz aus Browserzeit und Job-Startzeit mehr. Cache-/Datumsangaben unverändert.
+- Abbruchanfrage ohne blockierendes alert; Button zeigt Anfrage bis zur nächsten
+  Statusmeldung. Abgebrochener bzw. budgetbedingt angehaltener Lauf neutral anzeigen.
+- Statusabfragen serialisiert; Timer wird auch bei Fehlern neu gesetzt. Nach
+  Abbruch Status sofort abfragen, ohne Neuladen der Seite.
+- EN-Darstellungsmodus heißt nun Auto statt Car. Neue Texte DE/EN/FR vorhanden.
+- 41 Python-Tests einschließlich MariaDB 11.4.5 und zehn UI-/DOM-Tests erfolgreich,
+  darunter vollständige Loopback-Vorschau ohne Zugriff auf HA sowie gezielte Tests
+  mit abweichender Browseruhr, Abbruch und fehlgeschlagener Statusanfrage.
+- Python-Kompilierung und Diff-Prüfung erfolgreich. Lokale Testdienste werden
+  beendet und künstliche Datenbanken bereinigt. Checkpoint-Format nicht verändert.
+- Kein Zugriff/Update auf .197 in diesem Schritt. Dort läuft weiterhin 0.1.5
+  ohne Analysefreigaben und ohne Löschintegration. Nichts veröffentlicht.

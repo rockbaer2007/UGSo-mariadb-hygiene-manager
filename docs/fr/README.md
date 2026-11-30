@@ -3,6 +3,11 @@
 Fork indépendant de [RS DB Hygiene Manager](https://github.com/Raketenschnecke/rs-db-hygiene-manager)
 d’Andreas Felsch. La [licence MIT et les droits d’auteur](../../LICENSE) sont conservés.
 
+**Version de test locale 0.1.6 :** durée calculée par l’horloge monotone du serveur,
+indépendante de l’heure du navigateur. Arrêt sans alerte bloquante, statut neutre.
+Requêtes de statut sérialisées et reprogrammées après erreur. « Auto » corrigé en
+anglais. Pas encore installée sur .197 ; points de reprise toujours compatibles.
+
 **0.1.5 est installée sur .197 : démarrage, connexion et interface vérifiés.**
 L’application fonctionne sans analyse ; analyses automatiques, attributs et suppressions désactivés.
 Deux courts essais des attributs avec arrêt et reprise sont également vérifiés.
@@ -40,7 +45,7 @@ la durée du scan, pas un instantané transactionnel. Seuls IDs, dates et taille
 stockés dans le point de reprise, aucun contenu JSON des attributs ni mot de passe.
 Les deux autorisations de suppression restent désactivées et l’intégration de suppression n’est pas installée.
 Voir le [rapport de test réel](../LIVE_TEST_197.md).
-Vérification locale : 40 tests Python, dont MariaDB 11.4.5, et cinq tests d’interface réussis.
+Vérification locale : 41 tests Python, dont MariaDB 11.4.5, et dix tests d’interface/DOM réussis.
 Sur .197 : environ 10,5 et 12,5 secondes selon le journal serveur. Sur six mesures,
 CPU de l’application entre 0 et 1,16 pour cent, MariaDB entre 0,08 et 0,26 pour cent.
 Il s’agit de statistiques par application, pas de la charge totale de l’hôte ni
