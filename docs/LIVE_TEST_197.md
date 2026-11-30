@@ -243,3 +243,35 @@ Der Nutzer beendet die Sitzung; Teststand auf .197 ausdrücklich stehen lassen.
   längeren Scans bleiben möglich. Hauptanalyse noch nicht fortsetzbar.
 - Kein Zugriff auf .197 in diesem Arbeitsschritt, keine Installation oder
   Veröffentlichung. Dort bleibt 0.1.3 gestoppt; alle Freigaben/Einstellungen erhalten.
+
+## Installation 0.1.5 auf .197 – Start, Verbindung und Oberfläche
+
+- Nutzerfreigabe „leg los“ nach konkreter Frage zu Sicherung, Update und Prüfung
+  ohne Analyse oder Löschfreigaben. Keine neue Vollanalyse oder Belastungsprobe.
+- Eigene App-Sicherung `cfcfded2`, Name „Vor UGSo MariaDB Hygiene 0.1.5 - 2026-11-30“:
+  erfolgreich, ca. 43,95 MB; Backup-Details bestätigen App 0.1.3.
+  Vorhandene HA-/MariaDB-Vollsicherung und andere Sicherungen bleiben erhalten.
+- Bisherige bereitgestellte Dateien zusätzlich gesichert als
+  M:/backups/UGSo-mariadb-hygiene-0.1.3-staged-before-0.1.5.zip, CRC geprüft.
+- 44 App-Dateien nach Z:/ugso_mariadb_hygiene kopiert und per Hash verifiziert;
+  keine vorhandenen Zusatzdateien entfernt. Keine Integrationsdateien installiert.
+- Lokalen Katalog neu eingelesen, natives HA-Update von 0.1.3 auf 0.1.5 ausgeführt.
+  Native Info bestätigt 0.1.5 und „Wird ausgeführt“.
+- Vorher-/Nachher-Prüfsumme bestätigt Erhalt aller bisherigen Optionen einschließlich
+  der Anmeldung; kein Passwort aus einem maskierten UI-Feld gelesen oder neu gesetzt.
+- `analyse_automatisch`, `attribut_analyse_freigegeben`, `loeschen_freigegeben` und
+  `automatik_freigegeben` sind false bzw. ohne gespeicherten Wert wirksam false.
+  Systemstart, Watchdog, automatische Updates und Seitenleistenschalter unverändert aus.
+- Verbindung über „Verbindung prüfen“ erfolgreich: mariadb, Schema 53. Keine Analyse.
+  Startprotokoll zeigt keine gestartete Analyse; Abbruchknopf und Attributstart ausgeblendet.
+- Cockpit zeigt erhaltene Kennzahlen und Ringdiagramm aus dem Stand 30.11.2026 09:22.
+  Keine Behauptung neuer Analysewerte. DE/EN/FR schalten um; abschließend wieder DE.
+  Offener EN-Fehler: Auto-Darstellungsmodus heißt „Car“. Weitere Altübersetzungen und
+  heller Kontrast bleiben Gegenstand späterer Nacharbeit.
+- Nach neu geladener nativer App-Info im Leerlauf abgelesen: 0,1 Prozent App-CPU,
+  ca. 98 MB App-RAM. Einzelner Zeitpunkt, kein Belastungstest und keine Zusage
+  zur gesamten Hostlast oder zu Lastspitzen während einer späteren Analyse.
+- Recorder-Warnungen zu auto_purge und purge_keep_days 7 sind unverändert. Kein
+  Recorder-/MariaDB-/HA-/Zigbee-/MQTT-Neustart und keine Änderung dieser Einstellungen.
+- Noch offen: kurzer freigegebener Attributlauf mit Lastbeobachtung, Abbruch und
+  Fortsetzung auf .197. Dafür keine Freigabe in diesem Schritt erteilt. Nichts veröffentlicht.

@@ -4,7 +4,8 @@ MariaDB support and a multilingual UGSo interface for the Home Assistant Recorde
 Fork of [RS DB Hygiene Manager](https://github.com/Raketenschnecke/rs-db-hygiene-manager)
 by Andreas Felsch. The original [MIT license and copyright](LICENSE) are retained.
 
-**0.1.5 is a local test build. Version 0.1.3 on .197 is stopped due to high analysis load.**
+**0.1.5 is installed on .197: startup, connection and interface verified.**
+The App is running without analysis; automatic scans, attributes and deletion permissions are off.
 Connection, Recorder schema 53, structure and main analysis were verified there.
 Full attribute analysis was stopped due to load and has not been qualified.
 All cockpit, chart and table views remain available.
@@ -19,8 +20,8 @@ All cockpit, chart and table views remain available.
   queries. An in-flight SQL statement may continue until its time limit.
 - This is not a CPU quota. Individual queries may still cause load spikes. Large
   databases may exceed these limits; there is no automatic resume or false full result.
-- Credentials and completed local results are preserved. No 0.1.5 live verification
-  or automatic installation on .197 has taken place.
+- Credentials and completed local results were preserved during the update.
+  Load protection and resumable analysis have not yet been qualified on .197.
 
 ### Resumable attributes in 0.1.5
 

@@ -3,7 +3,8 @@
 Eigenständiger Fork von [RS DB Hygiene Manager](https://github.com/Raketenschnecke/rs-db-hygiene-manager)
 von Andreas Felsch. [MIT-Lizenz und Urheberrecht](LICENSE) bleiben erhalten.
 
-**0.1.5 ist ein lokaler Teststand. Auf .197 ist 0.1.3 wegen hoher Analyse-Last gestoppt.**
+**0.1.5 ist auf .197 installiert: Start, Verbindung und Oberfläche geprüft.**
+Die App läuft ohne Analyse; automatische Analysen, Attribute und Löschfreigaben sind aus.
 Verbindung, Recorder-Schema 53, Struktur und Hauptanalyse wurden dort geprüft;
 die vollständige Attributanalyse wurde wegen hoher Last abgebrochen und ist nicht qualifiziert.
 Alle Cockpit-, Diagramm- und Tabellenansichten bleiben erhalten.
@@ -19,8 +20,8 @@ Alle Cockpit-, Diagramm- und Tabellenansichten bleiben erhalten.
 - Das ist keine CPU-Quote. Auch einzelne Abfragen können Lastspitzen verursachen.
   Große Datenbanken können mit diesen Grenzen unvollständig bleiben; es gibt keine
   automatische Wiederaufnahme oder Behauptung eines vollständigen Ergebnisses.
-- Anmeldedaten und abgeschlossene lokale Ergebnisse bleiben erhalten. Kein Live-Test
-  von 0.1.5 und keine automatische Installation auf .197.
+- Anmeldedaten und abgeschlossene lokale Ergebnisse sind nach dem Update erhalten.
+  Die Lastbegrenzung und fortsetzbare Analyse sind auf .197 noch nicht qualifiziert.
 
 ### Fortsetzbare Attribute ab 0.1.5
 

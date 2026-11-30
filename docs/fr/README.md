@@ -3,7 +3,8 @@
 Fork indépendant de [RS DB Hygiene Manager](https://github.com/Raketenschnecke/rs-db-hygiene-manager)
 d’Andreas Felsch. La [licence MIT et les droits d’auteur](../../LICENSE) sont conservés.
 
-**0.1.5 est une version de test locale. Sur .197, 0.1.3 est arrêtée en raison de la charge.**
+**0.1.5 est installée sur .197 : démarrage, connexion et interface vérifiés.**
+L’application fonctionne sans analyse ; analyses automatiques, attributs et suppressions désactivés.
 Connexion, schéma Recorder 53, structure et analyse principale vérifiés.
 L’analyse complète des attributs a été arrêtée et n’est pas qualifiée.
 Les vues du cockpit, diagrammes et tableaux sont conservées.
@@ -18,8 +19,8 @@ Les vues du cockpit, diagrammes et tableaux sont conservées.
   peut continuer jusqu’à sa limite SQL.
 - Aucune limite CPU fixe : des pointes restent possibles. Une grande base peut
   dépasser ces limites ; aucune reprise automatique ni faux résultat complet.
-- Identifiants et résultats locaux terminés conservés. Aucun test réel de 0.1.5
-  ni installation automatique sur .197.
+- Identifiants et résultats locaux terminés conservés après la mise à jour.
+  Protection de charge et reprise d’analyse pas encore qualifiées sur .197.
 
 ### Reprise des attributs dans 0.1.5
 

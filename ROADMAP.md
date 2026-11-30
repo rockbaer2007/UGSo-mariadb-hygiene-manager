@@ -1,6 +1,6 @@
 # UGSo MariaDB Hygiene Manager – Roadmap
 
-## Stand 0.1.5 lokal / 0.1.3 auf .197 gestoppt – 30.11.2026
+## Stand 0.1.5 lokal und auf .197 – 30.11.2026
 
 Die Bereiche 1 bis 4 sind lokal umgesetzt: eigene Paketidentität, MariaDB-
 Analyse, UGSo-Oberfläche mit DE/EN/FR sowie angepasste Recorder-Löschaufträge.
@@ -20,6 +20,10 @@ Pausen und Abbruch und sperrt automatische sowie schwere Analysen standardmäßi
 0.1.5 ergänzt lokal fortsetzbare Attributblöcke mit 500 States und 100 Metadaten je
 Abfrage sowie einen separaten Start-/Fortsetzen-Knopf. Keine feste CPU-Quote;
 die Hauptanalyse ist weiterhin nicht fortsetzbar. Ein Scan ist kein Live-Snapshot.
+0.1.5 nach konkreter Freigabe auf .197 installiert und gestartet. Bestehende Optionen
+einschließlich Anmeldung per Prüfsumme erhalten; Verbindung mit Schema 53 erfolgreich.
+Vorhandene Kennzahlen/Diagramme und Sprachumschaltung geprüft. Keine Analyse gestartet.
+EN-Darstellungsmodus zeigt noch „Car“ statt „Auto“; Übersetzungsnacharbeit offen.
 Offen bleiben Lastmessung nach ausdrücklicher Freigabe und die vollständige Attributauswertung,
 EN/FR-Sprachkorrekturen, Kontrast im hellen Design und jede Löschqualifizierung.
 Die Löschintegration wurde nicht installiert. Siehe [Live-Prüfbericht](docs/LIVE_TEST_197.md).
