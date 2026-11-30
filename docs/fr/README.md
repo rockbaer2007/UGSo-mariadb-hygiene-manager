@@ -10,11 +10,18 @@ inchangés. Installée sur .197 : cinq contrôles de connexion réussis, aucun n
 avertissement PyMySQL depuis le démarrage. Options, cache et reprise conservés,
 autorisations désactivées. Aucun nouveau scan prolongé. [Rapport](../CONNECTION_CLEANUP_TESTS.md).
 
+**Test réel autorisé sur une seule ligne :** intégration 0.1.8 installée sur .197,
+prévisualisation Recorder : 192 candidates, zéro modification. Une seule ancienne
+ligne de statistique courte de `sensor.fake_wecker` supprimée ; 191 restantes,
+instantanés protégés inchangés. Intégration ensuite désactivée, services de suppression
+absents, autorisations désactivées et options conservées. [Rapport](../DELETE_SMOKE_RESULT_197.md).
+
 **Version locale de test 0.1.7 :** lots de suppression, caches Recorder,
 limites MariaDB et protection des métadonnées renforcés. 85 tests Python réussis,
 dont des transactions MariaDB locales et une restauration complète de données
 artificielles. Voir le [rapport de tests](../DELETE_TESTS.md) en allemand.
-Application installée sur .197, sans intégration de suppression ; aucune suppression réelle autorisée.
+Cette version 0.1.7 n’autorisait aucune suppression réelle. Le test ultérieur d’une
+seule ligne avec 0.1.8 est documenté séparément et n’autorise aucune suppression supplémentaire.
 Agrégation locale et création du cache sont désormais découpées en lots avec
 pauses et reprise. Les 1 309 719 groupes sauvegardés ont été traités entièrement
 sur le PC ; la phase finale corrigée est également vérifiée sur .197.
@@ -67,7 +74,7 @@ Les nouveaux états dépassant la limite initiale appartiennent au scan suivant.
 Modifications et purges du Recorder restent possibles : c’est une observation sur
 la durée du scan, pas un instantané transactionnel. Seuls IDs, dates et tailles sont
 stockés dans le point de reprise, aucun contenu JSON des attributs ni mot de passe.
-Les deux autorisations de suppression restent désactivées et l’intégration de suppression n’est pas installée.
+Les deux autorisations restent désactivées ; l’intégration installée ultérieurement est désactivée après le test d’une ligne.
 Voir le [rapport de test réel](../LIVE_TEST_197.md).
 Vérification locale : 41 tests Python, dont MariaDB 11.4.5, et dix tests d’interface/DOM réussis.
 Sur .197 : environ 10,5 et 12,5 secondes selon le journal serveur. Sur six mesures,

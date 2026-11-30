@@ -10,11 +10,18 @@ Auf .197 installiert: fünf erfolgreiche Verbindungsprüfungen, keine neue PyMyS
 Warnung seit App-Start. Einstellungen, Cache und Checkpoint erhalten, alle Freigaben
 aus. Kein langer Scan wiederholt. [Prüfbericht](docs/CONNECTION_CLEANUP_TESTS.md).
 
+**Freigegebener Ein-Zeilen-Test:** Integration 0.1.8 auf .197 installiert,
+Recorder-Vorschau mit 192 Kandidaten und null Änderungen. Genau eine alte
+Kurzzeitzeile von `sensor.fake_wecker` entfernt; Rest 191, Vergleichswerte erhalten.
+Integration danach deaktiviert, Löschdienste nicht mehr verfügbar, App-Freigaben
+aus und Einstellungen erhalten. [Live-Prüfbericht](docs/DELETE_SMOKE_RESULT_197.md).
+
 **Lokaler Teststand 0.1.7:** Löschpakete, Recorder-Cachepflege, MariaDB-Zeitlimits
 und Metadaten-Schutz sind überarbeitet. 85 Python-Tests einschließlich echter
 lokaler MariaDB-Transaktionen und vollständiger Wiederherstellung künstlicher
 Daten bestanden. Siehe [Löschprüfbericht](docs/DELETE_TESTS.md).
-Die App ist auf .197 installiert, die Löschintegration nicht; kein realer Löschlauf freigegeben.
+Dieser 0.1.7-Stand enthielt keine reale Löschfreigabe. Der spätere Einzeltest mit
+0.1.8 ist oben getrennt dokumentiert und erlaubt keine weitere Löschung.
 Auch lokale Attributauswertung und Cache-Aufbau erfolgen jetzt in fortsetzbaren,
 pausierenden Paketen. Die gesicherte Kopie mit 1.309.719 Gruppen wurde auf dem PC
 vollständig verarbeitet; der korrigierte Abschluss ist auch auf .197 erfolgreich geprüft.
@@ -69,7 +76,7 @@ alter Zwischenstand beginnen neu. Neue States oberhalb der anfänglichen ID-Gren
 gehören zum nächsten Scan. Live-Änderungen und Recorder-Purges werden nicht eingefroren:
 Das Ergebnis ist eine Beobachtung über den Scanzeitraum, kein Transaktions-Snapshot.
 Zwischenstände enthalten IDs, Zeitstempel und Längen, keine Attribut-JSON-Inhalte oder Passwörter.
-Beide Löschfreigaben bleiben aus; die Löschintegration ist nicht installiert.
+Beide Löschfreigaben bleiben aus; die später installierte Integration ist nach dem Einzeltest deaktiviert.
 Details stehen im [Live-Prüfbericht](docs/LIVE_TEST_197.md).
 Lokal geprüft: 41 Python-Tests einschließlich MariaDB 11.4.5 und zehn UI-/DOM-Tests.
 Auf .197: ca. 10,5 und 12,5 Sekunden Laufzeit laut Serverlog. An den sechs Messpunkten

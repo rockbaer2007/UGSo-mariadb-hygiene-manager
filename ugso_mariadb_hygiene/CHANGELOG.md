@@ -2,6 +2,7 @@
 
 ## UGSo 0.1.8 – Verbindung sauber schließen
 
+- Gesondert freigegebener Einzeltest auf .197: HA/MariaDB/App frisch gesichert, Integration installiert, Recorder-Vorschau 192/0, genau eine alte Kurzzeit-Testzeile entfernt, Rest 191. Vergleichswerte erhalten; Integration danach deaktiviert, Dienste entfernt, Einstellungen unverändert. Keine Freigabe für allgemeine Löschläufe.
 - Fertig gelesene Recorder-Verbindung vor der lokalen Attributausgabe regulär schließen.
 - Bei Abbruch Streaming-Ergebnis ohne Nachlesen verwerfen. PyMySQL-Cursor und Ergebnis greifen bei der Freigabe nicht mehr auf den geschlossenen Socket zu; wiederholtes Aufräumen ist sicher.
 - Warnung mit lokaler MariaDB reproduziert und behoben: gespeicherten Abschluss, reguläres Schließen, Abbruch und bereits geschlossenen Transport geprüft.

@@ -2,6 +2,7 @@
 
 ## 0.1.8 – Clean read-connection shutdown – 2026-11-30
 
+- Separately authorized live deletion test on .197: fresh HA/MariaDB/App backup, integration installed, Recorder preview 192/0, exactly one old short-term test row removed, 191 remain. Protected snapshots unchanged; integration disabled and purge services absent afterwards, settings preserved. No general purge authorization.
 - Close the fully read Recorder connection normally before local attribute output.
 - When cancelling, discard the closed connection's streaming result without draining unread rows. Prevent PyMySQL cursor/result destructors from reading the closed socket; repeated cleanup is safe.
 - Reproduce the 0.1.7 warning with a real local MariaDB and verify saved-output resume, normal close, abort and an already closed transport without unraisable exceptions.

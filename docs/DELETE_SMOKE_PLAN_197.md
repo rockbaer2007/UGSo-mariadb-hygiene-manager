@@ -4,6 +4,10 @@ Stand: 30.11.2026. **Entwurf, kein Löschauftrag und keine Installationsfreigabe
 App 0.1.8 bleibt installiert, alle vier Freigaben bleiben aus. Keine Löschintegration
 installieren, keine Regeln ändern, keinen Löschdienst aufrufen.
 
+Historischer Vorbereitungsstand. Nach gesondertem Nutzerauftrag am selben Tag
+umgesetzt: genau eine Zeile gelöscht, Integration anschließend deaktiviert.
+Aktueller [Ergebnisbericht](DELETE_SMOKE_RESULT_197.md); kein Auftrag für weitere Zeilen.
+
 ## Konkreter Umfang für eine spätere Freigabe
 
 | Parameter | Grenze |

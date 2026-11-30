@@ -3,6 +3,10 @@
 Stand 30.11.2026. Korrektur lokal geprüft und anschließend mit ausdrücklicher
 Nutzerfreigabe als 0.1.8 auf .197 aktualisiert. Keine Löschintegration, keine Veröffentlichung.
 
+Das beschreibt die damalige Verbindungsprüfung. Der später gesondert freigegebene
+Ein-Zeilen-Löschtest samt anschließend deaktivierter Integration ist im
+[separaten Ergebnisbericht](DELETE_SMOKE_RESULT_197.md) dokumentiert.
+
 ## Sicherung und Ursache
 
 - Sauberen Git-Stand ca9a4ad vor Änderung vollständig gesichert:

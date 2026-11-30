@@ -502,3 +502,16 @@ Der Nutzer beendet die Sitzung; Teststand auf .197 ausdrücklich stehen lassen.
   samt Optionsvergleich 0,057 Sekunden. Kein neuer Vollscan.
 - Einstellungen unverändert, alle Freigaben aus, keine Löschintegration, nichts gelöscht.
   Kein Integrationstest oder Löschauftrag; Details im [Testplan](DELETE_SMOKE_PLAN_197.md).
+
+## Erster freigegebener Ein-Zeilen-Test erfolgreich
+
+- Frische Sicherung 298705aa (HA, MariaDB, eigene App); Integration 0.1.8 installiert,
+  YAML unverändert, Konfigurationsprüfung und ein HA-Neustart erfolgreich.
+- Echte Recorder-Zählvorschau: 192 Kandidaten, 0 Änderungen. Danach genau ein
+  Schreibaufruf mit maximal einer Zeile: ID 48063804 entfernt, Rest 191.
+- Alle übrigen alten Kurzzeitwerte sowie die gezielt gesicherten Metadaten-,
+  Langzeit-, State- und Nachbarzeilen unverändert. Recorder schreibt weiter.
+- Neue Integration danach deaktiviert, Löschdienste nicht mehr registriert.
+  Alle App-Freigaben aus und Optionen einschließlich Anmeldung unverändert.
+- [Umfang, Nachweise und Grenzen](DELETE_SMOKE_RESULT_197.md). Keine Veröffentlichung
+  und keine Freigabe für einen weiteren oder allgemeinen Löschlauf.

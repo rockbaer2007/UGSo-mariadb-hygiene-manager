@@ -10,11 +10,18 @@ preview test was skipped. Installed on .197: five successful connection checks,
 no new PyMySQL warning since startup. Settings, cache and checkpoint unchanged;
 all permissions off. No long scan repeated. [Cleanup test report](docs/CONNECTION_CLEANUP_TESTS.md).
 
+**Authorized one-row live test:** integration 0.1.8 installed on .197, Recorder
+preview returned 192 candidates and zero changes. Exactly one old short-term row
+of `sensor.fake_wecker` was removed; 191 remain, protected snapshots unchanged.
+Integration disabled afterwards, purge services absent, App permissions off and
+settings preserved. [Live deletion report](docs/DELETE_SMOKE_RESULT_197.md).
+
 **Local test build 0.1.7:** deletion batches, Recorder cache updates, MariaDB
 timeouts and metadata protection have been strengthened. 85 Python tests passed,
 including real local MariaDB transactions and full synthetic dump restoration.
 See the [deletion test report](docs/DELETE_TESTS.md). The App is installed on .197;
-the deletion integration is not installed and production deletion is not authorized.
+the 0.1.7 work did not authorize production deletion. The later one-row 0.1.8 test
+is documented separately above; it grants no permission for further deletion.
 Local attribute aggregation and cache publication now also use resumable,
 paused pages. The saved 1,309,719-group checkpoint completed on the PC;
 the corrected final phase also completed on .197. [Output test report](docs/OUTPUT_TESTS.md).
@@ -64,7 +71,7 @@ completed scans and checkpoints older than 24 hours start afresh. New states abo
 initial upper ID belong to the next scan. Live edits and Recorder purges are not frozen:
 results are observations over the scan period, not a transaction snapshot.
 Checkpoints store IDs, timestamps and sizes, not attribute JSON contents or passwords.
-Both deletion switches remain off and the deletion integration is not installed.
+Both deletion switches remain off. The subsequently installed integration is disabled after the one-row test.
 See the [live test report](docs/LIVE_TEST_197.md).
 Local verification: 41 Python tests including MariaDB 11.4.5 and ten UI/DOM tests passed.
 On .197: approximately 10.5 and 12.5 seconds according to server logs. Across six

@@ -45,14 +45,18 @@
   und neun UI-Tests bestanden. Auf .197 aktualisiert: fünf erfolgreiche
   Verbindungsprüfungen ohne neue Warnung, Einstellungen und Cache unverändert.
   Kein langer Scan wiederholt. [Prüfbericht](docs/CONNECTION_CLEANUP_TESTS.md).
-- Konkreter Ein-Zeilen-Test auf .197 vorbereitet, ohne Installation oder Löschung;
-  [Testplan](docs/DELETE_SMOKE_PLAN_197.md). Vor Installation/Ausführung gesonderte
-  Freigabe und frische Recorder-Vorschau erforderlich. Sicherung von HA, MariaDB
+- Zunächst Ein-Zeilen-Test auf .197 vorbereitet, ohne Installation oder Löschung;
+  [historischer Testplan](docs/DELETE_SMOKE_PLAN_197.md). Sicherung von HA, MariaDB
   und eigener App `99208f81` erfolgreich angelegt, PC-Kopie/Archivinhalt geprüft.
 - Frische schreibgeschützte SQL-Vorschau auf .197 am 30.11.2026 20:50 MEZ:
   192 passende alte Kurzzeitzeilen; erster Kandidat ID 48063804 gesichert.
-  Keine Integration installiert und keine Zeile gelöscht. Vor späterer Ausführung
-  Kandidat/Identität erneut prüfen; konkrete Installations-/Löschfreigaben fehlen weiterhin.
+  Damals keine Integration installiert und keine Zeile gelöscht. Kandidat und
+  Identität wurden für den nachfolgenden gesondert freigegebenen Einzeltest erneut geprüft.
+- Danach gesondert freigegebener Live-Test erfolgreich: Sicherung 298705aa,
+  Integration 0.1.8 installiert, Zählmodus 192/0, genau ID 48063804 gelöscht,
+  Rest 191 und Vergleichswerte unverändert. Integration anschließend deaktiviert,
+  Dienste entfernt, alle App-Freigaben aus. [Prüfbericht](docs/DELETE_SMOKE_RESULT_197.md).
+  Kein Auftrag für weitere Zeilen oder allgemeine Löschläufe.
 
 ## Stand 0.1.6 auf .197 – 30.11.2026
 
