@@ -1,5 +1,30 @@
 # UGSo MariaDB Hygiene Manager – Roadmap
 
+## Gesicherter Feierabendstand – 30.11.2026
+
+- Nutzer beendet die Arbeit für heute. Keine weiteren HA-Zugriffe, Installationen,
+  Löschtests oder Veröffentlichungen ohne neuen Auftrag beginnen.
+- Auf .197 läuft App 0.1.8. PyMySQL-Korrektur lokal und Verbindungsabschluss live geprüft.
+- Integration 0.1.8 installiert, nach erfolgreichem Einzeltest durch Benutzer deaktiviert;
+  purge/purge_states nicht mehr registriert. Alle vier App-Freigaben false.
+- Frische Vorhersicherung 298705aa enthält HA, MariaDB und eigene App. Ältere
+  Sicherungen und PC-Kopie der Vorbereitungssicherung 99208f81 erhalten.
+- Echte Recorder-Vorschau: 192 Kandidaten, 0 Änderungen. Danach genau eine alte
+  Kurzzeitzeile von sensor.fake_wecker gelöscht: ID 48063804, Rest 191.
+  Geschützte Vergleichswerte unverändert, Recorder schreibt weiter.
+- Einstellungen einschließlich Anmeldung und configuration.yaml unverändert.
+  Temporären Testhelfer auf HA entfernt, Prüfdateien erhalten.
+- Ergebnis/README DE/EN/FR dokumentiert; lokaler Arbeitscommit feece1b.
+  ZIP: M:/backups/UGSo-mariadb-hygiene-manager-0.1.8-local-test.zip.
+  Keine Veröffentlichung, kein Push und keine Nachricht an RS versendet.
+- Später offen: weitere Testumfänge bzw. App-Anbindung separat festlegen;
+  Einzeltest ist keine Freigabe für weitere Zeilen oder allgemeine Löschläufe.
+  Vor späterer Veröffentlichung Sammelrepo, Würdigung von RS und Nachricht mit
+  konkreten Anpassungen sowie deren Gründen berücksichtigen (siehe unten).
+- Nachweise: [Einzeltest](docs/DELETE_SMOKE_RESULT_197.md),
+  [Verbindungsabschluss](docs/CONNECTION_CLEANUP_TESTS.md),
+  [Live-Verlauf](docs/LIVE_TEST_197.md).
+
 ## Zur späteren Veröffentlichung vorgemerkt – Nutzerwunsch 30.11.2026
 
 - Nach abgeschlossener Prüfung ins UGSo-Sammelrepo aufnehmen. Noch keine Veröffentlichung auslösen.
