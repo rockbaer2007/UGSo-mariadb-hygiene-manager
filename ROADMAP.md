@@ -49,6 +49,10 @@
   [Testplan](docs/DELETE_SMOKE_PLAN_197.md). Vor Installation/Ausführung gesonderte
   Freigabe und frische Recorder-Vorschau erforderlich. Sicherung von HA, MariaDB
   und eigener App `99208f81` erfolgreich angelegt, PC-Kopie/Archivinhalt geprüft.
+- Frische schreibgeschützte SQL-Vorschau auf .197 am 30.11.2026 20:50 MEZ:
+  192 passende alte Kurzzeitzeilen; erster Kandidat ID 48063804 gesichert.
+  Keine Integration installiert und keine Zeile gelöscht. Vor späterer Ausführung
+  Kandidat/Identität erneut prüfen; konkrete Installations-/Löschfreigaben fehlen weiterhin.
 
 ## Stand 0.1.6 auf .197 – 30.11.2026
 

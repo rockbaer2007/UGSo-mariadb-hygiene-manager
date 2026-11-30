@@ -490,3 +490,15 @@ Der Nutzer beendet die Sitzung; Teststand auf .197 ausdrücklich stehen lassen.
   keine frische Recorder-Löschvorschau. SQL-Vorlage nur lesend vorbereitet, nicht ausgeführt.
 - Nach Sicherung Verbindung/Schema 53 und aktive Sperren in der UI bestätigt.
   [Konkreter Entwurf mit Grenzen und offenen Voraussetzungen](DELETE_SMOKE_PLAN_197.md).
+
+## Frische Zählvorschau für sensor.fake_wecker
+
+- 30.11.2026 20:50 MEZ, ausdrücklicher Nutzerauftrag, vorhandener MariaDB-Client.
+  Server bestätigt schreibgeschützte Transaktion; nur SELECTs, danach ROLLBACK.
+- `core-mariadb:3306`, `homeassistant`, Server-ID 1, Schema 53, Metadaten-ID 2425.
+- 729 Kurzzeitzeilen, davon 192 vor 29.11.2026 00:00 MEZ; daneben 60 Langzeitzeilen
+  und 53 States. Erster Kandidat ID 48063804 vom 28.11.2026 08:00 MEZ.
+- Exakte Werte des ersten und zweiten Kandidaten privat gesichert. Finale Abfrage
+  samt Optionsvergleich 0,057 Sekunden. Kein neuer Vollscan.
+- Einstellungen unverändert, alle Freigaben aus, keine Löschintegration, nichts gelöscht.
+  Kein Integrationstest oder Löschauftrag; Details im [Testplan](DELETE_SMOKE_PLAN_197.md).

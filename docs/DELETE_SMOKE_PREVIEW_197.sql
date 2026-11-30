@@ -1,4 +1,5 @@
--- Prepared read-only inspection; NOT executed on .197.
+-- Read-only inspection template. Equivalent bounded SELECTs were executed on
+-- .197 on 2026-11-30 at 20:50 CET; see DELETE_SMOKE_PLAN_197.md.
 -- No deletion statements, no persistent session settings, no credentials.
 -- Confirm the actual Recorder server/database before using any result.
 START TRANSACTION READ ONLY;

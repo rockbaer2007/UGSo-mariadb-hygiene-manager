@@ -73,6 +73,35 @@ alte Zeile. ID, Zeitstempel und Werte vorher gesondert sichern; bei Änderung st
 - App-Freigaben schützen App-Dispatch; direkte Integration-Dienste sind ein eigener
   Zugangspfad. Daher jetzt gar nicht installieren und später nur gezielt freigeben.
 
+## Frische Zählvorschau am 30.11.2026 um 20:50 MEZ
+
+- Mit ausdrücklichem Nutzerauftrag über den bereits vorhandenen MariaDB-Client
+  auf .197 durchgeführt. Keine Installation oder Konfigurationsänderung nötig.
+- Ziel: `core-mariadb:3306`, Datenbank `homeassistant`, Server-ID 1, Schema 53.
+  Statistik-ID `sensor.fake_wecker`, Metadaten-ID 2425.
+- Explizit schreibgeschützte Transaktion, vom Server bestätigt (`tx_read_only=1`),
+  abschließend ROLLBACK. Nur SELECTs; fünf Sekunden SQL- und zwei Sekunden
+  Sperrwarte-Limit je Abfrage. Letzter Durchlauf einschließlich Optionsvergleich 0,057 s.
+- Aktuell 729 Kurzzeitzeilen insgesamt, davon **192 strikt vor der Zeitgrenze**.
+  Daneben 60 Langzeitzeilen und 53 States; nur gezielte Entitätszählungen.
+- Erster Kandidat nach Primärschlüssel: **ID 48063804**, Metadaten-ID 2425,
+  Start 28.11.2026 08:00 MEZ (`1795849200`), created_ts `1795849510.6368494`;
+  mean/min/max jeweils 1, state/sum/last_reset_ts jeweils NULL.
+- Zweiter Kandidat zur Gegenprüfung: ID 48064782, 28.11.2026 08:05 MEZ,
+  mean/min/max jeweils 1. Neueste Kurzzeitzeile: ID 48781587, 30.11.2026 20:40 MEZ.
+- Vollständige Options-Prüfsummen vor/nach der Abfrage identisch, alle Freigaben aus,
+  App 0.1.8 läuft. Keine Löschintegration installiert, **0 Zeilen gelöscht**.
+- MariaDB gab den Bool-Wert zunächst als unquotiertes `ON` in JSON_OBJECT aus;
+  für den dokumentierten Durchlauf explizit numerisch gecastet. Auch die vorherigen
+  Formatprüfungen waren ausschließlich lesend; keine Abfrage zu Schreibzwecken.
+- Privater Nachweis samt exakten Kandidatenwerten:
+  `M:/backups/UGSo-fake-wecker-count-20261130.json`.
+
+Das ist eine frische SQL-Zählvorschau, **kein Test der noch nicht installierten
+Recorder-Integration**. Es bleibt bei maximal einer Zeile als späterem Vorschlag.
+Vor einer späteren Löschung Identität und unveränderte Kandidaten-ID erneut
+prüfen; Installation und Löschung benötigen weiterhin gesonderte Freigaben.
+
 ## Sicherungsnachweis und aktuelle Sperren
 
 - Sicherung `99208f81`, „Vor UGSo Loeschtest-Vorbereitung - 2026-11-30“.
