@@ -33,13 +33,15 @@
 
 ## Lokaler Stand 0.1.7 – Löschprüfung 30.11.2026
 
-- 79 Python-Tests einschließlich echter lokaler MariaDB-Transaktionen bestanden.
+- 85 Python-Tests einschließlich echter lokaler MariaDB-Transaktionen bestanden.
 - Kleine bestätigte Löschpakete, sofortige Recorder-Cachepflege, Metadaten-Schutz,
   SQL-/Sperrwarte-Limits und vollständige Wiederherstellung künstlicher Daten geprüft.
 - Nur lokaler Teststand; Bericht: [DELETE_TESTS.md](docs/DELETE_TESTS.md).
 - Auf .197 bleibt 0.1.6 installiert, ohne Löschintegration und ohne Löschfreigaben.
-  Vollständiger Attribut-Lesetest mit temporärer Steuerung in Drei-Minuten-Abschnitten
-  und 30 Sekunden Ruhe läuft noch; Abschlussphase und Endergebnis nicht bestätigt.
+  Langtest: alle Datenbankblöcke und Metadaten gelesen; Laststopp in der lokalen
+  Abschlussphase. Quelle bleibt erhalten. 0.1.7 zerlegt auch diesen Abschluss in
+  fortsetzbare Pakete; reale Zwischenstandskopie lokal vollständig verarbeitet.
+  Korrigierten Abschluss noch auf HA prüfen: [OUTPUT_TESTS.md](docs/OUTPUT_TESTS.md).
 - Erst danach konkrete HA-Prüfung der Löschanbindung und passende Sicherung planen.
 
 ## Stand 0.1.6 auf .197 – 30.11.2026

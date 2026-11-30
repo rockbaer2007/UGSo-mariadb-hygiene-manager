@@ -5,10 +5,13 @@ Fork of [RS DB Hygiene Manager](https://github.com/Raketenschnecke/rs-db-hygiene
 by Andreas Felsch. The original [MIT license and copyright](LICENSE) are retained.
 
 **Local test build 0.1.7:** deletion batches, Recorder cache updates, MariaDB
-timeouts and metadata protection have been strengthened. 79 Python tests passed,
+timeouts and metadata protection have been strengthened. 85 Python tests passed,
 including real local MariaDB transactions and full synthetic dump restoration.
 See the [deletion test report](docs/DELETE_TESTS.md). This build is not installed
 on HA and does not authorize production deletion.
+Local attribute aggregation and cache publication now also use resumable,
+paused pages. The saved 1,309,719-group checkpoint completed on the PC;
+the corrected final phase still needs its HA test. [Output test report](docs/OUTPUT_TESTS.md).
 
 **0.1.6:** elapsed time comes from the server's monotonic clock,
 independent of browser time. Cancellation no longer blocks with an alert and has
@@ -16,8 +19,9 @@ a neutral status. Polls are serialized and rearmed after errors. Corrected Engli
 “Auto”. Verified on .197; saved checkpoints remain compatible.
 
 **0.1.6 is installed on .197: startup, connection, elapsed time and cancellation status verified.**
-Automatic scans and deletion remain off. A temporary supervised read-only full
-attribute test is running in short segments with rests; its final result is pending.
+All analysis and deletion permissions are off again. The long test read every
+database page and all 4,440 metadata entries, then the load guard stopped the
+local output phase at 25.23 percent App CPU. The checkpoint is intact.
 Short attribute runs with cancellation and resume have also been verified across the update.
 Connection, Recorder schema 53, structure and main analysis were verified there.
 Full attribute analysis was stopped due to load and has not been qualified.

@@ -4,10 +4,14 @@ Fork indépendant de [RS DB Hygiene Manager](https://github.com/Raketenschnecke/
 d’Andreas Felsch. La [licence MIT et les droits d’auteur](../../LICENSE) sont conservés.
 
 **Version locale de test 0.1.7 :** lots de suppression, caches Recorder,
-limites MariaDB et protection des métadonnées renforcés. 79 tests Python réussis,
+limites MariaDB et protection des métadonnées renforcés. 85 tests Python réussis,
 dont des transactions MariaDB locales et une restauration complète de données
 artificielles. Voir le [rapport de tests](../DELETE_TESTS.md) en allemand.
 Non installée dans HA ; aucune suppression de données réelles autorisée.
+Agrégation locale et création du cache sont désormais découpées en lots avec
+pauses et reprise. Les 1 309 719 groupes sauvegardés ont été traités entièrement
+sur le PC ; la phase finale corrigée reste à vérifier dans HA.
+[Rapport de la phase finale](../OUTPUT_TESTS.md) en allemand.
 
 **0.1.6 :** durée calculée par l’horloge monotone du serveur,
 indépendante de l’heure du navigateur. Arrêt sans alerte bloquante, statut neutre.
@@ -15,9 +19,9 @@ Requêtes de statut sérialisées et reprogrammées après erreur. « Auto » co
 anglais. Vérifiée sur .197 ; points de reprise toujours compatibles.
 
 **0.1.6 est installée sur .197 : démarrage, connexion, durée et affichage après arrêt vérifiés.**
-Analyses automatiques et suppressions restent désactivées. Un test temporaire
-de lecture complète des attributs est en cours, par segments avec pauses et
-surveillance de charge ; son résultat final reste à vérifier.
+Toutes les autorisations d’analyse et de suppression sont à nouveau désactivées.
+Le test prolongé a lu toutes les pages et 4 440 métadonnées ; le contrôle de charge
+a arrêté la phase locale finale à 25,23 % CPU de l’application. Reprise sauvegardée et intacte.
 De courts essais avec arrêt et reprise sont également vérifiés après la mise à jour.
 Connexion, schéma Recorder 53, structure et analyse principale vérifiés.
 L’analyse complète des attributs a été arrêtée et n’est pas qualifiée.

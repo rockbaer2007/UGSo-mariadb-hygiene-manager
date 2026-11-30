@@ -1,5 +1,7 @@
 {
   "en": {
+    "Lokale Attributgruppen auswerten": "Evaluate local attribute groups",
+    "Attributcache vorbereiten": "Prepare attribute cache",
     "Auto": "Auto",
     "MariaDB-Port": "MariaDB port", "MariaDB-Lesebenutzer": "MariaDB read-only user", "Passwort des Lesebenutzers": "Read-only user password",
     "Eigener Benutzer mit SELECT-Rechten auf die Recorder-Datenbank. Keine Schreibrechte erforderlich.": "Separate user with SELECT privileges on the Recorder database. No write privileges required.",
@@ -11,6 +13,8 @@
     "Analyse, Aufbewahrung und kontrollierte Bereinigung": "Analysis, retention and controlled cleanup"
   },
   "fr": {
+    "Lokale Attributgruppen auswerten": "Analyser les groupes d’attributs locaux",
+    "Attributcache vorbereiten": "Préparer le cache des attributs",
     "MariaDB-Port": "Port MariaDB", "MariaDB-Lesebenutzer": "Utilisateur MariaDB en lecture seule", "Passwort des Lesebenutzers": "Mot de passe de l’utilisateur en lecture seule",
     "Eigener Benutzer mit SELECT-Rechten auf die Recorder-Datenbank. Keine Schreibrechte erforderlich.": "Utilisateur distinct disposant du droit SELECT sur la base Recorder. Aucun droit d’écriture requis.",
     "Hell": "Clair", "Dunkel": "Sombre", "Darstellung": "Apparence", "Sprache": "Langue",

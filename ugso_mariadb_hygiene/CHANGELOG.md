@@ -2,6 +2,9 @@
 
 ## UGSo 0.1.7 – Löschprüfung mit künstlichen Daten
 
+- Lokale Attributauswertung und Cache-Aufbau in fortsetzbare, pausierende 500er-Pakete zerlegt. Fertige Datenbank-Lesephase bleibt erhalten.
+- Geteilte Attribute per indexgestützter Existenzprüfung statt wiederholtem Vollzählen prüfen; alte Ausgabejournale sowie NULL-Schlüssel nach Wiederaufnahme abgesichert.
+- 0.1.6 las live alle Datenbankblöcke; Lastwächter stoppte die lokale Ausgabe bei 25,23 Prozent App-CPU. Korrigierter Abschluss mit 1,3 Millionen Gruppen auf dem PC erfolgreich; HA-Prüfung noch ausstehend.
 - Ausgewählte Zeilen und unbenutzte Nutzdaten gemeinsam je Paket bestätigen; Recorder-Caches sofort danach aktualisieren, auch bei späteren Paketfehlern.
 - Gemeinsam genutzte Daten, neueste States und Verweise ohne Zeitstempel erhalten. Endliche Grenzen und ganze Zeilenlimits prüfen.
 - Statistik-Metadaten erst entfernen, wenn Langzeit- und Kurzzeitstatistik leer sind; kein Umgehen der Tabellen- oder Zeilengrenze.

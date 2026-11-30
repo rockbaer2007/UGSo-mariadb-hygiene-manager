@@ -8,8 +8,8 @@ keine Recorder-Daten dort gelöscht. Version 0.1.6 bleibt dort unverändert.
 
 Vor den Änderungen: verifiziertes Git-Bundle
 `M:/backups/UGSo-mariadb-hygiene-manager-before-full-test-20261130.bundle`.
-79 Python-Tests erfolgreich, davon 33 neue Lösch-/Anbindungstests und fünf Tests
-für die temporäre Steuerung des vollständigen Lesetests.
+85 Python-Tests erfolgreich, davon 33 neue Lösch-/Anbindungstests, fünf Tests
+für die temporäre Teststeuerung und sechs für den fortsetzbaren lokalen Abschluss.
 Zehn UI-/DOM-Tests einschließlich vollständiger synthetischer Vorschau mit allen
 Ansichten, Diagrammen und DE/EN/FR ebenfalls erfolgreich. Syntax- und Diff-Prüfung bestanden.
 
@@ -51,7 +51,8 @@ Die Integration nutzt Recorder-internen Code; HA-Updates müssen erneut geprüft
 
 ## Vor echten Löschläufen weiterhin offen
 
-- Vollständigen Attribut-Lesetest auf .197 einschließlich Abschlussphase auswerten.
+- Korrigierte Abschlussphase 0.1.7 noch auf HA prüfen. Alle Datenbankblöcke sind
+  bereits gelesen; die lokale Abschlussprüfung ist in [OUTPUT_TESTS.md](OUTPUT_TESTS.md) dokumentiert.
 - Frische Hauptanalyse, konkrete kleine Auswahl und Vergleich von Vorschau und
   tatsächlich gewählter Datenbank. Hauptanalysen sind noch nicht fortsetzbar.
 - Erst danach separat über Installation und einen konkret begrenzten HA-Test

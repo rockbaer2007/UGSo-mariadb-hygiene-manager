@@ -4,7 +4,6 @@ This is an observation over time, not a transaction snapshot of the live Recorde
 New states above the initial upper ID belong to the next scan.
 """
 import json
-import os
 import sqlite3
 import time
 
@@ -13,11 +12,105 @@ import lastschutz
 
 BLOCK = 500
 META_BLOCK = 100
+OUTPUT_BLOCK = 500
 
 
 def pruefen():
     if lastschutz.AKTIV.get():
         lastschutz.AKTIV.get().pruefen()
+
+
+def _pause():
+    if grenzen := lastschutz.AKTIV.get():
+        grenzen.vor_abfrage()
+
+
+def ausgabe(local, pfad, schema, tag, ersetzen, fortschritt, info, start, resumed):
+    """Resume local aggregation and publication without rereading the Recorder.
+
+    Aggregates and their source cursor share one checkpoint transaction. The
+    unpublished output stores its own publish cursor in the same transaction as
+    each inserted page, including rows containing NULL metadata IDs or days.
+    """
+    def speichern(**values):
+        local.executemany('INSERT OR REPLACE INTO scan VALUES (?,?)',
+                          ((key, str(value)) for key,value in values.items()))
+        info.update({key:str(value) for key,value in values.items()})
+
+    local.execute('''CREATE TABLE IF NOT EXISTS output_summen (
+        mid TEXT,day TEXT,art TEXT,n INTEGER,bytes INTEGER,PRIMARY KEY(mid,day,art))''')
+    if info.get('output_format') != '2':
+        with local:
+            local.execute('DELETE FROM output_summen')
+            speichern(output_format=2, output_cursor=0, output_count=0, phase='output')
+
+    while info['phase'] == 'output':
+        _pause()
+        pruefen()
+        cursor = int(info['output_cursor'])
+        fortschritt.update(schritt='Lokale Attributgruppen auswerten',zeilen=int(info['output_count']))
+        rows = local.execute('''SELECT g.rowid,g.mid,g.first_ts,g.last_ts,g.bytes,g.aid,
+                EXISTS(SELECT 1 FROM gruppen h WHERE h.aid=g.aid AND h.rowid<>g.rowid),n.aid
+            FROM gruppen g LEFT JOIN neueste n ON n.mid=g.mid
+            WHERE g.rowid>? ORDER BY g.rowid LIMIT ?''', (cursor,OUTPUT_BLOCK)).fetchall()
+        pruefen()
+        with local:
+            if not rows:
+                speichern(phase='publish')
+                break
+            for rowid, mid, first, last, size, aid, shared, latest in rows:
+                for art,ts in (('erst',first),('letzt',last),('frei',last)):
+                    if art == 'frei' and (shared or latest == aid):
+                        continue
+                    local.execute('''INSERT INTO output_summen VALUES (?,?,?,?,?)
+                        ON CONFLICT(mid,day,art) DO UPDATE SET n=n+1,bytes=bytes+excluded.bytes''',
+                        (mid,json.dumps(tag(ts) if ts is not None else None),art,1,size))
+            speichern(output_cursor=rows[-1][0], output_count=int(info['output_count'])+len(rows))
+        fortschritt['zeilen'] = int(info['output_count'])
+
+    neu = pfad + '.neu'
+    output = sqlite3.connect(neu)
+    source = json.dumps([info['fingerprint'],info['started'],info['upper'],2])
+    try:
+        # Opening the existing unpublished DB lets SQLite recover a hot journal
+        # from a stopped older version before resetting that temporary result.
+        try:
+            published = dict(output.execute('SELECT schluessel,wert FROM info'))
+        except sqlite3.OperationalError:
+            published = {}
+        if published.get('_output_source') != source:
+            output.executescript('DROP TABLE IF EXISTS info; DROP TABLE IF EXISTS attr_tage; DROP TABLE IF EXISTS summen;' + schema)
+            with output:
+                output.executemany('INSERT INTO info VALUES (?,?)',
+                                   [('_output_source',source),('_output_cursor','0')])
+            published = {'_output_cursor':'0'}
+        cursor = int(published['_output_cursor'])
+        while True:
+            _pause()
+            pruefen()
+            fortschritt.update(schritt='Attributcache vorbereiten',zeilen=int(info['output_count']))
+            rows = local.execute('SELECT rowid,mid,day,art,n,bytes FROM output_summen WHERE rowid>? ORDER BY rowid LIMIT ?',
+                                 (cursor,OUTPUT_BLOCK)).fetchall()
+            pruefen()
+            if not rows:
+                break
+            with output:
+                output.executemany('INSERT INTO attr_tage VALUES (?,?,?,?,?)',
+                    ((json.loads(mid),json.loads(day),art,n,size) for rid,mid,day,art,n,size in rows))
+                output.execute("INSERT OR REPLACE INTO info VALUES ('_output_cursor',?)",(str(rows[-1][0]),))
+            cursor = rows[-1][0]
+        result = {'analyse_zeit':time.time(),'analyse_dauer_s':round(time.time()-start,1),
+                  'zuordnungen':int(info['output_count']),'mit_frei':1,'scan_beginn':info['started'],
+                  'scan_bis_state_id':int(info['upper']),'scan_fortgesetzt':int(resumed)}
+        with output:
+            output.executemany('INSERT OR REPLACE INTO info VALUES (?,?)',((key,str(value)) for key,value in result.items()))
+    finally:
+        output.close()
+    pruefen()
+    ersetzen(neu,pfad)
+    with local:
+        speichern(complete=1)
+    return {'dauer_s':result['analyse_dauer_s'],'zuordnungen':result['zuordnungen'],'fortgesetzt':resumed}
 
 
 def analyse(ha, pfad, schema, tag, ersetzen, fortschritt):
@@ -32,6 +125,8 @@ def analyse(ha, pfad, schema, tag, ersetzen, fortschritt):
                 PRIMARY KEY (mid, aid));
             CREATE INDEX IF NOT EXISTS gruppen_aid ON gruppen(aid);
             CREATE TABLE IF NOT EXISTS neueste (mid TEXT PRIMARY KEY, aid INTEGER);
+            CREATE TABLE IF NOT EXISTS output_summen (
+                mid TEXT,day TEXT,art TEXT,n INTEGER,bytes INTEGER,PRIMARY KEY(mid,day,art));
         ''')
         fingerprint = json.dumps(['scan-v1', datenbank.identitaet('mariadb'),
             ha.execute('SELECT @@server_id').fetchone()[0],
@@ -44,7 +139,7 @@ def analyse(ha, pfad, schema, tag, ersetzen, fortschritt):
                 or int(info.get('upper', '0')) > maximum
                 or time.time() - float(info.get('started', '0')) > 86400):
             with local:
-                for table in ('scan', 'gruppen', 'neueste'):
+                for table in ('scan', 'gruppen', 'neueste', 'output_summen'):
                     local.execute('DELETE FROM ' + table)
                 info = dict(fingerprint=fingerprint, upper=str(maximum), cursor='0',
                             meta_cursor='-1', phase='states', started=str(time.time()), complete='0')
@@ -106,50 +201,9 @@ def analyse(ha, pfad, schema, tag, ersetzen, fortschritt):
                 speichern(meta_cursor=rows[-1][0])
             info['meta_cursor'] = str(rows[-1][0])
 
-        pruefen()
-        fortschritt.update(schritt='Lokale Attributgruppen auswerten')
-        neu = pfad + '.neu'
-        if os.path.exists(neu):
-            os.remove(neu)
-        output = sqlite3.connect(neu)
-        try:
-            output.executescript(schema)
-            # JSON keys distinguish NULL from real metadata IDs. SQLite's normal
-            # composite UNIQUE constraint does not merge rows containing NULL.
-            output.execute('''CREATE TABLE summen (mid TEXT,day TEXT,art TEXT,n INTEGER,bytes INTEGER,
-                              PRIMARY KEY(mid,day,art))''')
-            count = 0
-            for mid, first, last, size, aid, uses, latest in local.execute('''
-                    SELECT g.mid,g.first_ts,g.last_ts,g.bytes,g.aid,
-                        (SELECT COUNT(*) FROM gruppen h WHERE h.aid=g.aid),n.aid
-                    FROM gruppen g LEFT JOIN neueste n ON n.mid=g.mid'''):
-                if count % 500 == 0:
-                    pruefen()
-                count += 1
-                for art, ts in (('erst', first), ('letzt', last), ('frei', last)):
-                    if art == 'frei' and (uses != 1 or latest == aid):
-                        continue
-                    output.execute('''INSERT INTO summen VALUES (?,?,?,?,?)
-                        ON CONFLICT(mid,day,art) DO UPDATE SET
-                        n=n+1,bytes=bytes+excluded.bytes''',
-                        (mid, json.dumps(tag(ts) if ts is not None else None), art, 1, size))
-            for mid, day, art, n, size in output.execute('SELECT mid,day,art,n,bytes FROM summen'):
-                output.execute('INSERT INTO attr_tage VALUES (?,?,?,?,?)',
-                               (json.loads(mid), json.loads(day), art, n, size))
-            output.execute('DROP TABLE summen')
-            pruefen()
-            result = {'analyse_zeit': time.time(), 'analyse_dauer_s': round(time.time()-start, 1),
-                      'zuordnungen': count, 'mit_frei': 1, 'scan_beginn': info['started'],
-                      'scan_bis_state_id': upper, 'scan_fortgesetzt': int(resumed)}
-            output.executemany('INSERT INTO info VALUES (?,?)', ((k, str(v)) for k,v in result.items()))
-            output.commit()
-        finally:
-            output.close()
-        pruefen()
-        ersetzen(neu, pfad)
-        with local:
-            speichern(complete=1)
-        return {'dauer_s': result['analyse_dauer_s'], 'zuordnungen': count, 'fortgesetzt': resumed}
+        # Local completion needs no open Recorder transaction or connection.
+        ha.abort()
+        return ausgabe(local,pfad,schema,tag,ersetzen,fortschritt,info,start,resumed)
     finally:
         local.close()
         ha.abort()

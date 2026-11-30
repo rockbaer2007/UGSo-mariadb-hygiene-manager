@@ -20,6 +20,10 @@ const walk = node => {
     else if (value && typeof value === 'object') walk(value);
   }
 };
+// Backend progress labels are reviewed alongside the frontend overrides.
+for (const entries of Object.values(JSON.parse(fs.readFileSync('scripts/locale-overrides.json','utf8')))) {
+  Object.keys(entries).forEach(add);
+}
 for (const m of html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)) walk(parse(m[1], { ecmaVersion: 'latest' }));
 walk(parse(fs.readFileSync('ugso_mariadb_hygiene/app/static/ugso.js','utf8'), {ecmaVersion:'latest'}));
 for (const locale of ['de','en']) {

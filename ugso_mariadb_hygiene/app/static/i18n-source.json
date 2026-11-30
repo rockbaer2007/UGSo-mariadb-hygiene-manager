@@ -3192,5 +3192,7 @@
   "✓ wirkungsneutral – an keiner Entität und keinem Event-Typ ändert sich ein wirksamer Wert",
   "🔒 Schutz aus Auswahl anlegen",
   "🔒 geschützt",
-  "🔒 schutz"
+  "🔒 schutz",
+  "Lokale Attributgruppen auswerten",
+  "Attributcache vorbereiten"
 ]

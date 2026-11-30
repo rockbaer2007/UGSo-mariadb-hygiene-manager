@@ -4,10 +4,14 @@ Eigenständiger Fork von [RS DB Hygiene Manager](https://github.com/Raketenschne
 von Andreas Felsch. [MIT-Lizenz und Urheberrecht](LICENSE) bleiben erhalten.
 
 **Lokaler Teststand 0.1.7:** Löschpakete, Recorder-Cachepflege, MariaDB-Zeitlimits
-und Metadaten-Schutz sind überarbeitet. 79 Python-Tests einschließlich echter
+und Metadaten-Schutz sind überarbeitet. 85 Python-Tests einschließlich echter
 lokaler MariaDB-Transaktionen und vollständiger Wiederherstellung künstlicher
 Daten bestanden. Siehe [Löschprüfbericht](docs/DELETE_TESTS.md).
 Noch nicht auf HA installiert; kein realer Löschlauf freigegeben.
+Auch lokale Attributauswertung und Cache-Aufbau erfolgen jetzt in fortsetzbaren,
+pausierenden Paketen. Die gesicherte Kopie mit 1.309.719 Gruppen wurde auf dem PC
+vollständig verarbeitet; der korrigierte Abschluss muss noch auf HA geprüft werden.
+[Prüfbericht zum Abschluss](docs/OUTPUT_TESTS.md).
 
 **0.1.6:** Laufzeit serverseitig mit monotoner Uhr statt aus der
 Browseruhr berechnen; Abbruch ohne blockierenden Dialog und mit neutralem Status.
@@ -15,9 +19,9 @@ Statusabfragen werden serialisiert und nach Fehlern erneut eingeplant. EN „Aut
 korrigiert. Auf .197 geprüft; gespeicherte Checkpoints bleiben kompatibel.
 
 **0.1.6 ist auf .197 installiert: Start, Verbindung, Laufzeit und Abbruchanzeige geprüft.**
-Automatische Analysen und Löschfreigaben bleiben aus. Ein temporär überwachter,
-vollständiger Attribut-Lesetest läuft in kurzen Abschnitten mit Ruhepausen;
-das abschließende Ergebnis steht noch aus.
+Alle Analyse- und Löschfreigaben sind wieder aus. Der Langtest las sämtliche
+Datenbankblöcke und 4.440 Metadatensätze; der Lastwächter stoppte danach die
+lokale Abschlussphase bei 25,23 Prozent App-CPU. Der Zwischenstand ist intakt.
 Kurze Attributläufe mit Abbruch und Fortsetzung sind auch über das Update hinweg geprüft.
 Verbindung, Recorder-Schema 53, Struktur und Hauptanalyse wurden dort geprüft;
 die vollständige Attributanalyse wurde wegen hoher Last abgebrochen und ist nicht qualifiziert.

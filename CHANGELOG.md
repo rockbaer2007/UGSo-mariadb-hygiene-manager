@@ -2,6 +2,9 @@
 
 ## 0.1.7 – Local deletion qualification – 2026-11-30
 
+- Resume local attribute aggregation and cache publication in paused 500-row pages; retain the completed Recorder-read checkpoint when the final phase stops.
+- Replace repeated full reference counts with an indexed existence check. Recover interrupted legacy output journals and avoid duplicate NULL-key rows after resume.
+- 0.1.6 live long test completed all database reads; external guard stopped local output at 25.23 percent App CPU. Corrected 1.3-million-group output completed on the PC; HA verification remains pending.
 - Commit each selected row batch together with its unreferenced payload cleanup; evict Recorder caches after every committed batch, even if a later batch fails.
 - Protect shared payloads, newest states and missing-timestamp references. Validate finite cutoffs and integer row limits.
 - Clear statistic metadata only after both long- and short-term tables are empty; preserve the explicit table and row limit.

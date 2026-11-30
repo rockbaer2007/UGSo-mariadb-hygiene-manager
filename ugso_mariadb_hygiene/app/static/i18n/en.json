@@ -3204,5 +3204,7 @@
   "yellow": "yellow",
   "{grund} Until then, the UGSo MariaDB Hygiene Manager does not delete anything; Analyzes continue, your data remains unchanged. Details: Database schema {schema}, released {freigegeben}.": "{grund} Until then, the UGSo MariaDB Hygiene Manager does not delete anything; Analyzes continue, your data remains unchanged. Details: Database schema {schema}, released {freigegeben}.",
   "Ältere Läufe werden gelöscht; 0 = unbegrenzt. Die Monatssumme je Entität bleibt immer erhalten.": "Older runs will be deleted; 0 = unlimited. The monthly total for each entity is always retained.",
-  "Löschvorschau": "Deletion preview"
+  "Löschvorschau": "Deletion preview",
+  "Lokale Attributgruppen auswerten": "Evaluate local attribute groups",
+  "Attributcache vorbereiten": "Prepare attribute cache"
 }

@@ -3204,5 +3204,7 @@
   "yellow": "jaune",
   "{grund} Until then, the UGSo MariaDB Hygiene Manager does not delete anything; Analyzes continue, your data remains unchanged. Details: Database schema {schema}, released {freigegeben}.": "{grund} Jusque-là, le gestionnaire d'hygiène UGSo MariaDB ne supprime rien ; Les analyses continuent, vos données restent inchangées. Détails : Schéma de base de données {schema}, publié {freigegeben}.",
   "Ältere Läufe werden gelöscht; 0 = unbegrenzt. Die Monatssumme je Entität bleibt immer erhalten.": "les exécutions plus anciennes seront supprimées ; 0 = illimité. Le total mensuel de chaque entité est toujours retenu.",
-  "Löschvorschau": "Aperçu des suppressions"
+  "Löschvorschau": "Aperçu des suppressions",
+  "Lokale Attributgruppen auswerten": "Analyser les groupes d’attributs locaux",
+  "Attributcache vorbereiten": "Préparer le cache des attributs"
 }

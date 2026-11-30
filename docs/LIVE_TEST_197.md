@@ -396,7 +396,7 @@ Der Nutzer beendet die Sitzung; Teststand auf .197 ausdrücklich stehen lassen.
   Nachricht an Andreas Felsch und ausdrücklicher Würdigung der hervorragenden
   RS-Vorarbeit in der Doku dauerhaft in ROADMAP.md festgehalten. Noch nichts versendet/veröffentlicht.
 
-## Vollständiger Attribut-Lesetest – laufende Prüfung am 30.11.2026
+## Vollständiger Attribut-Lesetest – Laststopp am 30.11.2026
 
 - Auftrag „mach die tests und dann geh die löschfunktion an“. Vorbereitete temporäre
   Teststeuerung auf dem PC geprüft, fünf isolierte Tests erfolgreich.
@@ -413,7 +413,30 @@ Der Nutzer beendet die Sitzung; Teststand auf .197 ausdrücklich stehen lassen.
   sämtliche ungemessenen Spitzen. HA, MariaDB, MQTT und Zigbee nicht neu starten.
 - Fortschritt ohne Zugangsdaten unter `/share/ugso-db-fulltest-20261130/progress.json`;
   Datei `STOP` im selben Testordner beendet den Ablauf nach dem nächsten Prüftakt.
-- Reguläre Pausen und erneuter Start mehrerer Abschnitte bereits bestätigt.
-  **Vollständiger Abschluss ist noch nicht bestätigt.** Nach Ende müssen Freigabe,
-  übrige Optionen, finale Caches und Nachsicherung kontrolliert werden.
+- Reguläre Pausen und erneuter Start mehrerer Abschnitte bestätigt.
+  **Vollständiger Abschluss ist noch nicht bestätigt.** Der gesicherte Endstand
+  und die zurückgesetzten Freigaben sind im folgenden Abschnitt dokumentiert.
 - Löschänderungen 0.1.7 bleiben separat lokal; siehe [Löschprüfbericht](DELETE_TESTS.md).
+
+### Ergebnis und gesicherter Abschlussstand
+
+- 64 Segmente, davon 63 reguläre Zeitlimit-Stopps mit Pause und Fortsetzung.
+  Gesamtdauer der Teststeuerung rund 3 Stunden 46 Minuten. Keine SQL-Fehlermeldung
+  als Abbruchursache: Der externe Lastwächter stoppte im 64. Segment die Hygiene-App.
+- Die letzte Stichprobe ist absichtlich unvollständig, weil der Wächter nach der
+  eigenen App-Prüfung stoppte: **893 Hygiene-Proben, Maximum 25,23 Prozent**;
+  **892 MariaDB-Proben, Maximum 5,43 Prozent**. Das sind App-Metriken, keine gesamte Hostlast.
+- Danach Attributfreigabe false und übrige Optionen per Prüfsumme unverändert.
+  Nur eigene App neu gestartet. Nachsicherung `1c1d068c`, „Nach UGSo vollständigem
+  Attributtest 0.1.6 - Fortschritt“. Keine Löschintegration, nichts gelöscht.
+- Lokale Sicherung `M:/backups/UGSo-attribute-fulltest-0.1.6-20261130.tar`;
+  vollständige Messdaten `M:/backups/UGSo-db-fulltest-20261130.json`.
+- SQLite-Zwischenstand per `integrity_check` bestätigt: cursor=upper=352237907,
+  meta_cursor=9048, 4.440 Metadatensätze, 1.309.719 Gruppen, phase=output, complete=0.
+  Es gibt noch keinen veröffentlichten fertigen Attributcache auf .197.
+- Damit sind alle Quellblöcke bereits gelesen. Die lokale Ausgabe war noch nicht
+  pausierend/fortsetzbar genug. Korrektur ausschließlich lokal in 0.1.7 vorbereitet;
+  vorhandener Zwischenstand wird weiterverwendet, keine erneute vierstündige Lesephase nötig.
+- Abschließende Browserkontrolle: 0.1.6 läuft im Leerlauf, Attributknopf ausgeblendet,
+  Lösch-/Automatik-Sperren sichtbar; Verbindung erneut erfolgreich mit Schema 53.
+- Lokale Prüfung der korrigierten Abschlussphase: [OUTPUT_TESTS.md](OUTPUT_TESTS.md).
