@@ -24,8 +24,13 @@ die Hauptanalyse ist weiterhin nicht fortsetzbar. Ein Scan ist kein Live-Snapsho
 einschließlich Anmeldung per Prüfsumme erhalten; Verbindung mit Schema 53 erfolgreich.
 Vorhandene Kennzahlen/Diagramme und Sprachumschaltung geprüft. Keine Analyse gestartet.
 EN-Darstellungsmodus zeigt noch „Car“ statt „Auto“; Übersetzungsnacharbeit offen.
-Offen bleiben Lastmessung nach ausdrücklicher Freigabe und die vollständige Attributauswertung,
+Zwei freigegebene Kurzläufe auf .197 (10,5/12,5 Sekunden) mit Laststichproben,
+Abbruch und fortgesetztem Cursor geprüft. Attributfreigabe danach wieder aus.
+Offen bleiben Langzeit-Lastmessung und die vollständige Attributauswertung,
 EN/FR-Sprachkorrekturen, Kontrast im hellen Design und jede Löschqualifizierung.
+Die Laufzeitanzeige und automatische Aktualisierung nach dem Abbruchdialog prüfen:
+UI zeigte mehrere Minuten bei wenigen tatsächlichen Sekunden; nach dem zweiten
+Abbruch war Neuladen nötig. Serverprotokoll bestätigte beide Abbrüche korrekt.
 Die Löschintegration wurde nicht installiert. Siehe [Live-Prüfbericht](docs/LIVE_TEST_197.md).
 
 ## Ausgangspunkt und Status

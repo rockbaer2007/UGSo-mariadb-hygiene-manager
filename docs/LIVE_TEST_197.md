@@ -275,3 +275,36 @@ Der Nutzer beendet die Sitzung; Teststand auf .197 ausdrücklich stehen lassen.
   Recorder-/MariaDB-/HA-/Zigbee-/MQTT-Neustart und keine Änderung dieser Einstellungen.
 - Noch offen: kurzer freigegebener Attributlauf mit Lastbeobachtung, Abbruch und
   Fortsetzung auf .197. Dafür keine Freigabe in diesem Schritt erteilt. Nichts veröffentlicht.
+
+## Attribut-Kurztest auf .197 – Abbruch und Fortsetzung
+
+- Anschließend Nutzerfreigabe „mach weiter“ für den angekündigten Kurztest.
+- Frische App-Sicherung `8355124a`, Name „Vor UGSo Attribut-Kurztest 0.1.5 - 2026-11-30“.
+  Frühere Voll-/App-Sicherungen erhalten. Keine Löschintegration installiert.
+- Nur `attribut_analyse_freigegeben` vorübergehend true gesetzt. Supervisor-Optionen
+  werden hier erst beim Containerstart in /data/options.json übernommen; deshalb
+  nur die eigene Hygiene-App neu gestartet. HA/MariaDB/Zigbee/MQTT nicht neu gestartet.
+- Ausgangswerte: App-CPU 0,0 Prozent, MariaDB 0,03 Prozent; App-RAM ca. 98 MB.
+- Nur separaten Attributknopf verwendet, keine Haupt-/Vollanalyse gestartet.
+  Serverprotokoll: erster Lauf 14:56:46,107 bis 14:56:56,604 (ca. 10,5 s), zweiter
+  Lauf 14:58:26,642 bis 14:58:39,161 (ca. 12,5 s). Beide explizit abgebrochen.
+- Drei Stichproben je Lauf, gemeldet durch Supervisor-App-Statistiken:
+  erster Lauf App 0,31/0,99/0,0 Prozent, MariaDB 0,24/0,26/0,08 Prozent;
+  zweiter Lauf App 0,8/0,85/1,16 Prozent, MariaDB 0,15/0,17/0,09 Prozent.
+  App-RAM ca. 98–101 MB. Keine Aussage über gesamte Host-CPU oder Spitzen zwischen
+  Stichproben; kein vollständiger Scan und keine langfristige Lastqualifizierung.
+- Nach jedem Abbruch eigene App-Sicherung zur beweisbaren Checkpoint-Prüfung:
+  `356e2b5f` (Zwischenstand 1), `c8db1f08` (Zwischenstand 2).
+  Lokale Kopien M:/backups/UGSo-attribute-test-0.1.5-checkpoint-1.tar und -2.tar.
+  Nur data/attribute.db.scan daraus in eigene lokale SQLite-Dateien gelesen.
+- Verifiziert: gleiche Zielkennung, Startzeit und obere ID-Grenze 352237907;
+  Cursor steigt von 341723768 auf 341733768, Gruppen von 1.817 auf 3.649.
+  Beide complete=0 und phase=states. Damit Fortsetzung desselben Scans bestätigt;
+  kein fertiger Attributcache publiziert. Metadaten-/Abschlussphase noch nicht live geprüft.
+- Nach Test Attributfreigabe auf false zurückgesetzt, alle sonstigen Optionen
+  einschließlich Anmeldung per Prüfsumme unverändert. Nur Hygiene-App neu gestartet,
+  beide Analyseknöpfe für laufenden Job/Attribute ausgeblendet. App bleibt im Leerlauf.
+- Aufgefallen: UI zeigt mehrere Minuten Laufzeit bei wenigen echten Sekunden;
+  vermutlich Uhrabweichung, noch zu prüfen. Nach zweitem Abbruchdialog erst nach
+  Neuladen korrekte Anzeige. Serverlog und Checkpoints belegen korrektes Stoppen.
+- Alle Freigaben abschließend aus. Nichts gelöscht oder veröffentlicht.

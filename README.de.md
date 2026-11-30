@@ -5,6 +5,7 @@ von Andreas Felsch. [MIT-Lizenz und Urheberrecht](LICENSE) bleiben erhalten.
 
 **0.1.5 ist auf .197 installiert: Start, Verbindung und Oberfläche geprüft.**
 Die App läuft ohne Analyse; automatische Analysen, Attribute und Löschfreigaben sind aus.
+Zwei kurze Attributläufe mit Abbruch und Fortsetzung sind ebenfalls geprüft.
 Verbindung, Recorder-Schema 53, Struktur und Hauptanalyse wurden dort geprüft;
 die vollständige Attributanalyse wurde wegen hoher Last abgebrochen und ist nicht qualifiziert.
 Alle Cockpit-, Diagramm- und Tabellenansichten bleiben erhalten.
@@ -21,7 +22,8 @@ Alle Cockpit-, Diagramm- und Tabellenansichten bleiben erhalten.
   Große Datenbanken können mit diesen Grenzen unvollständig bleiben; es gibt keine
   automatische Wiederaufnahme oder Behauptung eines vollständigen Ergebnisses.
 - Anmeldedaten und abgeschlossene lokale Ergebnisse sind nach dem Update erhalten.
-  Die Lastbegrenzung und fortsetzbare Analyse sind auf .197 noch nicht qualifiziert.
+  Abbruch und Fortsetzung sind auf .197 in zwei Kurzläufen geprüft. Ein vollständiger
+  Durchlauf und seine langfristige Last sind noch nicht qualifiziert.
 
 ### Fortsetzbare Attribute ab 0.1.5
 
@@ -41,6 +43,9 @@ Zwischenstände enthalten IDs, Zeitstempel und Längen, keine Attribut-JSON-Inha
 Beide Löschfreigaben bleiben aus; die Löschintegration ist nicht installiert.
 Details stehen im [Live-Prüfbericht](docs/LIVE_TEST_197.md).
 Lokal geprüft: 40 Python-Tests einschließlich MariaDB 11.4.5 und fünf UI-Tests.
+Auf .197: ca. 10,5 und 12,5 Sekunden Laufzeit laut Serverlog. An den sechs Messpunkten
+0 bis 1,16 Prozent App-CPU und 0,08 bis 0,26 Prozent MariaDB-CPU. Das sind App-Statistiken,
+keine Messung der gesamten Hostlast und keine Obergrenze für einen langen Scan.
 
 ## Oberfläche und Anzeigen
 

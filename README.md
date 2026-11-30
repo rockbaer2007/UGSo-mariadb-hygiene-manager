@@ -6,6 +6,7 @@ by Andreas Felsch. The original [MIT license and copyright](LICENSE) are retaine
 
 **0.1.5 is installed on .197: startup, connection and interface verified.**
 The App is running without analysis; automatic scans, attributes and deletion permissions are off.
+Two short attribute runs with cancellation and resume have also been verified.
 Connection, Recorder schema 53, structure and main analysis were verified there.
 Full attribute analysis was stopped due to load and has not been qualified.
 All cockpit, chart and table views remain available.
@@ -21,7 +22,8 @@ All cockpit, chart and table views remain available.
 - This is not a CPU quota. Individual queries may still cause load spikes. Large
   databases may exceed these limits; there is no automatic resume or false full result.
 - Credentials and completed local results were preserved during the update.
-  Load protection and resumable analysis have not yet been qualified on .197.
+  Cancellation and resume were verified in two short runs on .197. A full scan
+  and its sustained load have not yet been qualified.
 
 ### Resumable attributes in 0.1.5
 
@@ -39,6 +41,9 @@ Checkpoints store IDs, timestamps and sizes, not attribute JSON contents or pass
 Both deletion switches remain off and the deletion integration is not installed.
 See the [live test report](docs/LIVE_TEST_197.md).
 Local verification: 40 Python tests including MariaDB 11.4.5 and five UI tests passed.
+On .197: approximately 10.5 and 12.5 seconds according to server logs. Across six
+samples, App CPU was 0–1.16 percent and MariaDB CPU 0.08–0.26 percent. These are
+per-App statistics, not total host load or a guarantee for a long scan.
 
 [Deutsch](README.de.md) · [Français](docs/fr/README.md) · [Upstream documentation (historical SQLite version)](docs/UPSTREAM_README.md)
 

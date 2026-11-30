@@ -5,6 +5,7 @@ d’Andreas Felsch. La [licence MIT et les droits d’auteur](../../LICENSE) son
 
 **0.1.5 est installée sur .197 : démarrage, connexion et interface vérifiés.**
 L’application fonctionne sans analyse ; analyses automatiques, attributs et suppressions désactivés.
+Deux courts essais des attributs avec arrêt et reprise sont également vérifiés.
 Connexion, schéma Recorder 53, structure et analyse principale vérifiés.
 L’analyse complète des attributs a été arrêtée et n’est pas qualifiée.
 Les vues du cockpit, diagrammes et tableaux sont conservées.
@@ -20,7 +21,8 @@ Les vues du cockpit, diagrammes et tableaux sont conservées.
 - Aucune limite CPU fixe : des pointes restent possibles. Une grande base peut
   dépasser ces limites ; aucune reprise automatique ni faux résultat complet.
 - Identifiants et résultats locaux terminés conservés après la mise à jour.
-  Protection de charge et reprise d’analyse pas encore qualifiées sur .197.
+  Arrêt et reprise vérifiés sur .197 lors de deux courts essais. Un scan complet
+  et sa charge prolongée ne sont pas encore qualifiés.
 
 ### Reprise des attributs dans 0.1.5
 
@@ -39,6 +41,10 @@ stockés dans le point de reprise, aucun contenu JSON des attributs ni mot de pa
 Les deux autorisations de suppression restent désactivées et l’intégration de suppression n’est pas installée.
 Voir le [rapport de test réel](../LIVE_TEST_197.md).
 Vérification locale : 40 tests Python, dont MariaDB 11.4.5, et cinq tests d’interface réussis.
+Sur .197 : environ 10,5 et 12,5 secondes selon le journal serveur. Sur six mesures,
+CPU de l’application entre 0 et 1,16 pour cent, MariaDB entre 0,08 et 0,26 pour cent.
+Il s’agit de statistiques par application, pas de la charge totale de l’hôte ni
+d’une garantie pour un scan long.
 
 ## Affichage
 
