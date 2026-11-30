@@ -5,7 +5,7 @@
 - Close the fully read Recorder connection normally before local attribute output.
 - When cancelling, discard the closed connection's streaming result without draining unread rows. Prevent PyMySQL cursor/result destructors from reading the closed socket; repeated cleanup is safe.
 - Reproduce the 0.1.7 warning with a real local MariaDB and verify saved-output resume, normal close, abort and an already closed transport without unraisable exceptions.
-- 88 Python tests passed with local MariaDB; nine UI tests passed, optional preview test skipped. Settings/schema/checkpoint formats unchanged. Local build only; .197 remains on 0.1.7, no deletion integration installed and no publication.
+- 88 Python tests passed with local MariaDB; nine UI tests passed, optional preview test skipped. Updated on .197: five successful connection checks, no new cleanup warning since App start. Settings, cache and checkpoint preserved; no long scan repeated, no deletion integration installed and no publication.
 
 ## 0.1.7 – Local deletion qualification – 2026-11-30
 

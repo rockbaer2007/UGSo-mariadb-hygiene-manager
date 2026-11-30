@@ -74,5 +74,6 @@ Protokoll: sauberes Schließen der fertig gelesenen Verbindung separat korrigier
 und gezielt prüfen. Den ausdrücklich freigegebenen 0.1.7-Teststand nicht still ändern.
 
 Nachtrag: in 0.1.8 lokal behoben und mit echter MariaDB geprüft, siehe
-[CONNECTION_CLEANUP_TESTS.md](CONNECTION_CLEANUP_TESTS.md). .197 unverändert auf 0.1.7;
-Live-Prüfung der Korrektur noch offen.
+[CONNECTION_CLEANUP_TESTS.md](CONNECTION_CLEANUP_TESTS.md). Anschließend 0.1.8 auf .197
+aktualisiert und Verbindungsabschluss fünfmal ohne neue Warnung geprüft. Fertiger
+Cache und Checkpoint bytegenau erhalten; kein erneuter vollständiger Scan.

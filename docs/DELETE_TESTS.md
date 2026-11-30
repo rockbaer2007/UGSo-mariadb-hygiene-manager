@@ -53,7 +53,7 @@ Die Integration nutzt Recorder-internen Code; HA-Updates müssen erneut geprüft
 
 - Korrigierte Abschlussphase 0.1.7 auf .197 erfolgreich geprüft; Nachweise in
   [OUTPUT_TESTS.md](OUTPUT_TESTS.md). PyMySQL-Warnung in 0.1.8 lokal behoben;
-  Korrektur auf HA noch nicht geprüft.
+  Verbindungsabschluss danach auf .197 ohne neue Warnung geprüft, ohne langen Scan.
 - Frische Hauptanalyse, konkrete kleine Auswahl und Vergleich von Vorschau und
   tatsächlich gewählter Datenbank. Hauptanalysen sind noch nicht fortsetzbar.
 - Erst danach separat über Installation und einen konkret begrenzten HA-Test

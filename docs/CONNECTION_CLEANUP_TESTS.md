@@ -1,7 +1,7 @@
 # Verbindungsfreigabe 0.1.8 – lokale Prüfung
 
-Stand 30.11.2026. Nur lokale Änderungen und Tests. .197 bleibt unverändert auf
-0.1.7, keine Installation, keine Löschintegration und keine Veröffentlichung.
+Stand 30.11.2026. Korrektur lokal geprüft und anschließend mit ausdrücklicher
+Nutzerfreigabe als 0.1.8 auf .197 aktualisiert. Keine Löschintegration, keine Veröffentlichung.
 
 ## Sicherung und Ursache
 
@@ -43,5 +43,33 @@ Stand 30.11.2026. Nur lokale Änderungen und Tests. .197 bleibt unverändert auf
 - Keine Recorder-Daten oder vorhandenen Nutzerdateien gelöscht. Nur isolierte
   künstliche Testdatenbanken werden durch den vorhandenen Testaufbau aufgeräumt.
 
-Noch offen: gesondert freigegebene Live-Prüfung von 0.1.8 auf HA. Der erfolgreiche
-0.1.7-Abschluss auf .197 bleibt im historischen Prüfbericht erhalten.
+## Live-Prüfung auf .197
+
+- Frische App-Sicherung `8f5c8506` vor dem Update; alte App-Dateien zusätzlich
+  auf dem PC als ZIP mit geprüfter CRC gesichert. Nur 44 eigene App-Dateien
+  übertragen, keine Integration kopiert. Natives Update auf 0.1.8 erfolgreich.
+- Fünf erfolgreiche Verbindungsprüfungen in der Oberfläche über regulären
+  HA-Ingress: MariaDB, Schema 53. Dabei wird der fertige Streaming-Cursor
+  regulär geschlossen; kein erneuter langer Attributscan gestartet.
+- Separater direkter API-Aufruf dieses Oberflächenendpunkts wurde mit 403
+  abgewiesen. Die Ingress-Sperre blieb erhalten; Tests danach ausschließlich
+  über den vorgesehenen Oberflächenknopf. Kein Sicherheitsmechanismus umgangen.
+- App-Protokoll ab neuem Start um 20:31:23: keine `settimeout`-Warnung,
+  kein Destruktorfehler, kein Traceback. Ältere 0.1.7-Fehler stehen weiterhin im
+  historischen Log und wurden nicht gelöscht oder als neue Fehler gezählt.
+  Vorhandene Recorder-Aufbewahrungswarnungen bleiben unverändert.
+- Nachsicherung `9fc2141e`: vollständige Options-Prüfsumme einschließlich
+  Anmeldung unverändert. `attribute.db` und `attribute.db.scan` sind bytegenau
+  identisch zur Sicherung vor Update; fertiges Ergebnis und Checkpoint erhalten.
+- App gestartet, kein Analysejob aktiv, alle vier Freigaben false.
+  Keine Recorder-Daten gelöscht, keine Löschintegration installiert, nur eigene
+  App neu gestartet. Keine HA-, MariaDB-, MQTT- oder Zigbee-Neustarts.
+- Einzelne abschließende CPU-Stichprobe: App 1,95 Prozent, MariaDB 0,03 Prozent.
+  Das ist keine Lastmessreihe und keine Garantie für längere Analysen.
+- Privater Nachweis: `M:/backups/UGSo-018-live-proof-20261130.json`;
+  Vor-/Nachsicherung ebenfalls auf dem PC erhalten.
+
+Die vollständige gespeicherte Ausgabe einschließlich Abbruchpfaden wurde lokal
+mit echter MariaDB regressionsgeprüft. Auf HA wurde der reguläre Verbindungsabschluss
+geprüft; der bereits abgeschlossene 1,3-Millionen-Gruppen-Lauf wurde nicht wiederholt.
+Sein erfolgreicher 0.1.7-Prüfbericht bleibt erhalten.

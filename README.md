@@ -4,10 +4,11 @@ MariaDB support and a multilingual UGSo interface for the Home Assistant Recorde
 Fork of [RS DB Hygiene Manager](https://github.com/Raketenschnecke/rs-db-hygiene-manager)
 by Andreas Felsch. The original [MIT license and copyright](LICENSE) are retained.
 
-**Local fix 0.1.8:** the PyMySQL cleanup warning is fixed and covered by real local
+**0.1.8:** the PyMySQL cleanup warning is fixed and covered by real local
 MariaDB regression tests. 88 Python tests and nine UI tests passed; the optional
-preview test was skipped. Settings and checkpoint formats are unchanged. Not
-installed on HA: .197 remains on 0.1.7. [Cleanup test report](docs/CONNECTION_CLEANUP_TESTS.md).
+preview test was skipped. Installed on .197: five successful connection checks,
+no new PyMySQL warning since startup. Settings, cache and checkpoint unchanged;
+all permissions off. No long scan repeated. [Cleanup test report](docs/CONNECTION_CLEANUP_TESTS.md).
 
 **Local test build 0.1.7:** deletion batches, Recorder cache updates, MariaDB
 timeouts and metadata protection have been strengthened. 85 Python tests passed,
@@ -23,14 +24,14 @@ independent of browser time. Cancellation no longer blocks with an alert and has
 a neutral status. Polls are serialized and rearmed after errors. Corrected English
 “Auto”. Verified on .197; saved checkpoints remain compatible.
 
-**0.1.7 is installed on .197: saved attribute output completed and verified.**
+**Earlier 0.1.7 test on .197: saved attribute output completed and verified.**
 Eight supervised segments completed in 28 minutes 20 seconds: 1,309,719 groups,
 16,700 output rows, identical to the local reference, no duplicate keys and intact
 SQLite files. Across 112 samples per App, CPU peaked at 8.92 percent for the hygiene
 App and 5.71 percent for MariaDB; these are sampled App metrics, not total host load.
 All options, including credentials, match the pre-update checksum. All analysis
 and deletion permissions are off again. A nonfatal PyMySQL connection-cleanup
-warning did not prevent completion; its local 0.1.8 fix has not yet been tested on HA.
+warning did not prevent completion; the 0.1.8 connection-close fix is now verified on .197.
 Short attribute runs with cancellation and resume have also been verified across the update.
 Connection, Recorder schema 53, structure and main analysis were verified there.
 The earlier 0.1.6 load stop was resumed without rereading completed source pages.

@@ -461,3 +461,16 @@ Der Nutzer beendet die Sitzung; Teststand auf .197 ausdrücklich stehen lassen.
 - Nicht fatale PyMySQL-Warnung bei Cursor-Freigabe nach geschlossenem Socket im
   Protokoll beobachtet; trotz vollständigem Ergebnis vor Veröffentlichung beheben.
   Details und private Nachweise: [OUTPUT_TESTS.md](OUTPUT_TESTS.md).
+
+## 0.1.8 – Verbindungsabschluss geprüft
+
+- Mit Nutzerfreigabe auf .197 aktualisiert; Sicherungen `8f5c8506` vorher und
+  `9fc2141e` nachher. Alle Einstellungen einschließlich Anmeldung erhalten.
+- Fünf erfolgreiche Verbindungsprüfungen über HA-Ingress, Schema 53.
+  Keine PyMySQL-Warnung oder Tracebacks seit dem neuen App-Start um 20:31:23.
+  Ältere Fehler aus 0.1.7 bleiben im historischen Protokoll sichtbar.
+- Cache und Abschlussdatei per SHA-256 bytegenau unverändert; kein langer
+  Attributscan wiederholt, kein Analysejob aktiv, alle Freigaben false.
+- Keine Datenlöschung oder Löschintegration, keine Veröffentlichung. Einzelne
+  CPU-Stichprobe: App 1,95 Prozent, MariaDB 0,03 Prozent; keine Lastmessreihe.
+- Grenzen und vollständige Nachweise: [CONNECTION_CLEANUP_TESTS.md](CONNECTION_CLEANUP_TESTS.md).

@@ -3,10 +3,12 @@
 Fork indépendant de [RS DB Hygiene Manager](https://github.com/Raketenschnecke/rs-db-hygiene-manager)
 d’Andreas Felsch. La [licence MIT et les droits d’auteur](../../LICENSE) sont conservés.
 
-**Correction locale 0.1.8 :** avertissement PyMySQL à la fermeture corrigé et testé
+**0.1.8 :** avertissement PyMySQL à la fermeture corrigé et testé
 avec MariaDB locale réelle. 88 tests Python et neuf tests d’interface réussis ;
 test de prévisualisation facultatif ignoré. Options et format des points de reprise
-inchangés. Non installée dans HA : .197 reste en 0.1.7. [Rapport](../CONNECTION_CLEANUP_TESTS.md).
+inchangés. Installée sur .197 : cinq contrôles de connexion réussis, aucun nouvel
+avertissement PyMySQL depuis le démarrage. Options, cache et reprise conservés,
+autorisations désactivées. Aucun nouveau scan prolongé. [Rapport](../CONNECTION_CLEANUP_TESTS.md).
 
 **Version locale de test 0.1.7 :** lots de suppression, caches Recorder,
 limites MariaDB et protection des métadonnées renforcés. 85 tests Python réussis,
@@ -23,7 +25,7 @@ indépendante de l’heure du navigateur. Arrêt sans alerte bloquante, statut n
 Requêtes de statut sérialisées et reprogrammées après erreur. « Auto » corrigé en
 anglais. Vérifiée sur .197 ; points de reprise toujours compatibles.
 
-**0.1.7 est installée sur .197 : phase finale sauvegardée terminée et vérifiée.**
+**Test précédent avec 0.1.7 sur .197 : phase finale sauvegardée terminée et vérifiée.**
 Huit segments surveillés en 28 minutes 20 secondes : 1 309 719 groupes,
 16 700 lignes identiques à la référence locale, sans doublons, fichiers SQLite intacts.
 Sur 112 mesures par application : CPU maximale de 8,92 % pour l’application et
@@ -31,7 +33,7 @@ Sur 112 mesures par application : CPU maximale de 8,92 % pour l’application et
 Toutes les options, identifiants compris, correspondent à l’empreinte avant mise à jour.
 Toutes les autorisations d’analyse et de suppression sont à nouveau désactivées.
 Un avertissement non fatal de nettoyage de connexion PyMySQL n’a pas empêché la fin
-de l’analyse ; sa correction locale 0.1.8 reste à vérifier dans HA.
+de l’analyse ; la fermeture corrigée de 0.1.8 est désormais vérifiée sur .197.
 De courts essais avec arrêt et reprise sont également vérifiés après la mise à jour.
 Connexion, schéma Recorder 53, structure et analyse principale vérifiés.
 L’arrêt pour charge de 0.1.6 a été repris sans relire les pages source déjà terminées.

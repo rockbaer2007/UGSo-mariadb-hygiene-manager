@@ -3,10 +3,12 @@
 Eigenständiger Fork von [RS DB Hygiene Manager](https://github.com/Raketenschnecke/rs-db-hygiene-manager)
 von Andreas Felsch. [MIT-Lizenz und Urheberrecht](LICENSE) bleiben erhalten.
 
-**Lokale Korrektur 0.1.8:** PyMySQL-Warnung beim Schließen behoben und mit echter
+**0.1.8:** PyMySQL-Warnung beim Schließen behoben und mit echter
 lokaler MariaDB abgesichert. 88 Python- und neun UI-Tests bestanden; optionaler
 Vorschautest übersprungen. Einstellungen und Checkpoint-Format unverändert.
-Noch nicht auf HA installiert: .197 bleibt auf 0.1.7. [Prüfbericht](docs/CONNECTION_CLEANUP_TESTS.md).
+Auf .197 installiert: fünf erfolgreiche Verbindungsprüfungen, keine neue PyMySQL-
+Warnung seit App-Start. Einstellungen, Cache und Checkpoint erhalten, alle Freigaben
+aus. Kein langer Scan wiederholt. [Prüfbericht](docs/CONNECTION_CLEANUP_TESTS.md).
 
 **Lokaler Teststand 0.1.7:** Löschpakete, Recorder-Cachepflege, MariaDB-Zeitlimits
 und Metadaten-Schutz sind überarbeitet. 85 Python-Tests einschließlich echter
@@ -23,7 +25,7 @@ Browseruhr berechnen; Abbruch ohne blockierenden Dialog und mit neutralem Status
 Statusabfragen werden serialisiert und nach Fehlern erneut eingeplant. EN „Auto“
 korrigiert. Auf .197 geprüft; gespeicherte Checkpoints bleiben kompatibel.
 
-**0.1.7 ist auf .197 installiert: gespeicherter Attribut-Abschluss erfolgreich geprüft.**
+**Vorheriger Test mit 0.1.7 auf .197: gespeicherter Attribut-Abschluss erfolgreich geprüft.**
 Acht überwachte Abschnitte in 28 Minuten 20 Sekunden: 1.309.719 Gruppen,
 16.700 Ausgabezeilen, exakt wie die lokale Referenz, ohne doppelte Schlüssel und
 mit intakten SQLite-Dateien. Je 112 Stichproben: höchstens 8,92 Prozent Hygiene-App-
@@ -31,7 +33,7 @@ und 5,71 Prozent MariaDB-CPU; App-Metriken, keine gesamte Hostlast oder Spitzeng
 Alle Optionen einschließlich Anmeldung stimmen mit der Prüfsumme vor dem Update
 überein. Sämtliche Analyse- und Löschfreigaben sind wieder aus. Eine nicht fatale
 PyMySQL-Warnung beim Schließen der Verbindung hat den Abschluss nicht verhindert;
-ihre lokale Korrektur 0.1.8 ist noch nicht auf HA geprüft.
+der korrigierte Verbindungsabschluss von 0.1.8 ist inzwischen auf .197 geprüft.
 Kurze Attributläufe mit Abbruch und Fortsetzung sind auch über das Update hinweg geprüft.
 Verbindung, Recorder-Schema 53, Struktur und Hauptanalyse wurden dort geprüft;
 der frühere Laststopp von 0.1.6 wurde ohne erneutes Lesen fertiger Quellblöcke fortgesetzt.

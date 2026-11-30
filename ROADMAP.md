@@ -42,8 +42,9 @@
   16.700 Zeilen exakt wie lokale Referenz. Optionen erhalten; alle Freigaben wieder aus.
   Details: [OUTPUT_TESTS.md](docs/OUTPUT_TESTS.md).
 - PyMySQL-Cursor-Warnung in 0.1.8 lokal behoben: 88 Python-Tests mit echter MariaDB
-  und neun UI-Tests bestanden. Vor Veröffentlichung Korrektur noch separat auf HA
-  prüfen; .197 bleibt unverändert auf 0.1.7. [Prüfbericht](docs/CONNECTION_CLEANUP_TESTS.md).
+  und neun UI-Tests bestanden. Auf .197 aktualisiert: fünf erfolgreiche
+  Verbindungsprüfungen ohne neue Warnung, Einstellungen und Cache unverändert.
+  Kein langer Scan wiederholt. [Prüfbericht](docs/CONNECTION_CLEANUP_TESTS.md).
 - Erst danach konkrete HA-Prüfung der Löschanbindung und passende Sicherung planen.
 
 ## Stand 0.1.6 auf .197 – 30.11.2026
