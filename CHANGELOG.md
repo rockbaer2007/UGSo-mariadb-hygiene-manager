@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.5 – Resumable attribute pages – 2026-11-30
+
+- Replace MariaDB attribute grouping per entity with primary-key pages of at most 500 states.
+- Persist page groups and cursor atomically in an App-only SQLite checkpoint; manually resume after interruption.
+- Page latest-attribute checks and publish the final cache only after completion. Preserve existing views and caches.
+- Add a separate permission-gated Start / resume attributes button in DE/EN/FR.
+- Reset completed, changed-target/schema or day-old checkpoints; bound the scan to its initial upper state ID.
+- Scan-period observations, not a live transaction snapshot. Load protection from 0.1.4 remains active.
+
 ## 0.1.4 – Analysis load protection – 2026-11-30
 
 - Disable startup/night scans and heavy attributes by default; preserve existing options and caches.

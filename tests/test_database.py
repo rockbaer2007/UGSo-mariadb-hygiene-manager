@@ -101,6 +101,47 @@ class SQLiteTests(unittest.TestCase):
 
 @unittest.skipUnless(os.environ.get('UGSO_TEST_MARIADB_PORT'), 'local MariaDB not configured')
 class MariaDBTests(unittest.TestCase):
+    def test_attribute_scan_resumes_committed_pages_and_preserves_old_cache(self):
+        import attribut_scan
+        import lastschutz
+        output = str(Path(self.temp.name) / 'resumed-attributes.db')
+        Path(output).write_bytes(b'previous completed cache')
+        def interrupt_after_page():
+            if Path(output + '.scan').exists():
+                with closing(sqlite3.connect(output + '.scan')) as checkpoint:
+                    row = checkpoint.execute("SELECT value FROM scan WHERE key='cursor'").fetchone()
+                    if row and row[0] == '2':
+                        raise lastschutz.AnalyseGestoppt('test interruption after committed page')
+        with patch.object(attribut_scan, 'BLOCK', 2), patch.object(attribut_scan, 'pruefen', side_effect=interrupt_after_page):
+            with self.assertRaises(lastschutz.AnalyseGestoppt):
+                analyse.attribut_analyse('mariadb', output)
+        self.assertEqual(Path(output).read_bytes(), b'previous completed cache')
+        with closing(sqlite3.connect(output + '.scan')) as checkpoint:
+            self.assertEqual(dict(checkpoint.execute('SELECT key,value FROM scan'))['cursor'], '2')
+        # A newer state belongs to the next scan, not to the captured ID range.
+        def cleanup_new_state():
+            with self.admin.cursor() as c:
+                c.execute('DELETE FROM states WHERE state_id=6')
+        self.addCleanup(cleanup_new_state)
+        with self.admin.cursor() as c:
+            c.execute('INSERT INTO states (state_id,metadata_id,attributes_id,state,last_updated_ts) VALUES (6,2,2,%s,%s)', ('3', time.time()+1))
+        with patch.object(attribut_scan, 'BLOCK', 2):
+            result = analyse.attribut_analyse('mariadb', output)
+        self.assertTrue(result['fortgesetzt'])
+        self.assertEqual(result['zuordnungen'], 3)
+        with closing(sqlite3.connect(output)) as cache:
+            self.assertEqual(dict(cache.execute('SELECT schluessel,wert FROM info'))['scan_bis_state_id'], '5')
+        cleanup_new_state()
+        reference = str(Path(self.temp.name) / 'fresh-attributes.db')
+        analyse.attribut_analyse('mariadb', reference)
+        def rows(path):
+            with closing(sqlite3.connect(path)) as cache:
+                return cache.execute('SELECT * FROM attr_tage ORDER BY metadata_id,tag,art').fetchall()
+        self.assertEqual(rows(output), rows(reference))
+        with closing(sqlite3.connect(output + '.scan')) as checkpoint:
+            self.assertEqual(dict(checkpoint.execute('SELECT key,value FROM scan'))['complete'], '1')
+        self.assertFalse(analyse.attribut_analyse('mariadb', output)['fortgesetzt'])
+
     def test_analysis_query_timeout_and_cleanup(self):
         import lastschutz
         with datenbank.feste_optionen(self.opts), lastschutz.begrenzt() as limits:
@@ -209,6 +250,7 @@ class MariaDBTests(unittest.TestCase):
             ("INSERT INTO states (state_id,metadata_id,attributes_id,state,last_updated_ts) VALUES (101,2,101,?,?),(102,2,102,?,?)", ('1',now-3*86400,'2',now+60)),
             ("INSERT INTO states (state_id,metadata_id,attributes_id,state,last_updated_ts) VALUES (103,999,1,?,?)", ('3',now)),
             ("INSERT INTO states (state_id,metadata_id,attributes_id,state,last_updated_ts) VALUES (104,NULL,1,?,?)", ('4',now)),
+            ("INSERT INTO states (state_id,metadata_id,attributes_id,state,last_updated_ts) VALUES (105,NULL,2,?,?)", ('5',now)),
         ]
         try:
             for sql, params in additions:
@@ -234,7 +276,7 @@ class MariaDBTests(unittest.TestCase):
         finally:
             reference.close()
             with self.admin.cursor() as c:
-                c.execute('DELETE FROM states WHERE state_id IN (101,102,103,104)')
+                c.execute('DELETE FROM states WHERE state_id IN (101,102,103,104,105)')
                 c.execute('DELETE FROM state_attributes WHERE attributes_id IN (101,102)')
 
     def test_values_and_event_drilldown(self):

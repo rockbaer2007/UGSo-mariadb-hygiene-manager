@@ -3,7 +3,7 @@
 Fork indépendant de [RS DB Hygiene Manager](https://github.com/Raketenschnecke/rs-db-hygiene-manager)
 d’Andreas Felsch. La [licence MIT et les droits d’auteur](../../LICENSE) sont conservés.
 
-**0.1.4 est une version de test locale. Sur .197, 0.1.3 est arrêtée en raison de la charge.**
+**0.1.5 est une version de test locale. Sur .197, 0.1.3 est arrêtée en raison de la charge.**
 Connexion, schéma Recorder 53, structure et analyse principale vérifiés.
 L’analyse complète des attributs a été arrêtée et n’est pas qualifiée.
 Les vues du cockpit, diagrammes et tableaux sont conservées.
@@ -18,11 +18,26 @@ Les vues du cockpit, diagrammes et tableaux sont conservées.
   peut continuer jusqu’à sa limite SQL.
 - Aucune limite CPU fixe : des pointes restent possibles. Une grande base peut
   dépasser ces limites ; aucune reprise automatique ni faux résultat complet.
-- Identifiants et résultats locaux terminés conservés. Aucun test réel de 0.1.4
+- Identifiants et résultats locaux terminés conservés. Aucun test réel de 0.1.5
   ni installation automatique sur .197.
+
+### Reprise des attributs dans 0.1.5
+
+MariaDB lit au plus 500 états par bloc de clé primaire et vérifie les derniers
+attributs par blocs de 100 entités. Chaque bloc terminé enregistre groupes et curseur
+ensemble dans `attribute.db.scan`, fichier propre à l’application. Après arrêt ou
+limite de temps, « Démarrer / reprendre les attributs » reprend manuellement au dernier
+bloc enregistré sans relancer l’analyse principale. Autorisation séparée requise.
+
+Le cache final est remplacé uniquement à la fin. Une cible ou un schéma différent,
+un scan terminé ou un point de reprise de plus de 24 heures imposent un nouveau scan.
+Les nouveaux états dépassant la limite initiale appartiennent au scan suivant.
+Modifications et purges du Recorder restent possibles : c’est une observation sur
+la durée du scan, pas un instantané transactionnel. Seuls IDs, dates et tailles sont
+stockés dans le point de reprise, aucun contenu JSON des attributs ni mot de passe.
 Les deux autorisations de suppression restent désactivées et l’intégration de suppression n’est pas installée.
 Voir le [rapport de test réel](../LIVE_TEST_197.md).
-Vérification locale : 39 tests Python, dont MariaDB 11.4.5, et cinq tests d’interface réussis.
+Vérification locale : 40 tests Python, dont MariaDB 11.4.5, et cinq tests d’interface réussis.
 
 ## Affichage
 

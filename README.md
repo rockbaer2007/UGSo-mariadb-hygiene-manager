@@ -4,7 +4,7 @@ MariaDB support and a multilingual UGSo interface for the Home Assistant Recorde
 Fork of [RS DB Hygiene Manager](https://github.com/Raketenschnecke/rs-db-hygiene-manager)
 by Andreas Felsch. The original [MIT license and copyright](LICENSE) are retained.
 
-**0.1.4 is a local test build. Version 0.1.3 on .197 is stopped due to high analysis load.**
+**0.1.5 is a local test build. Version 0.1.3 on .197 is stopped due to high analysis load.**
 Connection, Recorder schema 53, structure and main analysis were verified there.
 Full attribute analysis was stopped due to load and has not been qualified.
 All cockpit, chart and table views remain available.
@@ -19,11 +19,25 @@ All cockpit, chart and table views remain available.
   queries. An in-flight SQL statement may continue until its time limit.
 - This is not a CPU quota. Individual queries may still cause load spikes. Large
   databases may exceed these limits; there is no automatic resume or false full result.
-- Credentials and completed local results are preserved. No 0.1.4 live verification
+- Credentials and completed local results are preserved. No 0.1.5 live verification
   or automatic installation on .197 has taken place.
+
+### Resumable attributes in 0.1.5
+
+MariaDB reads at most 500 states per primary-key page and checks latest attributes
+in pages of 100 entities. Each completed page commits its groups and cursor together
+to the App's own `attribute.db.scan`. After cancellation or timeout, the separate
+Start / resume attributes button manually continues at the last saved page without
+repeating main analysis. The button requires explicit attribute permission.
+
+The final attribute cache is replaced only after completion. Changed targets or schemas,
+completed scans and checkpoints older than 24 hours start afresh. New states above the
+initial upper ID belong to the next scan. Live edits and Recorder purges are not frozen:
+results are observations over the scan period, not a transaction snapshot.
+Checkpoints store IDs, timestamps and sizes, not attribute JSON contents or passwords.
 Both deletion switches remain off and the deletion integration is not installed.
 See the [live test report](docs/LIVE_TEST_197.md).
-Local verification: 39 Python tests including MariaDB 11.4.5 and five UI tests passed.
+Local verification: 40 Python tests including MariaDB 11.4.5 and five UI tests passed.
 
 [Deutsch](README.de.md) · [Français](docs/fr/README.md) · [Upstream documentation (historical SQLite version)](docs/UPSTREAM_README.md)
 

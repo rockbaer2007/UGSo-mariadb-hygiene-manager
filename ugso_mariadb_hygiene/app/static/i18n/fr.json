@@ -1,4 +1,6 @@
 {
+  "Attribute starten / fortsetzen": "Démarrer / reprendre les attributs",
+  "Liest höchstens 500 States je SQL-Block. Fertige Blöcke werden lokal gespeichert; kein automatischer Neustart nach Abbruch. Starten?": "Lit au plus 500 états par bloc SQL. Les blocs terminés sont enregistrés localement ; aucun redémarrage automatique après arrêt. Démarrer ?",
   "Noch keine Analyse vorhanden. Manuell starten; automatische Analysen sind standardmäßig aus.": "Aucune analyse disponible. Démarrer manuellement ; les analyses automatiques sont désactivées par défaut.",
   "Analyse abbrechen": "Arrêter l’analyse",
   "Abbruch angefordert. Eine laufende MariaDB-Abfrage kann bis zum SQL-Zeitlimit weiterlaufen.": "Arrêt demandé. Une requête MariaDB en cours peut continuer jusqu’à sa limite SQL.",

@@ -221,3 +221,25 @@ Der Nutzer beendet die Sitzung; Teststand auf .197 ausdrücklich stehen lassen.
   0.1.4 ist nicht auf .197 installiert; dort bleibt 0.1.3 gestoppt.
 - Anmeldedaten, HA-/MariaDB-Backups, Optionen und abgeschlossene Ergebnisse erhalten.
   Übersetzungs- und Kontrastmängel des Altbestands weiter offen. Nichts veröffentlicht.
+
+## Fortsetzbare Attributblöcke 0.1.5 – nur lokal
+
+- Sicherung: M:/backups/UGSo-mariadb-hygiene-manager-before-resumable-scan-20261130.bundle.
+- MariaDB: höchstens 500 States über den Primärschlüssel pro Block, neueste
+  Attribute über maximal 100 Metadatensätze. Kein GROUP BY über alle States einer Entität.
+- Cursor und Gruppen je Block atomar im eigenen SQLite-Zwischenstand. Abbruch
+  nach einem gespeicherten Block und Fortsetzung gegen MariaDB 11.4.5 geprüft;
+  Ergebnis identisch mit neuem vollständigen Testlauf, keine doppelt gezählten Gruppen.
+- Alter fertiger Cache bleibt während Abbruch erhalten. Neue States oberhalb der
+  Start-ID-Grenze gehen in den nächsten Scan. NULL-/verwaiste IDs und geteilte
+  Attribute mit der SQLite-Referenz verglichen. Fremde/alte/fertige Checkpoints
+  werden verworfen und neu aufgebaut; keine Anmeldedaten oder Attribut-JSONs darin.
+- Ein aufgedeckter offener Handle beim Lesen ungültiger alter Cachedateien ist
+  korrigiert; der atomare Austausch funktioniert damit auch unter Windows.
+- 40 Python- und fünf UI-Tests erfolgreich, Python-Kompilierung und Diff-Prüfung.
+  Lokale synthetische Testdatenbanken werden bereinigt, lokaler Testserver beendet.
+- Separater Start-/Fortsetzen-Knopf mit DE/EN/FR nur bei Attributfreigabe.
+- Weder CPU-Quote noch Transaktions-Snapshot: Änderungen/Purges während eines
+  längeren Scans bleiben möglich. Hauptanalyse noch nicht fortsetzbar.
+- Kein Zugriff auf .197 in diesem Arbeitsschritt, keine Installation oder
+  Veröffentlichung. Dort bleibt 0.1.3 gestoppt; alle Freigaben/Einstellungen erhalten.

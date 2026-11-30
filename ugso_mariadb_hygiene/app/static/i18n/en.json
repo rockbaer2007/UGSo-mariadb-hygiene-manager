@@ -1,4 +1,6 @@
 {
+  "Attribute starten / fortsetzen": "Start / resume attributes",
+  "Liest höchstens 500 States je SQL-Block. Fertige Blöcke werden lokal gespeichert; kein automatischer Neustart nach Abbruch. Starten?": "Reads at most 500 states per SQL page. Completed pages are stored locally; no automatic restart after cancellation. Start?",
   "Noch keine Analyse vorhanden. Manuell starten; automatische Analysen sind standardmäßig aus.": "No analysis yet. Start manually; automatic analysis is off by default.",
   "Analyse abbrechen": "Cancel analysis",
   "Abbruch angefordert. Eine laufende MariaDB-Abfrage kann bis zum SQL-Zeitlimit weiterlaufen.": "Cancellation requested. A running MariaDB query may continue until its SQL time limit.",

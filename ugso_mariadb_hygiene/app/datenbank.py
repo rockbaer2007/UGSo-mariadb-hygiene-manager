@@ -268,6 +268,12 @@ class MariaDB:
         self.con.rollback()
         self.con.close()
 
+    def abort(self):
+        """Close a read-only scan without draining an unfinished result."""
+        if self.con.open:
+            self.con.close()
+        self.active = None
+
     def tables(self):
         return {r[0] for r in self.execute('SELECT TABLE_NAME FROM information_schema.TABLES WHERE TABLE_SCHEMA = ?', (self.schema,))}
 

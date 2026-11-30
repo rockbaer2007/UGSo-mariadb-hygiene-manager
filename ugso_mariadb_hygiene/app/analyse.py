@@ -16,6 +16,7 @@ import sqlite3
 import datenbank
 import time
 import urllib.request
+from contextlib import closing
 
 import bestand
 import struktur
@@ -438,21 +439,23 @@ def analyse(db_pfad, cache_pfad, zustaende, registry, geloescht, purge_keep_days
 def attribut_analyse(db_pfad, attr_pfad):
     """Attribut-Volumen pro Entität und Tag (erste/letzte Verwendung je Attributzeile).
 
-    Schwer: liest alle 73 Mio. States über den Index ix_states_attributes_id, ca. 10 min.
-    Nur auf Knopfdruck, nicht im Nachtlauf.
+    MariaDB uses resumable primary-key pages; SQLite retains its original grouping.
+    The caller controls scheduling, limits and explicit permission.
     """
     start = time.time()
     erwartet = None                        # Punkt 109: Zuordnungen der letzten Attribut-Analyse = ungefähre Gesamtzahl
     try:
-        c0 = sqlite3.connect(f"file:{attr_pfad}?mode=ro", uri=True)
-        erwartet = int(dict(c0.execute("SELECT schluessel, wert FROM info")).get("zuordnungen") or 0) or None
-        c0.close()
+        with closing(sqlite3.connect(f"file:{attr_pfad}?mode=ro", uri=True)) as c0:
+            erwartet = int(dict(c0.execute("SELECT schluessel, wert FROM info")).get("zuordnungen") or 0) or None
     except (sqlite3.Error, ValueError):
         pass
     FORTSCHRITT.clear()
     FORTSCHRITT.update(art="attribute", zeilen=0, erwartet=erwartet, schritt="Recorder liest und gruppiert die States")
     _LOG.info("Attribut-Analyse gestartet%s", f" (letztes Mal {erwartet:,} Zuordnungen)".replace(",", ".") if erwartet else "")
     ha = oeffne_ha_db(db_pfad)
+    if getattr(ha, 'dialect', None) == 'mariadb':
+        import attribut_scan
+        return attribut_scan.analyse(ha, attr_pfad, ATTR_SCHEMA, lokaler_tag, _ersetze_datei, FORTSCHRITT)
     abschnitte = _abschnitte_fuer(ha, time.time())          # Punkt 121: lokale Kalendertage wie die Analyse
     gruppen_sql = (
         f"SELECT s.metadata_id, {tag_sql('MIN(s.last_updated_ts)', abschnitte)}, "
@@ -460,19 +463,7 @@ def attribut_analyse(db_pfad, attr_pfad):
         "FROM states s JOIN state_attributes a ON a.attributes_id = s.attributes_id ")
 
     def gruppen():
-        if getattr(ha, 'dialect', None) != 'mariadb':
-            yield from ha.execute(gruppen_sql + "GROUP BY s.attributes_id, s.metadata_id")
-            return
-        # Limit each GROUP BY to one indexed entity instead of sorting the entire
-        # Recorder at once. Keep the per-statement timeout and include orphaned
-        # and NULL metadata IDs as in the original query.
-        mids = ha.execute("SELECT DISTINCT metadata_id FROM states ORDER BY metadata_id").fetchall()
-        for nr, (mid,) in enumerate(mids, 1):
-            FORTSCHRITT.update(schritt=f"Attribute je Entität lesen ({nr}/{len(mids)})")
-            where = "s.metadata_id IS NULL" if mid is None else "s.metadata_id = ?"
-            params = () if mid is None else (mid,)
-            yield from ha.execute(gruppen_sql + "WHERE " + where +
-                                  " GROUP BY s.attributes_id, s.metadata_id", params)
+        yield from ha.execute(gruppen_sql + "GROUP BY s.attributes_id, s.metadata_id")
 
     cur = gruppen()
     agg = {}

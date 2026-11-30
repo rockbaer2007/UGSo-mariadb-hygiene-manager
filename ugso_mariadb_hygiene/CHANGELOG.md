@@ -1,5 +1,14 @@
 # Changelog
 
+## UGSo 0.1.5 – Fortsetzbare Attributanalyse
+
+- MariaDB liest maximal 500 States je Primärschlüsselblock statt vollständiger Gruppen je Entität.
+- Fertige Gruppen und Cursor gemeinsam lokal speichern; nach Abbruch manuell fortsetzen.
+- Neueste Attribute in Blöcken prüfen, fertigen Cache erst nach Abschluss austauschen.
+- Separater Knopf zum Starten/Fortsetzen mit DE/EN/FR; nur bei freigegebenen Attributen.
+- Geänderte Ziele/Schemata, fertige oder über 24 Stunden alte Zwischenstände beginnen neu.
+- Beobachtung über den Scanzeitraum, kein Transaktions-Snapshot. Lastschutz unverändert aktiv.
+
 ## UGSo 0.1.4 – Lastschutz für Analysen
 
 - Automatische Analysen und schwere Attributanalyse standardmäßig aus.

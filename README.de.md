@@ -3,7 +3,7 @@
 Eigenständiger Fork von [RS DB Hygiene Manager](https://github.com/Raketenschnecke/rs-db-hygiene-manager)
 von Andreas Felsch. [MIT-Lizenz und Urheberrecht](LICENSE) bleiben erhalten.
 
-**0.1.4 ist ein lokaler Teststand. Auf .197 ist 0.1.3 wegen hoher Analyse-Last gestoppt.**
+**0.1.5 ist ein lokaler Teststand. Auf .197 ist 0.1.3 wegen hoher Analyse-Last gestoppt.**
 Verbindung, Recorder-Schema 53, Struktur und Hauptanalyse wurden dort geprüft;
 die vollständige Attributanalyse wurde wegen hoher Last abgebrochen und ist nicht qualifiziert.
 Alle Cockpit-, Diagramm- und Tabellenansichten bleiben erhalten.
@@ -20,10 +20,26 @@ Alle Cockpit-, Diagramm- und Tabellenansichten bleiben erhalten.
   Große Datenbanken können mit diesen Grenzen unvollständig bleiben; es gibt keine
   automatische Wiederaufnahme oder Behauptung eines vollständigen Ergebnisses.
 - Anmeldedaten und abgeschlossene lokale Ergebnisse bleiben erhalten. Kein Live-Test
-  von 0.1.4 und keine automatische Installation auf .197.
+  von 0.1.5 und keine automatische Installation auf .197.
+
+### Fortsetzbare Attribute ab 0.1.5
+
+MariaDB liest höchstens 500 States je Abfrage über den Primärschlüssel und prüft
+neueste Attribute in Blöcken von 100 Entitäten. Nach jedem vollständigen Block werden
+Gruppen und Cursor gemeinsam in der eigenen Datei `attribute.db.scan` gespeichert.
+Nach Abbruch oder Zeitlimit setzt „Attribute starten / fortsetzen“ manuell beim
+letzten gespeicherten Block fort, ohne erneut die Hauptanalyse auszuführen.
+Der Knopf erscheint nur bei separat freigegebener Attributanalyse.
+
+Der endgültige Attributcache wird erst nach vollständigem Abschluss ersetzt.
+Ein fremdes Ziel, ein geändertes Schema, ein abgeschlossener oder über 24 Stunden
+alter Zwischenstand beginnen neu. Neue States oberhalb der anfänglichen ID-Grenze
+gehören zum nächsten Scan. Live-Änderungen und Recorder-Purges werden nicht eingefroren:
+Das Ergebnis ist eine Beobachtung über den Scanzeitraum, kein Transaktions-Snapshot.
+Zwischenstände enthalten IDs, Zeitstempel und Längen, keine Attribut-JSON-Inhalte oder Passwörter.
 Beide Löschfreigaben bleiben aus; die Löschintegration ist nicht installiert.
 Details stehen im [Live-Prüfbericht](docs/LIVE_TEST_197.md).
-Lokal geprüft: 39 Python-Tests einschließlich MariaDB 11.4.5 und fünf UI-Tests.
+Lokal geprüft: 40 Python-Tests einschließlich MariaDB 11.4.5 und fünf UI-Tests.
 
 ## Oberfläche und Anzeigen
 
