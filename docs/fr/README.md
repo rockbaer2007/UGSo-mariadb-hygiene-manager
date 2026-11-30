@@ -3,13 +3,26 @@
 Fork indépendant de [RS DB Hygiene Manager](https://github.com/Raketenschnecke/rs-db-hygiene-manager)
 d’Andreas Felsch. La [licence MIT et les droits d’auteur](../../LICENSE) sont conservés.
 
-**La version de test locale 0.1.2 fonctionne sur .197 : connexion, schéma Recorder 53 et instantanés de structure vérifiés.**
-Le cockpit, les diagrammes et les vues de structure affichent des données réelles.
-L’analyse complète des attributs a atteint la limite de 120 secondes. La version locale
-0.1.3 regroupe les attributs par entité et vérifie le dernier état de chaque entité ;
-31 tests Python et 5 tests d’interface réussissent. Sa vérification réelle reste à faire.
+**0.1.4 est une version de test locale. Sur .197, 0.1.3 est arrêtée en raison de la charge.**
+Connexion, schéma Recorder 53, structure et analyse principale vérifiés.
+L’analyse complète des attributs a été arrêtée et n’est pas qualifiée.
+Les vues du cockpit, diagrammes et tableaux sont conservées.
+
+### Protection contre la charge dans 0.1.4
+
+- Analyses au démarrage et la nuit désactivées par défaut (`analyse_automatisch`).
+- Autorisation séparée pour les attributs (`attribut_analyse_freigegeben`).
+- Limite MariaDB de cinq secondes par requête pendant les analyses ; pauses
+  de 0,5 à 30 secondes selon leur durée.
+- Budget coopératif de trois minutes et bouton d’arrêt. Une requête déjà lancée
+  peut continuer jusqu’à sa limite SQL.
+- Aucune limite CPU fixe : des pointes restent possibles. Une grande base peut
+  dépasser ces limites ; aucune reprise automatique ni faux résultat complet.
+- Identifiants et résultats locaux terminés conservés. Aucun test réel de 0.1.4
+  ni installation automatique sur .197.
 Les deux autorisations de suppression restent désactivées et l’intégration de suppression n’est pas installée.
 Voir le [rapport de test réel](../LIVE_TEST_197.md).
+Vérification locale : 39 tests Python, dont MariaDB 11.4.5, et cinq tests d’interface réussis.
 
 ## Affichage
 

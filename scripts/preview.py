@@ -35,7 +35,7 @@ def run():
         main.loeschen.backup_laeuft=lambda *args:(False,None)
         main.analyse.hole_zustaende=lambda *args: [{'entity_id':'sensor.ugso_test','state':'10','attributes':{'unit_of_measurement':'W','friendly_name':'UGSo Test'}}]
         main._analyse_sync()
-        main._attribut_sync()
+        main.analyse.attribut_analyse(source, main.ATTR)
         app=main.erstelle_app();app.on_startup.clear()
         print('Local synthetic preview: http://127.0.0.1:4189/ — no Home Assistant connection.',flush=True)
         web.run_app(app,host='127.0.0.1',port=4189,access_log=None)

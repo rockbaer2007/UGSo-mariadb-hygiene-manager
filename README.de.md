@@ -3,13 +3,27 @@
 Eigenständiger Fork von [RS DB Hygiene Manager](https://github.com/Raketenschnecke/rs-db-hygiene-manager)
 von Andreas Felsch. [MIT-Lizenz und Urheberrecht](LICENSE) bleiben erhalten.
 
-**0.1.2 läuft als lokaler Teststand auf .197: Verbindung, Recorder-Schema 53 und Strukturstände sind geprüft.**
-Cockpit, Ringdiagramme und Strukturansichten zeigen echte Daten. Die vollständige
-Attributanalyse erreichte das 120-Sekunden-Zeitlimit. 0.1.3 gruppiert Attribute lokal
-je Entität und prüft den neuesten Zustand jeder Entität; 31 Python- und 5 UI-Tests bestanden.
-Der Live-Test dieser Attributkorrektur steht noch aus.
+**0.1.4 ist ein lokaler Teststand. Auf .197 ist 0.1.3 wegen hoher Analyse-Last gestoppt.**
+Verbindung, Recorder-Schema 53, Struktur und Hauptanalyse wurden dort geprüft;
+die vollständige Attributanalyse wurde wegen hoher Last abgebrochen und ist nicht qualifiziert.
+Alle Cockpit-, Diagramm- und Tabellenansichten bleiben erhalten.
+
+### Lastschutz ab 0.1.4
+
+- Start- und Nachtanalysen sind standardmäßig aus (`analyse_automatisch`).
+- Attribute werden nur mit separater Freigabe gelesen (`attribut_analyse_freigegeben`).
+- Analyse-Jobs begrenzen MariaDB-Abfragen auf fünf Sekunden und pausieren dazwischen:
+  mindestens 0,5 Sekunden, abhängig von der Abfragedauer bis zu 30 Sekunden.
+- Drei Minuten kooperatives Laufbudget und ein Knopf „Analyse abbrechen“ stoppen
+  weitere Abfragen. Bereits laufende SQL-Arbeit kann bis zum Zeitlimit weiterlaufen.
+- Das ist keine CPU-Quote. Auch einzelne Abfragen können Lastspitzen verursachen.
+  Große Datenbanken können mit diesen Grenzen unvollständig bleiben; es gibt keine
+  automatische Wiederaufnahme oder Behauptung eines vollständigen Ergebnisses.
+- Anmeldedaten und abgeschlossene lokale Ergebnisse bleiben erhalten. Kein Live-Test
+  von 0.1.4 und keine automatische Installation auf .197.
 Beide Löschfreigaben bleiben aus; die Löschintegration ist nicht installiert.
 Details stehen im [Live-Prüfbericht](docs/LIVE_TEST_197.md).
+Lokal geprüft: 39 Python-Tests einschließlich MariaDB 11.4.5 und fünf UI-Tests.
 
 ## Oberfläche und Anzeigen
 

@@ -1,4 +1,10 @@
 configuration:
+  analyse_automatisch:
+    name: Allow automatic analysis
+    description: Off by default. Allows startup and nightly analysis; may put load on Recorder.
+  attribut_analyse_freigegeben:
+    name: Allow heavy attribute analysis
+    description: Off by default. Reads many Recorder rows. Enable only after checking system load.
   db_typ:
     name: Database type
     description: MariaDB for the recorder server or SQLite for a local file. Internal

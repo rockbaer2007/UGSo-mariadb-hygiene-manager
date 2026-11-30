@@ -1,5 +1,5 @@
 name: UGSo MariaDB Hygiene Manager
-version: "0.1.3"
+version: "0.1.4"
 slug: ugso_mariadb_hygiene
 description: >-
   Vorhaltezeiten pro Entität (Kurzzeit samt Attributen, Langzeit) und je Event-Typ für die Recorder-Datenbank.
@@ -34,6 +34,8 @@ options:
   db_tls_ca: ""
   db_pfad: /homeassistant/home-assistant_v2.db
   analyse_uhrzeit: "00:05"
+  analyse_automatisch: false
+  attribut_analyse_freigegeben: false
   purge_keep_days: 0
   loeschen_freigegeben: false
   loeschen_max_zeilen: 5000000
@@ -52,6 +54,8 @@ schema:
   db_tls_ca: str?
   db_pfad: str
   analyse_uhrzeit: match(^([01][0-9]|2[0-3]):[0-5][0-9]$)
+  analyse_automatisch: bool?
+  attribut_analyse_freigegeben: bool?
   # 0 = aus configuration.yaml lesen; ab 0.4.8 (Punkt 103) wirkt ein eigener Wert nur, wenn er kleiner ist
   purge_keep_days: int(0,7300)
   # Hauptschalter: ohne ihn ruft die App keinen Löschdienst auf

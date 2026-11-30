@@ -835,6 +835,7 @@ table.ana-t.fest thead tr.titelzeile th { position: relative; padding-right: 14p
     <div class="ugso-group" role="group" aria-label="Sprache" data-no-i18n><button data-locale="de">DE</button><button data-locale="en">EN</button><button data-locale="fr">FR</button></div>
     <button id="btnDatabaseTest">Verbindung prüfen</button><span id="dbTestStatus" role="status"></span>
     <button id="btnAnalyse" aria-label="Analyse starten">Analyse starten</button>
+    <button id="btnAnalyseStop" hidden>Analyse abbrechen</button>
   </div>
 </header>
 <div id="ugsoLocaleError" role="alert" hidden>Sprachdatei konnte nicht geladen werden / Translation unavailable / Traduction indisponible</div>
@@ -2065,10 +2066,11 @@ function zeigeStand(s) {
 }
 function zeigeLauf(s) {
   const box = $("#lauf"), j = s.job, ersteAnalyse = !s.analyse?.analyse_zeit;
-  const gesperrt = !!j || (ersteAnalyse && !s.fehler);
+  const gesperrt = !!j;
   $("#btnAnalyse").disabled = gesperrt;
+  $("#btnAnalyseStop").hidden = !j || !["analyse", "attribute", "beide"].includes(j.art);
   $("#btnAnalyse").title = (gesperrt ? (j?.art === "loeschen" ? "gesperrt, solange der Löschlauf läuft" : "gesperrt, solange eine Analyse läuft")
-    : "liest die Kennzahlen neu ein (ca. 1 min) und danach alle States für die Attribute (ca. 4–10 min) – beides nur lesend") + "\n\n" + standTip;
+    : "Kennzahlen lesend prüfen; Attribute nur mit separater Freigabe. Pausen und SQL-Zeitlimit begrenzen den Lauf.") + "\n\n" + standTip;
   box.classList.remove("fehlerbox");
   if (j && j.art === "loeschen") {
     const f = j.fortschritt || {}, lief = Date.now() / 1000 - j.start;
@@ -2108,7 +2110,7 @@ function zeigeLauf(s) {
     box.innerHTML = `<div><b>Letzter Lauf fehlgeschlagen:</b> ${esc(s.fehler)}</div><div class="sub">Details im Protokoll der App. Mit „Analyse starten“ erneut versuchen.</div>`;
     box.hidden = false;
   } else if (ersteAnalyse) {
-    box.innerHTML = `<div><span class="spinner"></span><b>Erste Analyse wird gestartet …</b></div>`;
+    box.innerHTML = `<div><b>Noch keine Analyse vorhanden. Manuell starten; automatische Analysen sind standardmäßig aus.</b></div>`;
     box.hidden = false;
   } else {
     box.hidden = true;
@@ -7491,11 +7493,16 @@ async function starteJob(art) {
 // Punkt 90 (0.4.5): ein Knopf für beide Analysen (die Knöpfe der Integration in HA bleiben getrennt)
 $("#btnAnalyse").onclick = async () => {
   const d = standDaten(S.status || {});
-  const dauer = d && d.dauer ? ` Zuletzt dauerten beide zusammen ${dauerText(d.dauer)}.` : " Das dauert etwa 5–10 Minuten.";
+  const dauer = " MariaDB: fünf Sekunden je SQL-Abfrage, Pausen zwischen Abfragen und drei Minuten Laufbudget. Attribute nur mit separater Freigabe. Keine feste CPU-Obergrenze.";
   // Punkt 125: der bisherige Stand-Text aus dem Kopf steht jetzt hier
   const stand = d ? `\n\nBisheriger Stand:\n${d.tip}` : "";
-  if (await frage("Analyse starten", `Liest erst die Kennzahlen neu ein und direkt danach alle States für die Attribute – beides nur lesend.${dauer}${stand}\n\nStarten?`, "Starten"))
+  if (await frage("Analyse starten", `Liest Kennzahlen ein. Die schwere Attributanalyse ist standardmäßig gesperrt.${dauer}${stand}\n\nStarten?`, "Starten"))
     starteJob("beide");
+};
+
+$("#btnAnalyseStop").onclick = async () => {
+  const response = await fetch("api/analyse/abbrechen", {method: "POST", headers: {"Content-Type": "application/json"}, body: "{}"});
+  if (response.ok) alert("Abbruch angefordert. Eine laufende MariaDB-Abfrage kann bis zum SQL-Zeitlimit weiterlaufen.");
 };
 
 async function ladeAlles(regelnAuch = true) {

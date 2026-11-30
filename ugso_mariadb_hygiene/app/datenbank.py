@@ -9,6 +9,8 @@ import hashlib
 import os
 import re
 import sqlite3
+import time
+import lastschutz
 from contextlib import contextmanager
 from contextvars import ContextVar
 from decimal import Decimal
@@ -170,9 +172,16 @@ class StreamErgebnis:
     """Attribute scans may contain millions of rows; do not buffer them all."""
     def __init__(self, cursor):
         self.cursor = cursor
+        self.start = time.monotonic()
 
     def fetchone(self):
-        row = self.cursor.fetchone()
+        if lastschutz.AKTIV.get():
+            lastschutz.AKTIV.get().pruefen()
+        try:
+            row = self.cursor.fetchone()
+        except Exception as exc:
+            code = exc.args[0] if exc.args and isinstance(exc.args[0], int) else 0
+            raise sqlite3.DatabaseError(f'MariaDB query failed (error {code}); no Recorder data was changed.') from None
         if row is None:
             self.close()
             return None
@@ -195,6 +204,9 @@ class StreamErgebnis:
         if self.cursor is not None:
             self.cursor.close()
             self.cursor = None
+            grenzen = lastschutz.AKTIV.get()
+            if grenzen:
+                grenzen.pause = min(30, max(grenzen.pause, 2 * (time.monotonic() - self.start)))
 
 
 class MariaDB:
@@ -208,14 +220,19 @@ class MariaDB:
                   connect_timeout=10, read_timeout=120, write_timeout=15, autocommit=False)
         if opt.get('db_tls_ca'):
             kw.update(ssl_ca=opt['db_tls_ca'], ssl_verify_cert=True, ssl_verify_identity=True)
+        if lastschutz.AKTIV.get():
+            kw['read_timeout'] = 15
         self.schema = kw['database']
         self.con = None
         self.active = None
         try:
             self.con = pymysql.connect(**kw)
+            grenzen = lastschutz.AKTIV.get()
+            if grenzen:
+                grenzen.verbindungen.append(self.con)
             with self.con.cursor() as cur:
                 cur.execute("SET SESSION sql_mode = CONCAT_WS(',', @@sql_mode, 'PIPES_AS_CONCAT', 'ONLY_FULL_GROUP_BY')")
-                cur.execute('SET SESSION max_statement_time = 120')
+                cur.execute('SET SESSION max_statement_time = ' + ('5' if grenzen else '120'))
                 cur.execute('SET SESSION TRANSACTION ISOLATION LEVEL READ COMMITTED')
                 cur.execute('SET SESSION TRANSACTION READ ONLY')
         except Exception:
@@ -227,6 +244,10 @@ class MariaDB:
         import pymysql
         if not re.match(r'^\s*SELECT\b', sql, re.I):
             raise sqlite3.DatabaseError('Recorder analysis accepts SELECT queries only.')
+        grenzen = lastschutz.AKTIV.get()
+        if grenzen:
+            grenzen.vor_abfrage()
+        start = time.monotonic()
         try:
             if self.active:
                 self.active.close()
@@ -237,6 +258,9 @@ class MariaDB:
         except Exception as exc:
             code = exc.args[0] if exc.args and isinstance(exc.args[0], int) else 0
             raise sqlite3.DatabaseError(f'MariaDB query failed (error {code}); no Recorder data was changed.') from None
+        finally:
+            if grenzen:
+                grenzen.pause = min(30, max(0.5, 2 * (time.monotonic() - start)))
 
     def close(self):
         if self.active:

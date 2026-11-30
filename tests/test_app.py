@@ -65,6 +65,14 @@ class AppTests(unittest.IsolatedAsyncioTestCase):
         self.assertTrue(result['read_only'])
         self.assertEqual(result['schema'],53)
 
+    async def test_cancel_route_does_not_stop_unrelated_jobs(self):
+        response = await self.client.post('/api/analyse/abbrechen', json={})
+        self.assertEqual(response.status, 409)
+        main.Z.job = {'art': 'loeschen'}
+        response = await self.client.post('/api/analyse/abbrechen', json={})
+        self.assertEqual(response.status, 409)
+        self.assertEqual(main.Z.job['art'], 'loeschen')
+
     async def test_preserved_structure_endpoint(self):
         response=await self.client.get('/api/struktur')
         self.assertEqual(response.status,200)

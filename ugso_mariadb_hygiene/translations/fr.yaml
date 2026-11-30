@@ -1,4 +1,10 @@
 configuration:
+  analyse_automatisch:
+    name: Autoriser l’analyse automatique
+    description: Désactivée par défaut. Autorise les analyses au démarrage et la nuit ; peut charger le Recorder.
+  attribut_analyse_freigegeben:
+    name: Autoriser l’analyse lourde des attributs
+    description: Désactivée par défaut. Lit de nombreuses lignes du Recorder. Activer uniquement après vérification de la charge.
   db_typ:
     name: Type de base de données
     description: MariaDB pour le serveur enregistreur ou SQLite pour un fichier local.

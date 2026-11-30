@@ -192,6 +192,32 @@ Der Nutzer beendet die Sitzung; Teststand auf .197 ausdrücklich stehen lassen.
   beendet, keine synthetischen Testdatenbanken zurückgeblieben.
 - Zusätzliche lokale App-Sicherung vor der Korrektur erfolgreich: `e2aadd81`,
   „Vor UGSo MariaDB Attributkorrektur 0.1.3 - 2026-11-30“.
-- 0.1.3 ist vorbereitet, aber noch nicht auf HA ausgeführt. Haupt- und vollständige
-  Attributanalyse nach Aktualisierung erneut prüfen. Übersetzungs- und
-  Kontrastmängel sind weiterhin offen. Keine Veröffentlichung.
+- Anschließend nach konkreter Nutzerfreigabe 0.1.3 installiert und gestartet.
+  Verbindung weiter erfolgreich, keine Anmeldung geändert.
+- Hauptanalyse am 30.11.2026 um 09:22 erfolgreich in 34,9 Sekunden, 4.434 Entitäten.
+  Attributanalyse ab 09:22:45; nach knapp einer Minute erst 36 von 4.386 IDs.
+- Nutzer meldet bis zu 80 Prozent CPU-Last sowie Betätigung eines Fingerbots und
+  eines Zigbee-Steckers. Ein ursächlicher Zusammenhang oder auslösender
+  Schaltbefehl ist nicht nachgewiesen; keine Zigbee-/MQTT-Einstellungen geändert.
+- Eigene Hygiene-App umgehend gestoppt. Native HA-Ansicht bestätigt 0.1.3
+  „Gestoppt“. Keine vollständige Attributanalyse qualifiziert. Keine weiteren
+  produktiven Lasttests, kein HA-/MariaDB-Neustart und keine Löschintegration.
+- Separater kleiner SELECT-Vergleich war bereits beendet. Ein vorhandener
+  Recorder-Index wird verwendet; Voraggregation war nicht durchgehend schneller.
+  Keine Indizes oder MariaDB-Serveroptionen geändert.
+
+## Lokaler Lastschutz 0.1.4
+
+- Git-Sicherung vor Änderungen: M:/backups/UGSo-mariadb-hygiene-manager-before-load-limits-20261130.bundle.
+- Automatische Analysen und schwere Attribute standardmäßig aus, auch bei alten
+  Optionen ohne neue Schlüssel. Separater Abbruch, Pausen, fünf Sekunden SQL-Limit
+  und drei Minuten kooperatives Budget für Analyse-Jobs. Keine feste CPU-Quote.
+- Große Analysen sind damit noch nicht garantiert vollständig ausführbar.
+  Wiederaufnehmbare kleine Zeilenblöcke und eine Live-Lastmessung bleiben offen.
+- Lokale Tests verwenden ausschließlich künstliche Daten und Loopback.
+  39 Python-Tests (einschließlich MariaDB 11.4.5) und fünf UI-Tests erfolgreich;
+  zusätzlich Python-Kompilierung und git diff --check. SQL-Zeitüberschreitung
+  mit SELECT SLEEP(6) gegen das fünfsekündige Sessionlimit geprüft.
+  0.1.4 ist nicht auf .197 installiert; dort bleibt 0.1.3 gestoppt.
+- Anmeldedaten, HA-/MariaDB-Backups, Optionen und abgeschlossene Ergebnisse erhalten.
+  Übersetzungs- und Kontrastmängel des Altbestands weiter offen. Nichts veröffentlicht.

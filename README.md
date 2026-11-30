@@ -4,13 +4,26 @@ MariaDB support and a multilingual UGSo interface for the Home Assistant Recorde
 Fork of [RS DB Hygiene Manager](https://github.com/Raketenschnecke/rs-db-hygiene-manager)
 by Andreas Felsch. The original [MIT license and copyright](LICENSE) are retained.
 
-**Local test build 0.1.2 runs on .197: connection, Recorder schema 53 and structure snapshots are verified.**
-The cockpit, ring charts and structure views show real data. Full attribute analysis
-hit the 120-second statement limit. Local build 0.1.3 groups attributes per entity
-and checks every entity's newest state; 31 Python and 5 UI tests pass.
-Live verification of the attribute fix is still pending.
+**0.1.4 is a local test build. Version 0.1.3 on .197 is stopped due to high analysis load.**
+Connection, Recorder schema 53, structure and main analysis were verified there.
+Full attribute analysis was stopped due to load and has not been qualified.
+All cockpit, chart and table views remain available.
+
+### Load protection in 0.1.4
+
+- Startup and nightly scans default to off (`analyse_automatisch`).
+- Attributes require separate permission (`attribut_analyse_freigegeben`).
+- Analysis jobs limit MariaDB statements to five seconds and pause between queries:
+  at least 0.5 seconds, increasing with query duration up to 30 seconds.
+- A cooperative three-minute run budget and a Cancel analysis button prevent further
+  queries. An in-flight SQL statement may continue until its time limit.
+- This is not a CPU quota. Individual queries may still cause load spikes. Large
+  databases may exceed these limits; there is no automatic resume or false full result.
+- Credentials and completed local results are preserved. No 0.1.4 live verification
+  or automatic installation on .197 has taken place.
 Both deletion switches remain off and the deletion integration is not installed.
 See the [live test report](docs/LIVE_TEST_197.md).
+Local verification: 39 Python tests including MariaDB 11.4.5 and five UI tests passed.
 
 [Deutsch](README.de.md) · [Français](docs/fr/README.md) · [Upstream documentation (historical SQLite version)](docs/UPSTREAM_README.md)
 

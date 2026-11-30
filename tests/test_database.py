@@ -101,6 +101,18 @@ class SQLiteTests(unittest.TestCase):
 
 @unittest.skipUnless(os.environ.get('UGSO_TEST_MARIADB_PORT'), 'local MariaDB not configured')
 class MariaDBTests(unittest.TestCase):
+    def test_analysis_query_timeout_and_cleanup(self):
+        import lastschutz
+        with datenbank.feste_optionen(self.opts), lastschutz.begrenzt() as limits:
+            db = datenbank.oeffne('mariadb')
+            self.assertEqual(db.execute('SELECT @@max_statement_time').fetchone()[0], 5)
+            before = time.monotonic()
+            with self.assertRaises(sqlite3.DatabaseError):
+                db.execute('SELECT SLEEP(6)').fetchall()
+            self.assertLess(time.monotonic() - before, 9)
+            self.assertEqual(len(limits.verbindungen), 1)
+        self.assertFalse(db.con.open)
+
     @classmethod
     def setUpClass(cls):
         import pymysql

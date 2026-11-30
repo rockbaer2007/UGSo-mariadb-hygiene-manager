@@ -1,5 +1,13 @@
 # Changelog
 
+## UGSo 0.1.4 – Lastschutz für Analysen
+
+- Automatische Analysen und schwere Attributanalyse standardmäßig aus.
+- Analyse-Jobs mit fünf Sekunden SQL-Zeitlimit, Pausen und drei Minuten kooperativem Laufbudget.
+- Abbruchknopf und Freigabe der Analyseverbindungen; fertige Ergebnisse und Einstellungen erhalten.
+- Keine feste CPU-Quote. Große Analysen können unvollständig bleiben; keine automatische Wiederaufnahme.
+- Nur lokal geprüft; .197 bleibt mit 0.1.3 gestoppt. Keine Löschintegration installiert.
+
 ## UGSo 0.1.3 – Attributanalyse je Entität
 
 - MariaDB gruppiert Attribute je Entität statt in einer einzigen Abfrage über den gesamten Recorder. Lesender Zugriff und Statement-Zeitlimit bleiben erhalten.

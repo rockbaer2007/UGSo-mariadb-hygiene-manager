@@ -1,11 +1,11 @@
 # UGSo MariaDB Hygiene Manager – Roadmap
 
-## Stand 0.1.3 lokal / 0.1.2 auf .197 – 30.11.2026
+## Stand 0.1.4 lokal / 0.1.3 auf .197 gestoppt – 30.11.2026
 
 Die Bereiche 1 bis 4 sind lokal umgesetzt: eigene Paketidentität, MariaDB-
 Analyse, UGSo-Oberfläche mit DE/EN/FR sowie angepasste Recorder-Löschaufträge.
 Die vorhandenen Cockpit-, Diagramm-, Tabellen- und Prognoseansichten bleiben erhalten.
-31 Python-Tests und 5 UI-Tests bestanden; ein vollständiger lokaler DOM/API-Test
+39 Python-Tests und 5 UI-Tests bestanden; ein vollständiger lokaler DOM/API-Test
 war bereits mit dem vorherigen Stand erfolgreich.
 Ein Datenbank-Dump wurde in eine zweite künstliche MariaDB-Datenbank zurückgespielt.
 
@@ -14,7 +14,11 @@ Schema 53, 4.462 Entitäten sowie Cockpit mit Kennzahlen und Ringdiagrammen.
 0.1.2 und die DATETIME-Strukturkorrektur wurden auf .197 erfolgreich geprüft.
 0.1.3 korrigiert lokal das Attribut-Zeitlimit durch Abfragen je Entität und die
 Prüfung neuester Zustände bei verschachtelten Streaming-Cursorn.
-Offen bleiben dessen Live-Prüfung und die vollständige Attributauswertung,
+0.1.3 wurde auf .197 geprüft: Hauptanalyse erfolgreich, Attributanalyse wegen
+hoher Last gestoppt. 0.1.4 begrenzt lokal Analyseabfragen und Laufbudget, ergänzt
+Pausen und Abbruch und sperrt automatische sowie schwere Analysen standardmäßig.
+Keine feste CPU-Quote und noch keine wiederaufnehmbare Auswertung kleiner Zeilenblöcke.
+Offen bleiben Lastmessung nach ausdrücklicher Freigabe und die vollständige Attributauswertung,
 EN/FR-Sprachkorrekturen, Kontrast im hellen Design und jede Löschqualifizierung.
 Die Löschintegration wurde nicht installiert. Siehe [Live-Prüfbericht](docs/LIVE_TEST_197.md).
 

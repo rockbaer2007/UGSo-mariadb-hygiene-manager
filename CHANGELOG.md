@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.4 – Analysis load protection – 2026-11-30
+
+- Disable startup/night scans and heavy attributes by default; preserve existing options and caches.
+- Analysis-only MariaDB sessions: five-second SQL limit, adaptive pauses and cooperative three-minute run budget.
+- Cancel analysis button; release connections and keep completed results on cancellation.
+- Preserve all views, DE/EN/FR controls and deletion guards. No CPU quota or resumable full scan promised.
+- 0.1.3 live main analysis succeeded; full attributes stopped due to reported host load. 0.1.4 remains local.
+
 ## 0.1.3 – Bounded attribute queries – 2026-11-30
 
 - Group MariaDB attributes per entity instead of one whole-Recorder GROUP BY. Retain read-only sessions and the existing statement timeout.

@@ -1,4 +1,10 @@
 {
+  "Noch keine Analyse vorhanden. Manuell starten; automatische Analysen sind standardmäßig aus.": "Noch keine Analyse vorhanden. Manuell starten; automatische Analysen sind standardmäßig aus.",
+  "Analyse abbrechen": "Analyse abbrechen",
+  "Abbruch angefordert. Eine laufende MariaDB-Abfrage kann bis zum SQL-Zeitlimit weiterlaufen.": "Abbruch angefordert. Eine laufende MariaDB-Abfrage kann bis zum SQL-Zeitlimit weiterlaufen.",
+  "Kennzahlen lesend prüfen; Attribute nur mit separater Freigabe. Pausen und SQL-Zeitlimit begrenzen den Lauf.": "Kennzahlen lesend prüfen; Attribute nur mit separater Freigabe. Pausen und SQL-Zeitlimit begrenzen den Lauf.",
+  "Liest Kennzahlen ein. Die schwere Attributanalyse ist standardmäßig gesperrt.": "Liest Kennzahlen ein. Die schwere Attributanalyse ist standardmäßig gesperrt.",
+  "MariaDB: fünf Sekunden je SQL-Abfrage, Pausen zwischen Abfragen und drei Minuten Laufbudget. Attribute nur mit separater Freigabe. Keine feste CPU-Obergrenze.": "MariaDB: fünf Sekunden je SQL-Abfrage, Pausen zwischen Abfragen und drei Minuten Laufbudget. Attribute nur mit separater Freigabe. Keine feste CPU-Obergrenze.",
   "! Analyse: noch keine": "! Analyse: noch keine",
   "! Attribut-Analyse: noch nicht gelaufen – Attribute geschätzt": "! Attribut-Analyse: noch nicht gelaufen – Attribute geschätzt",
   "! ▲ auffällig: mehr als das": "! ▲ auffällig: mehr als das",

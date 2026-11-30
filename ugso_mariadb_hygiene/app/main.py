@@ -17,6 +17,7 @@ import time
 from aiohttp import web
 
 import datenbank
+import lastschutz
 import analyse
 import automatik
 import bericht
@@ -209,6 +210,8 @@ def _cache_version():
 
 @datenbank.feste_verbindung
 def _attribut_sync():
+    if not optionen().get('attribut_analyse_freigegeben', False):
+        raise ValueError('Attributanalyse wegen hoher Last gesperrt. Separate Freigabe in den App-Optionen erforderlich.')
     db = datenbank.ziel(optionen())
     erg = analyse.attribut_analyse(db, ATTR)
     try:   # Punkt 334: die Attributzeilen im heutigen Bestand mit dem frischen Stand nachziehen
@@ -223,6 +226,9 @@ def _beide_sync():
     """Punkt 90 (0.4.5): Knopf „Analyse starten“ der Web-GUI – erst die Analyse, direkt danach die Attribut-Analyse (ein Job)."""
     _LOG.info("Analyse und Attribut-Analyse: Schritt 1/2 Analyse")
     erg = {"analyse": _analyse_sync()}
+    if not optionen().get('attribut_analyse_freigegeben', False):
+        erg['attribute'] = {'uebersprungen': True, 'grund': 'Attributanalyse nicht freigegeben'}
+        return erg
     if Z.job is not None:
         Z.job.update(schritt="attribute", schritt_start=time.time())
     _LOG.info("Analyse und Attribut-Analyse: Schritt 2/2 Attribut-Analyse")
@@ -256,15 +262,30 @@ async def starte_job(art, fn=None, zusatz=None, danach=None):
     if Z.job:
         return False
     Z.job = {"art": art, "start": time.time(), **(zusatz or {})}
+    stop = threading.Event()
+    Z.analyse_stop = stop
+
+    def begrenzter_lauf():
+        funktion = fn or {"analyse": _analyse_sync, "attribute": _attribut_sync, "beide": _beide_sync}[art]
+        if art not in ('analyse', 'attribute', 'beide'):
+            return funktion()
+        with lastschutz.begrenzt(stop) as grenzen:
+            ergebnis = funktion()
+            grenzen.pruefen()
+            return ergebnis
 
     async def lauf():
         herz = asyncio.create_task(_herzschlag(art)) if art in ("analyse", "attribute", "beide") else None   # Punkt 109
         try:
-            ergebnis = await asyncio.to_thread(fn or {"analyse": _analyse_sync, "attribute": _attribut_sync, "beide": _beide_sync}[art])
+            ergebnis = await asyncio.to_thread(begrenzter_lauf)
             Z.letzter_job = {"art": art, "ende": time.time(), "ok": True, "ergebnis": ergebnis}
             Z.letzter_fehler = None
             if art in ("analyse", "attribute", "beide"):         # Punkt 376: Statusbericht im Hintergrund vorberechnen
                 _bericht_vorberechnen()
+        except lastschutz.AnalyseGestoppt as e:
+            Z.letzter_fehler = str(e)
+            Z.letzter_job = {"art": art, "ende": time.time(), "ok": False, "abgebrochen": True}
+            _LOG.info('%s: %s', art, e)
         except Exception as e:  # noqa: BLE001 – Fehler in der GUI anzeigen
             _LOG.exception("Job %s fehlgeschlagen", art)
             Z.letzter_fehler = f"{JOBNAMEN.get(art, art)}: {e}"
@@ -288,10 +309,10 @@ BEIDE = {"zusatz": {"schritt": "analyse"}}      # Punkt 318: Analyse und danach 
 
 async def nachtlauf():
     """Täglich zur eingestellten Uhrzeit Analyse und Attribut-Analyse; beim ersten Start oder altem Cache-Aufbau sofort die Analyse."""
-    if _cache_version() < analyse.CACHE_VERSION:
+    if optionen().get('analyse_automatisch', False) and _cache_version() < analyse.CACHE_VERSION:
         _LOG.info("Cache fehlt oder hat alten Aufbau – starte Analyse")
         await starte_job("analyse")
-    elif not os.path.exists(STRUKTUR):          # Punkt 288: erster Start mit Reiter Dashboard – Stand sofort erfassen
+    elif optionen().get('analyse_automatisch', False) and not os.path.exists(STRUKTUR):
         _LOG.info("Struktur der Datenbank noch nicht erfasst – starte Analyse")
         await starte_job("analyse")
     zuletzt = None
@@ -299,7 +320,7 @@ async def nachtlauf():
         await asyncio.sleep(30)
         uhr = optionen().get("analyse_uhrzeit", "00:05")
         jetzt = time.localtime()
-        if time.strftime("%H:%M", jetzt) == uhr and zuletzt != jetzt.tm_yday:
+        if optionen().get('analyse_automatisch', False) and time.strftime("%H:%M", jetzt) == uhr and zuletzt != jetzt.tm_yday:
             zuletzt = jetzt.tm_yday
             await starte_job("beide", **BEIDE)
 
@@ -316,7 +337,7 @@ if IM_ADDON and os.environ.get("DBH_ERLAUBT"):
 
 # Punkt 164 (0.5.4): Name und Version dieser App (vom Supervisor; ohne Supervisor aus DBH_APP_NAME/DBH_APP_VERSION) –
 # die Oberfläche zeigt damit, ob sie zur stabilen App oder zur Beta gehört
-APP = {"name": os.environ.get("DBH_APP_NAME", "UGSo MariaDB Hygiene Manager"), "version": os.environ.get("DBH_APP_VERSION", "0.1.3")}
+APP = {"name": os.environ.get("DBH_APP_NAME", "UGSo MariaDB Hygiene Manager"), "version": os.environ.get("DBH_APP_VERSION", "0.1.4")}
 SCHLUESSEL = {"wert": None}     # Zugang der Integration (Punkt 62), beim Start aus /data gelesen bzw. erzeugt
 
 
@@ -425,6 +446,13 @@ async def job_starten(request):
         return web.json_response({"gestartet": False, "job": laufend,
                                   "fehler": f"Es läuft bereits: {laufend['art'] if laufend else 'ein Job'}"}, status=409)
     return web.json_response({"gestartet": True, "job": Z.job}, status=202)
+
+
+async def analyse_abbrechen(request):
+    if not Z.job or Z.job['art'] not in ('analyse', 'attribute', 'beide'):
+        return web.json_response({'abbruch': False}, status=409)
+    Z.analyse_stop.set()
+    return web.json_response({'abbruch': True}, status=202)
 
 
 async def probelauf_summe(request):
@@ -1886,6 +1914,7 @@ def erstelle_app():
         web.post("/api/database/test", database_test),
         web.static("/assets/", os.path.join(APP_DIR, "static"), show_index=False),
         web.get("/api/status", status),
+        web.post("/api/analyse/abbrechen", analyse_abbrechen),
         web.post("/api/job/{art}", job_starten),
         web.get("/api/probelauf", probelauf_summe),
         web.get("/api/prognose_verlauf", prognose_verlauf),

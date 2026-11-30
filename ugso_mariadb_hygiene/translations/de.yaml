@@ -1,4 +1,10 @@
 configuration:
+  analyse_automatisch:
+    name: Automatische Analyse erlauben
+    description: Standardmäßig aus. Erlaubt Start- und Nachtanalysen; kann den Recorder belasten.
+  attribut_analyse_freigegeben:
+    name: Schwere Attributanalyse erlauben
+    description: Standardmäßig aus. Liest viele Recorder-Zeilen. Nur nach Prüfung der Systemlast einschalten.
   db_typ:
     name: Datenbanktyp
     description: MariaDB für den Recorder-Server oder SQLite für eine lokale Datei. Interne App-Caches bleiben SQLite.
