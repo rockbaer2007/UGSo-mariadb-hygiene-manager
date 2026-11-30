@@ -42,7 +42,7 @@
         },
         "max_zeilen": {
           "name": "Lignes au maximum",
-          "description": "Limite supérieure par appel"
+          "description": "Limite par appel ; suppression MariaDB : 500 lignes au maximum"
         },
         "nur_zaehlen": {
           "name": "Comptage uniquement",

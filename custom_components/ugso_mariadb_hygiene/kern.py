@@ -92,7 +92,7 @@ def leere_statistik_ids(db, namen):
         if name in selected]
 
 
-def loesche(db, tabelle, namen, grenze_ts=None, max_zeilen=100_000, nur_zaehlen=False, alle=False, nach_commit=None):
+def loesche(db, tabelle, namen, grenze_ts=None, max_zeilen=BATCH, nur_zaehlen=False, alle=False, nach_commit=None):
     """Löscht Zeilen älter als grenze_ts (oder alle) für die genannten statistic_ids bzw. event_types.
 
     Rückgabe: {vorher, geloescht, rest, unbekannt, event_data_geloescht, freie_data_ids}
@@ -170,7 +170,7 @@ def _wegfallende_attr(db, bed, par):
     return frei
 
 
-def kuerze_attribute(db, namen, grenze_ts, max_zeilen=100_000, nur_zaehlen=False, nach_commit=None):
+def kuerze_attribute(db, namen, grenze_ts, max_zeilen=BATCH, nur_zaehlen=False, nach_commit=None):
     """Punkt 254: Attribute alter States abtrennen. Bei den genannten Entitäten (entity_id) wird für States mit
     last_updated_ts < grenze_ts der Verweis states.attributes_id auf NULL gesetzt; die States (Werte, Zeiten) bleiben.
     Der jeweils neueste State jeder Entität behält seine Attribute. Danach werden die state_attributes-Zeilen gelöscht,

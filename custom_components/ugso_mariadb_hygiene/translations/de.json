@@ -42,7 +42,7 @@
         },
         "max_zeilen": {
           "name": "Höchstens Zeilen",
-          "description": "Obergrenze je Aufruf"
+          "description": "Obergrenze je Aufruf; MariaDB-Löschen: höchstens 500 Zeilen"
         },
         "nur_zaehlen": {
           "name": "Nur zählen",

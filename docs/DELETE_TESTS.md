@@ -32,6 +32,7 @@ Ansichten, Diagrammen und DE/EN/FR ebenfalls erfolgreich. Syntax- und Diff-Prüf
   Andernfalls Metadaten erhalten und im Ergebnis/Protokoll ausweisen.
 - App verteilt MariaDB-Aufträge auf maximal 500 Zeilen und pausiert außerhalb
   des Recorder-Threads. Überdimensionierte direkte Löschaufrufe werden abgewiesen.
+  Dienstmaske und Standardaufrufe verwenden ebenfalls 500; DE/EN/FR erläutern die Grenze.
 - Hauptschalter aus: manueller API-Aufruf startet keinen Lösch-Worker.
 
 Die Recorder-Aufgabe wird im Test mit der tatsächlichen Task-Methode und

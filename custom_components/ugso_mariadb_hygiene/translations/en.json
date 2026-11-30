@@ -42,7 +42,7 @@
         },
         "max_zeilen": {
           "name": "Lines at most",
-          "description": "Upper limit per call"
+          "description": "Upper limit per call; MariaDB deletion: at most 500 rows"
         },
         "nur_zaehlen": {
           "name": "Count only",

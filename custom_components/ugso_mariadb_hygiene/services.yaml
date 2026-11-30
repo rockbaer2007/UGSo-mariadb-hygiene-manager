@@ -29,7 +29,7 @@ purge:
       selector:
         boolean:
     max_zeilen:
-      default: 100000
+      default: 500
       selector:
         number:
           min: 1

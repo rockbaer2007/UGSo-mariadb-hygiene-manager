@@ -77,7 +77,7 @@ SCHEMA = vol.Schema({
     vol.Optional("vor_ts"): vol.All(vol.Coerce(float), vol.Range(min=0)),
     vol.Optional("alle", default=False): cv.boolean,
     vol.Optional("mit_meta", default=False): cv.boolean,
-    vol.Optional("max_zeilen", default=100_000): vol.All(vol.Coerce(int), vol.Range(min=1, max=1_000_000)),
+    vol.Optional("max_zeilen", default=kern.BATCH): vol.All(vol.Coerce(int), vol.Range(min=1, max=1_000_000)),
     vol.Optional("nur_zaehlen", default=False): cv.boolean,
 })
 # Punkt 121 (0.4.5): States bestimmter Entitäten vor einem exakten Zeitpunkt löschen (wie recorder.purge_entities,
