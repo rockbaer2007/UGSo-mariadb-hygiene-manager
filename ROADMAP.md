@@ -1,6 +1,6 @@
 # UGSo MariaDB Hygiene Manager – Roadmap
 
-## Stand 0.1.6 lokal / 0.1.5 auf .197 – 30.11.2026
+## Stand 0.1.6 lokal und auf .197 – 30.11.2026
 
 Die Bereiche 1 bis 4 sind lokal umgesetzt: eigene Paketidentität, MariaDB-
 Analyse, UGSo-Oberfläche mit DE/EN/FR sowie angepasste Recorder-Löschaufträge.
@@ -23,15 +23,17 @@ die Hauptanalyse ist weiterhin nicht fortsetzbar. Ein Scan ist kein Live-Snapsho
 0.1.5 nach konkreter Freigabe auf .197 installiert und gestartet. Bestehende Optionen
 einschließlich Anmeldung per Prüfsumme erhalten; Verbindung mit Schema 53 erfolgreich.
 Vorhandene Kennzahlen/Diagramme und Sprachumschaltung geprüft. Keine Analyse gestartet.
-EN-Darstellungsmodus zeigt noch „Car“ statt „Auto“; Übersetzungsnacharbeit offen.
+EN-Darstellungsmodus zeigte in 0.1.5 „Car“ statt „Auto“; mit 0.1.6 korrigiert und live geprüft.
 Zwei freigegebene Kurzläufe auf .197 (10,5/12,5 Sekunden) mit Laststichproben,
 Abbruch und fortgesetztem Cursor geprüft. Attributfreigabe danach wieder aus.
 Offen bleiben Langzeit-Lastmessung und die vollständige Attributauswertung,
 EN/FR-Sprachkorrekturen, Kontrast im hellen Design und jede Löschqualifizierung.
-0.1.6 korrigiert lokal die Laufzeit über die monotone Serveruhr, entfernt den
+0.1.6 korrigiert die Laufzeit über die monotone Serveruhr, entfernt den
 blockierenden Abbruchdialog und serialisiert Statusabfragen mit Timer-Wiederaufnahme.
-Abbruch neutral darstellen und EN „Auto“ korrigiert. Die Live-Prüfung dieser
-Oberflächenkorrekturen steht noch aus; .197 bleibt auf 0.1.5 ohne Analysefreigaben.
+Abbruch neutral darstellen und EN „Auto“ korrigiert. Live-Prüfung auf .197 mit
+8,6 Sekunden Kurzlauf erfolgreich: korrekte Anzeige und Abbruch ohne Neuladen.
+Fortsetzung des vorhandenen Checkpoints über das Update hinweg bestätigt.
+Alle Freigaben danach wieder aus. Vollständiger Durchlauf weiter offen.
 Die Löschintegration wurde nicht installiert. Siehe [Live-Prüfbericht](docs/LIVE_TEST_197.md).
 
 ## Ausgangspunkt und Status

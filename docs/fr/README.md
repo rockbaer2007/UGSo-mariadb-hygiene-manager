@@ -3,14 +3,14 @@
 Fork indépendant de [RS DB Hygiene Manager](https://github.com/Raketenschnecke/rs-db-hygiene-manager)
 d’Andreas Felsch. La [licence MIT et les droits d’auteur](../../LICENSE) sont conservés.
 
-**Version de test locale 0.1.6 :** durée calculée par l’horloge monotone du serveur,
+**0.1.6 :** durée calculée par l’horloge monotone du serveur,
 indépendante de l’heure du navigateur. Arrêt sans alerte bloquante, statut neutre.
 Requêtes de statut sérialisées et reprogrammées après erreur. « Auto » corrigé en
-anglais. Pas encore installée sur .197 ; points de reprise toujours compatibles.
+anglais. Vérifiée sur .197 ; points de reprise toujours compatibles.
 
-**0.1.5 est installée sur .197 : démarrage, connexion et interface vérifiés.**
+**0.1.6 est installée sur .197 : démarrage, connexion, durée et affichage après arrêt vérifiés.**
 L’application fonctionne sans analyse ; analyses automatiques, attributs et suppressions désactivés.
-Deux courts essais des attributs avec arrêt et reprise sont également vérifiés.
+De courts essais avec arrêt et reprise sont également vérifiés après la mise à jour.
 Connexion, schéma Recorder 53, structure et analyse principale vérifiés.
 L’analyse complète des attributs a été arrêtée et n’est pas qualifiée.
 Les vues du cockpit, diagrammes et tableaux sont conservées.
@@ -50,6 +50,9 @@ Sur .197 : environ 10,5 et 12,5 secondes selon le journal serveur. Sur six mesur
 CPU de l’application entre 0 et 1,16 pour cent, MariaDB entre 0,08 et 0,26 pour cent.
 Il s’agit de statistiques par application, pas de la charge totale de l’hôte ni
 d’une garantie pour un scan long.
+Essai supplémentaire avec 0.1.6 : environ 8,6 secondes, affichage de 0 à 8 secondes,
+statut neutre immédiat après arrêt sans dialogue ni rechargement. Sur trois mesures,
+CPU de l’application au maximum 0,97 pour cent, MariaDB 0,17 pour cent. Toutes les autorisations remises sur arrêt.
 
 ## Affichage
 

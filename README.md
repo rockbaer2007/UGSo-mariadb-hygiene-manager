@@ -4,14 +4,14 @@ MariaDB support and a multilingual UGSo interface for the Home Assistant Recorde
 Fork of [RS DB Hygiene Manager](https://github.com/Raketenschnecke/rs-db-hygiene-manager)
 by Andreas Felsch. The original [MIT license and copyright](LICENSE) are retained.
 
-**Local test build 0.1.6:** elapsed time comes from the server's monotonic clock,
+**0.1.6:** elapsed time comes from the server's monotonic clock,
 independent of browser time. Cancellation no longer blocks with an alert and has
 a neutral status. Polls are serialized and rearmed after errors. Corrected English
-“Auto”. Not installed on .197 yet; saved checkpoints remain compatible.
+“Auto”. Verified on .197; saved checkpoints remain compatible.
 
-**0.1.5 is installed on .197: startup, connection and interface verified.**
+**0.1.6 is installed on .197: startup, connection, elapsed time and cancellation status verified.**
 The App is running without analysis; automatic scans, attributes and deletion permissions are off.
-Two short attribute runs with cancellation and resume have also been verified.
+Short attribute runs with cancellation and resume have also been verified across the update.
 Connection, Recorder schema 53, structure and main analysis were verified there.
 Full attribute analysis was stopped due to load and has not been qualified.
 All cockpit, chart and table views remain available.
@@ -49,6 +49,9 @@ Local verification: 41 Python tests including MariaDB 11.4.5 and ten UI/DOM test
 On .197: approximately 10.5 and 12.5 seconds according to server logs. Across six
 samples, App CPU was 0–1.16 percent and MariaDB CPU 0.08–0.26 percent. These are
 per-App statistics, not total host load or a guarantee for a long scan.
+Additional 0.1.6 run: about 8.6 seconds, displaying 0–8 seconds and immediately
+showing a neutral cancelled status without a dialog or reload. Across three samples,
+App CPU peaked at 0.97 percent and MariaDB at 0.17 percent. All permissions were reset to off.
 
 [Deutsch](README.de.md) · [Français](docs/fr/README.md) · [Upstream documentation (historical SQLite version)](docs/UPSTREAM_README.md)
 

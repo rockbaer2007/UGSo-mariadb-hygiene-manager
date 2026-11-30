@@ -327,3 +327,35 @@ Der Nutzer beendet die Sitzung; Teststand auf .197 ausdrücklich stehen lassen.
   beendet und künstliche Datenbanken bereinigt. Checkpoint-Format nicht verändert.
 - Kein Zugriff/Update auf .197 in diesem Schritt. Dort läuft weiterhin 0.1.5
   ohne Analysefreigaben und ohne Löschintegration. Nichts veröffentlicht.
+
+## Live-Prüfung 0.1.6 auf .197
+
+- Nutzer bestätigt „ja“ zur Sicherung, Aktualisierung und kurzem Abbruchtest.
+  App-Sicherung `e373ac09` vor dem Update; bisherige Quellen als
+  M:/backups/UGSo-mariadb-hygiene-0.1.5-staged-before-0.1.6.zip gesichert (CRC geprüft).
+- 44 Quelldateien nach Z:/ugso_mariadb_hygiene bereitgestellt und Hash geprüft,
+  keine Zusatzdateien entfernt. Nutzer meldet währenddessen „ist aktualisiert“.
+  Kein zweites Update ausgelöst; native HA-Info und CLI bestätigen 0.1.6 laufend.
+- Options-Prüfsumme vor/nach Update identisch, Anmeldung unverändert. Nur Attribute
+  für den Test temporär freigegeben und eigene App zum Einlesen neu gestartet.
+- Ein kurzer Attributlauf, keine Hauptanalyse: Serverlog 15:17:32,789 bis
+  15:17:41,422, ca. 8,6 Sekunden. UI zeigt zunächst 0 s, dann 8 s statt mehrerer Minuten.
+- Nach Klick „Analyse abbrechen“ kein JavaScript-Dialog. Ohne Neuladen sofort
+  „Analyse angehalten“ und Hinweis auf gespeicherte Blöcke. Abbruchknopf ausgeblendet,
+  Fortsetzen wieder bedienbar. Damit Laufzeit und verzögerte Endanzeige live korrigiert.
+- Drei CPU-Stichproben: Hygiene-App 0,67/0,97/0,0 Prozent, MariaDB 0,11/0,17/0,04
+  Prozent. App-RAM ca. 99 MB. Keine Langzeit-/Hostlast- oder Volllaufqualifizierung.
+- Eigene Fortschrittssicherung `f5775134`; lokale Kopie
+  M:/backups/UGSo-attribute-test-0.1.6-checkpoint.tar und eigene ausgelesene SQLite-Datei.
+  Gegen letzten 0.1.5-Zwischenstand gleiche Zielkennung, Startzeit und obere ID 352237907.
+  Cursor nun 341740268, 4.677 Gruppen, complete=0, phase=states. Vorhandener Scan
+  wurde fortgesetzt; weiterhin kein fertiger Attributcache veröffentlicht.
+- Freigabe abschließend false gesetzt, komplette Options-Prüfsumme wieder identisch.
+  Nur eigene App neu gestartet. Keine HA-/MariaDB-/Zigbee-/MQTT-Neustarts.
+- Nach vollständigem Laden EN mit „Auto“ geprüft, abschließend DE wiederhergestellt.
+  Verbindung erneut erfolgreich mit Schema 53. App im Leerlauf, keine laufende Analyse,
+  Attributknopf ausgeblendet. Andere Analyse- und Löschfreigaben unverändert aus.
+- Beim Öffnen mitten im App-Neustart können externe UI-Assets fehlen; Sprachbuttons
+  waren zunächst ohne Wirkung und funktionierten nach regulärem Neuladen nach dem
+  Neustart. Das betrifft nicht den erfolgreich ohne Neuladen geprüften Abbruch.
+- Keine Löschintegration installiert, nichts gelöscht oder veröffentlicht.
