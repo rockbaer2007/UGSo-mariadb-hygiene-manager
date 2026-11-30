@@ -45,7 +45,10 @@
   und neun UI-Tests bestanden. Auf .197 aktualisiert: fünf erfolgreiche
   Verbindungsprüfungen ohne neue Warnung, Einstellungen und Cache unverändert.
   Kein langer Scan wiederholt. [Prüfbericht](docs/CONNECTION_CLEANUP_TESTS.md).
-- Erst danach konkrete HA-Prüfung der Löschanbindung und passende Sicherung planen.
+- Konkreter Ein-Zeilen-Test auf .197 vorbereitet, ohne Installation oder Löschung;
+  [Testplan](docs/DELETE_SMOKE_PLAN_197.md). Vor Installation/Ausführung gesonderte
+  Freigabe und frische Recorder-Vorschau erforderlich. Sicherung von HA, MariaDB
+  und eigener App `99208f81` erfolgreich angelegt, PC-Kopie/Archivinhalt geprüft.
 
 ## Stand 0.1.6 auf .197 – 30.11.2026
 

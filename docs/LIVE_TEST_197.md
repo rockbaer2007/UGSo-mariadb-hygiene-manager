@@ -474,3 +474,19 @@ Der Nutzer beendet die Sitzung; Teststand auf .197 ausdrücklich stehen lassen.
 - Keine Datenlöschung oder Löschintegration, keine Veröffentlichung. Einzelne
   CPU-Stichprobe: App 1,95 Prozent, MariaDB 0,03 Prozent; keine Lastmessreihe.
 - Grenzen und vollständige Nachweise: [CONNECTION_CLEANUP_TESTS.md](CONNECTION_CLEANUP_TESTS.md).
+
+## Löschtest vorbereitet, nicht ausgeführt
+
+- Nutzerauftrag: begrenzten Test vorbereiten, vorher sichern, Einstellungen erhalten;
+  nichts löschen und keine Löschintegration installieren.
+- Sicherung `99208f81`: HA, MariaDB und eigene App, 6.811.893.760 Bytes.
+  PC-Kopie und Archivinhalt geprüft; physische MariaDB-Tabellen vorhanden.
+  Keine Wiederherstellungsprüfung auf HA durchgeführt.
+- Vollständige Options-Prüfsumme einschließlich Anmeldung unverändert. Cache
+  und Abschlussdatei bytegenau erhalten; alle Freigaben aus, Integration fehlt.
+- Vorgeschlagen: höchstens eine alte Kurzzeitstatistikzeile von `sensor.fake_wecker`,
+  strikt vor 29.11.2026 00:00 MEZ. Keine Regel oder Dienstmaske aktiviert.
+- Bestandsansicht zeigt die Testentität; Zahlen stammen aus Analyse 30.11.09:22,
+  keine frische Recorder-Löschvorschau. SQL-Vorlage nur lesend vorbereitet, nicht ausgeführt.
+- Nach Sicherung Verbindung/Schema 53 und aktive Sperren in der UI bestätigt.
+  [Konkreter Entwurf mit Grenzen und offenen Voraussetzungen](DELETE_SMOKE_PLAN_197.md).

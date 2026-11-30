@@ -2,7 +2,8 @@
 
 Stand 30.11.2026. Ausschließlich künstliche Recorder-Daten, SQLite und portable
 MariaDB 11.4.5 auf `127.0.0.1:13316`. Keine Löschintegration auf .197 installiert,
-keine Recorder-Daten dort gelöscht. Version 0.1.6 bleibt dort unverändert.
+keine Recorder-Daten dort gelöscht. Damaliger Stand: 0.1.6. Inzwischen ist 0.1.8
+lesend auf .197 geprüft, weiterhin ohne Löschintegration.
 
 ## Sicherung und Prüfumfang
 
@@ -51,6 +52,10 @@ Die Integration nutzt Recorder-internen Code; HA-Updates müssen erneut geprüft
 
 ## Vor echten Löschläufen weiterhin offen
 
+- Konkreter vorbereiteter Ein-Zeilen-Test, noch nicht ausgeführt:
+  [DELETE_SMOKE_PLAN_197.md](DELETE_SMOKE_PLAN_197.md). Ziel ist ausschließlich
+  eine alte 5-Minuten-Statistikzeile des künstlichen Sensors `sensor.fake_wecker`.
+  Keine Installations- oder Löschfreigabe; frische Recorder-Vorschau bleibt Voraussetzung.
 - Korrigierte Abschlussphase 0.1.7 auf .197 erfolgreich geprüft; Nachweise in
   [OUTPUT_TESTS.md](OUTPUT_TESTS.md). PyMySQL-Warnung in 0.1.8 lokal behoben;
   Verbindungsabschluss danach auf .197 ohne neue Warnung geprüft, ohne langen Scan.
