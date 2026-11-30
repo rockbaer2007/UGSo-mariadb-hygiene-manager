@@ -440,3 +440,24 @@ Der Nutzer beendet die Sitzung; Teststand auf .197 ausdrücklich stehen lassen.
 - Abschließende Browserkontrolle: 0.1.6 läuft im Leerlauf, Attributknopf ausgeblendet,
   Lösch-/Automatik-Sperren sichtbar; Verbindung erneut erfolgreich mit Schema 53.
 - Lokale Prüfung der korrigierten Abschlussphase: [OUTPUT_TESTS.md](OUTPUT_TESTS.md).
+
+## 0.1.7 – gespeicherten Abschluss erfolgreich fortgesetzt
+
+- Nutzerfreigabe für Update und Fortsetzung auf .197; Einstellungen erhalten,
+  nichts löschen und keine Löschintegration installieren.
+- Vor Update Sicherung `0f1ffa5b`, vor Test `ee07834c`, nach Abschluss `05481d9d`.
+  Alte App-Dateien zusätzlich auf dem PC gesichert; nur 44 eigene App-Dateien aktualisiert.
+- Acht Abschnitte in 28 Minuten 20 Sekunden einschließlich Pausen/Nachsicherung.
+  1.309.719 Gruppen vollständig verarbeitet; 16.700 Cache-Zeilen exakt wie lokale
+  Referenz, keine doppelten Schlüssel, beide SQLite-Dateien intakt, complete=1.
+- Je 112 CPU-Stichproben: App höchstens 8,92 Prozent, MariaDB 5,71 Prozent.
+  Externer Wächter musste nicht eingreifen; keine Aussage über gesamte Hostlast.
+- Vollständige Options-Prüfsumme einschließlich Anmeldung identisch zum Stand vor
+  Update. Analyse-/Attribut-/Lösch-/Automatik-Freigaben wieder false, App gestartet.
+  boot=manual, watchdog=false, auto_update=false unverändert.
+- Verbindung in der Oberfläche erneut erfolgreich (Schema 53), Cockpit geladen.
+  Keine Löschintegration installiert und keine Recorder-Daten gelöscht. Keine HA-,
+  MariaDB-, MQTT- oder Zigbee-Neustarts. Noch keine Veröffentlichung.
+- Nicht fatale PyMySQL-Warnung bei Cursor-Freigabe nach geschlossenem Socket im
+  Protokoll beobachtet; trotz vollständigem Ergebnis vor Veröffentlichung beheben.
+  Details und private Nachweise: [OUTPUT_TESTS.md](OUTPUT_TESTS.md).

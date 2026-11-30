@@ -7,10 +7,10 @@ d’Andreas Felsch. La [licence MIT et les droits d’auteur](../../LICENSE) son
 limites MariaDB et protection des métadonnées renforcés. 85 tests Python réussis,
 dont des transactions MariaDB locales et une restauration complète de données
 artificielles. Voir le [rapport de tests](../DELETE_TESTS.md) en allemand.
-Non installée dans HA ; aucune suppression de données réelles autorisée.
+Application installée sur .197, sans intégration de suppression ; aucune suppression réelle autorisée.
 Agrégation locale et création du cache sont désormais découpées en lots avec
 pauses et reprise. Les 1 309 719 groupes sauvegardés ont été traités entièrement
-sur le PC ; la phase finale corrigée reste à vérifier dans HA.
+sur le PC ; la phase finale corrigée est également vérifiée sur .197.
 [Rapport de la phase finale](../OUTPUT_TESTS.md) en allemand.
 
 **0.1.6 :** durée calculée par l’horloge monotone du serveur,
@@ -18,13 +18,18 @@ indépendante de l’heure du navigateur. Arrêt sans alerte bloquante, statut n
 Requêtes de statut sérialisées et reprogrammées après erreur. « Auto » corrigé en
 anglais. Vérifiée sur .197 ; points de reprise toujours compatibles.
 
-**0.1.6 est installée sur .197 : démarrage, connexion, durée et affichage après arrêt vérifiés.**
+**0.1.7 est installée sur .197 : phase finale sauvegardée terminée et vérifiée.**
+Huit segments surveillés en 28 minutes 20 secondes : 1 309 719 groupes,
+16 700 lignes identiques à la référence locale, sans doublons, fichiers SQLite intacts.
+Sur 112 mesures par application : CPU maximale de 8,92 % pour l’application et
+5,71 % pour MariaDB ; ce ne sont ni la charge totale de l’hôte ni une garantie sur les pics.
+Toutes les options, identifiants compris, correspondent à l’empreinte avant mise à jour.
 Toutes les autorisations d’analyse et de suppression sont à nouveau désactivées.
-Le test prolongé a lu toutes les pages et 4 440 métadonnées ; le contrôle de charge
-a arrêté la phase locale finale à 25,23 % CPU de l’application. Reprise sauvegardée et intacte.
+Un avertissement non fatal de nettoyage de connexion PyMySQL reste à corriger avant
+publication ; il n’a pas empêché la fin de l’analyse.
 De courts essais avec arrêt et reprise sont également vérifiés après la mise à jour.
 Connexion, schéma Recorder 53, structure et analyse principale vérifiés.
-L’analyse complète des attributs a été arrêtée et n’est pas qualifiée.
+L’arrêt pour charge de 0.1.6 a été repris sans relire les pages source déjà terminées.
 Les vues du cockpit, diagrammes et tableaux sont conservées.
 
 ### Protection contre la charge dans 0.1.4
@@ -38,8 +43,8 @@ Les vues du cockpit, diagrammes et tableaux sont conservées.
 - Aucune limite CPU fixe : des pointes restent possibles. Une grande base peut
   dépasser ces limites ; aucune reprise automatique ni faux résultat complet.
 - Identifiants et résultats locaux terminés conservés après la mise à jour.
-  Arrêt et reprise vérifiés sur .197 lors de deux courts essais. Un scan complet
-  et sa charge prolongée ne sont pas encore qualifiés.
+  Arrêt et reprise vérifiés sur .197 lors de deux courts essais. Le test final
+  ultérieur avec 0.1.7 et sa charge mesurée sont décrits dans le bilan ci-dessus.
 
 ### Reprise des attributs dans 0.1.5
 

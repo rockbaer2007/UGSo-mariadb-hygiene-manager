@@ -7,10 +7,10 @@ von Andreas Felsch. [MIT-Lizenz und Urheberrecht](LICENSE) bleiben erhalten.
 und Metadaten-Schutz sind überarbeitet. 85 Python-Tests einschließlich echter
 lokaler MariaDB-Transaktionen und vollständiger Wiederherstellung künstlicher
 Daten bestanden. Siehe [Löschprüfbericht](docs/DELETE_TESTS.md).
-Noch nicht auf HA installiert; kein realer Löschlauf freigegeben.
+Die App ist auf .197 installiert, die Löschintegration nicht; kein realer Löschlauf freigegeben.
 Auch lokale Attributauswertung und Cache-Aufbau erfolgen jetzt in fortsetzbaren,
 pausierenden Paketen. Die gesicherte Kopie mit 1.309.719 Gruppen wurde auf dem PC
-vollständig verarbeitet; der korrigierte Abschluss muss noch auf HA geprüft werden.
+vollständig verarbeitet; der korrigierte Abschluss ist auch auf .197 erfolgreich geprüft.
 [Prüfbericht zum Abschluss](docs/OUTPUT_TESTS.md).
 
 **0.1.6:** Laufzeit serverseitig mit monotoner Uhr statt aus der
@@ -18,13 +18,18 @@ Browseruhr berechnen; Abbruch ohne blockierenden Dialog und mit neutralem Status
 Statusabfragen werden serialisiert und nach Fehlern erneut eingeplant. EN „Auto“
 korrigiert. Auf .197 geprüft; gespeicherte Checkpoints bleiben kompatibel.
 
-**0.1.6 ist auf .197 installiert: Start, Verbindung, Laufzeit und Abbruchanzeige geprüft.**
-Alle Analyse- und Löschfreigaben sind wieder aus. Der Langtest las sämtliche
-Datenbankblöcke und 4.440 Metadatensätze; der Lastwächter stoppte danach die
-lokale Abschlussphase bei 25,23 Prozent App-CPU. Der Zwischenstand ist intakt.
+**0.1.7 ist auf .197 installiert: gespeicherter Attribut-Abschluss erfolgreich geprüft.**
+Acht überwachte Abschnitte in 28 Minuten 20 Sekunden: 1.309.719 Gruppen,
+16.700 Ausgabezeilen, exakt wie die lokale Referenz, ohne doppelte Schlüssel und
+mit intakten SQLite-Dateien. Je 112 Stichproben: höchstens 8,92 Prozent Hygiene-App-
+und 5,71 Prozent MariaDB-CPU; App-Metriken, keine gesamte Hostlast oder Spitzengarantie.
+Alle Optionen einschließlich Anmeldung stimmen mit der Prüfsumme vor dem Update
+überein. Sämtliche Analyse- und Löschfreigaben sind wieder aus. Eine nicht fatale
+PyMySQL-Warnung beim Schließen der Verbindung bleibt vor Veröffentlichung zu beheben;
+sie hat den Abschluss nicht verhindert.
 Kurze Attributläufe mit Abbruch und Fortsetzung sind auch über das Update hinweg geprüft.
 Verbindung, Recorder-Schema 53, Struktur und Hauptanalyse wurden dort geprüft;
-die vollständige Attributanalyse wurde wegen hoher Last abgebrochen und ist nicht qualifiziert.
+der frühere Laststopp von 0.1.6 wurde ohne erneutes Lesen fertiger Quellblöcke fortgesetzt.
 Alle Cockpit-, Diagramm- und Tabellenansichten bleiben erhalten.
 
 ### Lastschutz ab 0.1.4
@@ -39,8 +44,8 @@ Alle Cockpit-, Diagramm- und Tabellenansichten bleiben erhalten.
   Große Datenbanken können mit diesen Grenzen unvollständig bleiben; es gibt keine
   automatische Wiederaufnahme oder Behauptung eines vollständigen Ergebnisses.
 - Anmeldedaten und abgeschlossene lokale Ergebnisse sind nach dem Update erhalten.
-  Abbruch und Fortsetzung sind auf .197 in zwei Kurzläufen geprüft. Ein vollständiger
-  Durchlauf und seine langfristige Last sind noch nicht qualifiziert.
+  Abbruch und Fortsetzung sind auf .197 in zwei Kurzläufen geprüft. Den späteren
+  Abschlusstest mit 0.1.7 und seine Lastmessung beschreibt der aktuelle Stand oben.
 
 ### Fortsetzbare Attribute ab 0.1.5
 

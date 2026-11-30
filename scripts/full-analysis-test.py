@@ -53,15 +53,16 @@ def options_digest(options):
 
 
 class Controller:
-    def __init__(self, folder, max_hours=6):
+    def __init__(self, folder, max_hours=6, expected_version='0.1.6'):
         self.folder = Path(folder)
         self.max_hours = max_hours
+        self.expected_version = expected_version
         self.key = None
         self.original = None
         self.changed = False
         self.own_stop = False
         self.running = False
-        self.record = {'result': 'preparing', 'segments': 0, 'events': [], 'samples': []}
+        self.record = {'result': 'preparing', 'version':expected_version, 'segments': 0, 'events': [], 'samples': []}
 
     def request(self, base, path, body=None, app=False, raw=False):
         method = 'POST' if body is not None else 'GET'
@@ -144,12 +145,12 @@ class Controller:
         try:
             data = self.supervisor(f'/addons/{SLUG}/info')
             self.original = data['options']
-            if data['version'] != '0.1.6' or data['state'] != 'started':
-                raise RuntimeError('Expected running App 0.1.6')
+            if data['version'] != self.expected_version or data['state'] != 'started':
+                raise RuntimeError('Expected running App ' + self.expected_version)
             if any(self.original.get(k) for k in ('loeschen_freigegeben','automatik_freigegeben',
                                                   'analyse_automatisch','attribut_analyse_freigegeben')):
                 raise RuntimeError('Expected disabled permissions')
-            slug = self.backup('Vor UGSo vollständigem Attributtest 0.1.6 - 2026-11-30')
+            slug = self.backup('Vor UGSo Attributtest ' + self.expected_version + ' - 2026-11-30')
             self.key = backup_key('/backup/'+slug+'.tar')
             initial = self.app('/api/auto/status')
             if initial.get('laeuft'):
@@ -208,7 +209,7 @@ class Controller:
                 if data['state'] == 'started' or self.own_stop:
                     self.supervisor(f'/addons/{SLUG}/restart', {})
                 self.record['attribute_permission'] = False
-                self.backup('Nach UGSo vollständigem Attributtest 0.1.6 - Fortschritt')
+                self.backup('Nach UGSo Attributtest ' + self.expected_version + ' - Fortschritt')
             self.record['ended'] = time.time()
             self.save({'finished':self.record['result']})
 
@@ -218,7 +219,8 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--folder', required=True)
     parser.add_argument('--max-hours', type=float, default=6)
+    parser.add_argument('--expected-version',choices=('0.1.6','0.1.7'),default='0.1.6')
     args = parser.parse_args()
     if not 0 < args.max_hours <= 6:
         parser.error('max-hours must be greater than zero and at most six')
-    Controller(args.folder, args.max_hours).run()
+    Controller(args.folder, args.max_hours,args.expected_version).run()

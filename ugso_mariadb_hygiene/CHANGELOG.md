@@ -4,12 +4,13 @@
 
 - Lokale Attributauswertung und Cache-Aufbau in fortsetzbare, pausierende 500er-Pakete zerlegt. Fertige Datenbank-Lesephase bleibt erhalten.
 - Geteilte Attribute per indexgestützter Existenzprüfung statt wiederholtem Vollzählen prüfen; alte Ausgabejournale sowie NULL-Schlüssel nach Wiederaufnahme abgesichert.
-- 0.1.6 las live alle Datenbankblöcke; Lastwächter stoppte die lokale Ausgabe bei 25,23 Prozent App-CPU. Korrigierter Abschluss mit 1,3 Millionen Gruppen auf dem PC erfolgreich; HA-Prüfung noch ausstehend.
+- 0.1.6 las live alle Datenbankblöcke; Lastwächter stoppte die lokale Ausgabe bei 25,23 Prozent App-CPU. Korrigierter Abschluss auf PC und .197 erfolgreich: 1.309.719 Gruppen, 16.700 identische Zeilen, keine doppelten Schlüssel und intakte Dateien. Einstellungen erhalten, alle Freigaben wieder aus.
+- Acht überwachte Abschnitte in 28 Minuten 20 Sekunden. Je 112 CPU-Stichproben: App höchstens 8,92 Prozent, MariaDB 5,71 Prozent. Nicht fatale PyMySQL-Cursor-Warnung vor Veröffentlichung noch beheben.
 - Ausgewählte Zeilen und unbenutzte Nutzdaten gemeinsam je Paket bestätigen; Recorder-Caches sofort danach aktualisieren, auch bei späteren Paketfehlern.
 - Gemeinsam genutzte Daten, neueste States und Verweise ohne Zeitstempel erhalten. Endliche Grenzen und ganze Zeilenlimits prüfen.
 - Statistik-Metadaten erst entfernen, wenn Langzeit- und Kurzzeitstatistik leer sind; kein Umgehen der Tabellen- oder Zeilengrenze.
 - MariaDB: maximal 500 Zeilen je Löschaufruf, Pause außerhalb des Recorders und je SQL-Anweisung fünf Sekunden Laufzeit- sowie zwei Sekunden Sperrwarte-Limit.
-- Lokal geprüfter Teststand; nicht auf HA installiert. Kein realer Löschlauf freigegeben.
+- App auf .197 lesend geprüft; Löschintegration nicht installiert. Kein realer Löschlauf freigegeben.
 
 ## UGSo 0.1.6 – Laufzeit und Abbruchanzeige
 

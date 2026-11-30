@@ -4,12 +4,13 @@
 
 - Resume local attribute aggregation and cache publication in paused 500-row pages; retain the completed Recorder-read checkpoint when the final phase stops.
 - Replace repeated full reference counts with an indexed existence check. Recover interrupted legacy output journals and avoid duplicate NULL-key rows after resume.
-- 0.1.6 live long test completed all database reads; external guard stopped local output at 25.23 percent App CPU. Corrected 1.3-million-group output completed on the PC; HA verification remains pending.
+- 0.1.6 live long test completed all database reads; external guard stopped local output at 25.23 percent App CPU. Corrected output completed on the PC and .197: 1,309,719 groups, 16,700 identical rows, intact files and no duplicate keys. Settings preserved; all permissions off again.
+- Eight supervised live segments took 28 minutes 20 seconds. Across 112 samples per App, CPU peaked at 8.92 percent (App) and 5.71 percent (MariaDB). Nonfatal PyMySQL cursor-cleanup warning remains open before publication.
 - Commit each selected row batch together with its unreferenced payload cleanup; evict Recorder caches after every committed batch, even if a later batch fails.
 - Protect shared payloads, newest states and missing-timestamp references. Validate finite cutoffs and integer row limits.
 - Clear statistic metadata only after both long- and short-term tables are empty; preserve the explicit table and row limit.
 - Bound MariaDB purge calls to 500 rows, pause outside the Recorder thread and scope five-second SQL / two-second lock limits to each statement.
-- Cover the actual SQLAlchemy adapter, timeouts, partial failures, limits, preview and complete synthetic dump restoration locally. Not installed on HA; no production deletion approval implied.
+- Cover the actual SQLAlchemy adapter, timeouts, partial failures, limits, preview and complete synthetic dump restoration locally. Deletion integration not installed on HA; no production deletion approval implied.
 
 ## 0.1.6 – Reliable elapsed time and cancellation status – 2026-11-30
 

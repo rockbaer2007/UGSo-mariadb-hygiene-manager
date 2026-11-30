@@ -51,8 +51,8 @@ Die Integration nutzt Recorder-internen Code; HA-Updates müssen erneut geprüft
 
 ## Vor echten Löschläufen weiterhin offen
 
-- Korrigierte Abschlussphase 0.1.7 noch auf HA prüfen. Alle Datenbankblöcke sind
-  bereits gelesen; die lokale Abschlussprüfung ist in [OUTPUT_TESTS.md](OUTPUT_TESTS.md) dokumentiert.
+- Korrigierte Abschlussphase 0.1.7 auf .197 erfolgreich geprüft; Nachweise in
+  [OUTPUT_TESTS.md](OUTPUT_TESTS.md). Nicht fatale PyMySQL-Cursor-Warnung noch beheben.
 - Frische Hauptanalyse, konkrete kleine Auswahl und Vergleich von Vorschau und
   tatsächlich gewählter Datenbank. Hauptanalysen sind noch nicht fortsetzbar.
 - Erst danach separat über Installation und einen konkret begrenzten HA-Test

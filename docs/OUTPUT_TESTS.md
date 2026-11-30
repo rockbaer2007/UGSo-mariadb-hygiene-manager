@@ -1,7 +1,7 @@
 # Fortsetzbarer Attribut-Abschluss 0.1.7
 
-Stand 30.11.2026. Nur lokal implementiert und geprüft; auf .197 läuft unverändert
-0.1.6 mit deaktivierten Analyse-/Löschfreigaben. Kein vollständiger HA-Erfolg behauptet.
+Stand 30.11.2026. 0.1.7 ist auf .197 installiert; der gespeicherte Abschluss ist
+erfolgreich geprüft. Alle Analyse-/Löschfreigaben sind wieder aus. Keine Veröffentlichung.
 
 ## Anlass
 
@@ -42,6 +42,33 @@ Der gesicherte Zwischenstand ist intakt und steht bereits in phase=output.
   die gespeicherten Quellgruppen abgeglichen; Übereinstimmung bestätigt.
 - Messnachweis privat unter `M:/backups/UGSo-attribute-output-local-proof-20261130.json`.
 
-Noch offen: Update und Prüfung dieses Abschlusses direkt auf .197. Nur die App
-würde aktualisiert; Recorder-Daten, bestehende Einstellungen und die nicht
-installierte Löschintegration bleiben davon unberührt. Keine Veröffentlichung.
+## Abschlussprüfung auf .197
+
+- Vor Update eigene App gesichert (`0f1ffa5b`), vor Test erneut (`ee07834c`).
+  Vorhandene HA-/MariaDB-Sicherungen erhalten. Nur eigene App auf 0.1.7 aktualisiert.
+- Temporäre Teststeuerung ausdrücklich auf Version 0.1.7 begrenzt; sechs isolierte
+  Steuerungstests bestanden. Nach regulärem Drei-Minuten-Stopp jeweils 30 Sekunden Pause.
+- Acht Abschnitte, sieben reguläre Pausen; vollständig beendet in 1.700,4 Sekunden
+  einschließlich Steuerung, Pausen und Nachsicherung. Kein Laststopp.
+- Je 112 CPU-Stichproben: Hygiene-App höchstens 8,92 Prozent, MariaDB 5,71 Prozent.
+  Maximaler gemessener RAM: 150.097.920 bzw. 315.285.504 Bytes. Keine feste CPU-Quote,
+  keine Aussage zur gesamten Hostlast oder zu ungemessenen Spitzen.
+- Nachsicherung `05481d9d`: Checkpoint complete=1, cursor=upper=352237907,
+  4.440 neueste Metadatensätze und output_count=1.309.719. Keine erneute Quelllesephase.
+- Fertiger Cache: 16.700 Zeilen, keine doppelten Schlüssel; alle Zeilen einschließlich
+  Anzahl und Bytes exakt gleich der lokalen Referenz. Beide SQLite-integrity_check: ok.
+- Alle Optionen einschließlich Anmeldung per vollständiger Prüfsumme unverändert.
+  Alle vier Freigaben wieder false; App läuft. UI: Verbindung erfolgreich, Schema 53,
+  Cockpit/Kennzahlen geladen, Lösch-/Automatik-Sperren sichtbar, Attributknopf ausgeblendet.
+- Keine Recorder-Daten gelöscht, keine Löschintegration installiert, kein Neustart
+  von HA, MariaDB, MQTT oder Zigbee. Nur eigene App neu gestartet.
+- Private Mess- und Ergebnisnachweise unter `M:/backups/UGSo-db-outputtest-20261130.json`
+  und `M:/backups/UGSo-attribute-output-live-proof-20261130.json`.
+
+## Vor Veröffentlichung offen
+
+PyMySQL meldet beim Freigeben eines Streaming-Cursors nach vorzeitig geschlossenem
+Socket eine nicht fatale Deallocator-Warnung (`NoneType ... settimeout`). Der Job
+läuft weiter und das vollständige Ergebnis ist nachgewiesen. Das ist kein fehlerfreies
+Protokoll: sauberes Schließen der fertig gelesenen Verbindung separat korrigieren
+und gezielt prüfen. Den ausdrücklich freigegebenen 0.1.7-Teststand nicht still ändern.

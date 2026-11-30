@@ -44,16 +44,16 @@ class ControllerTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             c.supervisor('/addons/core_mariadb/stop',{})
 
-    def run_fake(self, statuses):
+    def run_fake(self, statuses, expected_version='0.1.6'):
         class Fake(module.Controller):
             def __init__(self, folder):
-                super().__init__(folder)
+                super().__init__(folder,expected_version=expected_version)
                 self.options={'db_passwort':'DO-NOT-LOG','attribut_analyse_freigegeben':False,
                               'analyse_automatisch':False,'loeschen_freigegeben':False,'automatik_freigegeben':False}
                 self.calls=[];self.statuses=iter(statuses)
             def supervisor(self,path,body=None,raw=False):
                 self.calls.append((path,body))
-                if path.endswith('/info'):return {'version':'0.1.6','state':'started','options':dict(self.options)}
+                if path.endswith('/info'):return {'version':expected_version,'state':'started','options':dict(self.options)}
                 if path.endswith('/options'):self.options=dict(body['options'])
                 if path.endswith('/logs'):return ''
                 return {}
@@ -85,3 +85,9 @@ class ControllerTests(unittest.TestCase):
         self.assertEqual(saved['result'],'stopped')
         self.assertEqual(saved['segments'],1)
         self.assertFalse(any('loesch' in path or 'purge' in path for path,_ in calls))
+
+    def test_explicit_017_target_completes_and_restores_permissions(self):
+        saved,calls=self.run_fake([{}, {'attribut_analyse_zeit':20}],expected_version='0.1.7')
+        self.assertEqual(saved['version'],'0.1.7')
+        self.assertEqual(saved['result'],'complete')
+        self.assertTrue(saved['other_options_preserved'])

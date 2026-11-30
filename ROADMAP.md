@@ -37,11 +37,12 @@
 - Kleine bestätigte Löschpakete, sofortige Recorder-Cachepflege, Metadaten-Schutz,
   SQL-/Sperrwarte-Limits und vollständige Wiederherstellung künstlicher Daten geprüft.
 - Nur lokaler Teststand; Bericht: [DELETE_TESTS.md](docs/DELETE_TESTS.md).
-- Auf .197 bleibt 0.1.6 installiert, ohne Löschintegration und ohne Löschfreigaben.
-  Langtest: alle Datenbankblöcke und Metadaten gelesen; Laststopp in der lokalen
-  Abschlussphase. Quelle bleibt erhalten. 0.1.7 zerlegt auch diesen Abschluss in
-  fortsetzbare Pakete; reale Zwischenstandskopie lokal vollständig verarbeitet.
-  Korrigierten Abschluss noch auf HA prüfen: [OUTPUT_TESTS.md](docs/OUTPUT_TESTS.md).
+- 0.1.7 auf .197 installiert, ohne Löschintegration und ohne Löschfreigaben.
+  Gespeicherter Abschluss in acht Abschnitten erfolgreich: 1.309.719 Gruppen,
+  16.700 Zeilen exakt wie lokale Referenz. Optionen erhalten; alle Freigaben wieder aus.
+  Details: [OUTPUT_TESTS.md](docs/OUTPUT_TESTS.md).
+- Vor Veröffentlichung nicht fatale PyMySQL-Cursor-Warnung beim Schließen der
+  bereits gelesenen Verbindung beheben und gezielt prüfen.
 - Erst danach konkrete HA-Prüfung der Löschanbindung und passende Sicherung planen.
 
 ## Stand 0.1.6 auf .197 – 30.11.2026

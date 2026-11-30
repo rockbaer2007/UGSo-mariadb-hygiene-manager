@@ -7,24 +7,28 @@ by Andreas Felsch. The original [MIT license and copyright](LICENSE) are retaine
 **Local test build 0.1.7:** deletion batches, Recorder cache updates, MariaDB
 timeouts and metadata protection have been strengthened. 85 Python tests passed,
 including real local MariaDB transactions and full synthetic dump restoration.
-See the [deletion test report](docs/DELETE_TESTS.md). This build is not installed
-on HA and does not authorize production deletion.
+See the [deletion test report](docs/DELETE_TESTS.md). The App is installed on .197;
+the deletion integration is not installed and production deletion is not authorized.
 Local attribute aggregation and cache publication now also use resumable,
 paused pages. The saved 1,309,719-group checkpoint completed on the PC;
-the corrected final phase still needs its HA test. [Output test report](docs/OUTPUT_TESTS.md).
+the corrected final phase also completed on .197. [Output test report](docs/OUTPUT_TESTS.md).
 
 **0.1.6:** elapsed time comes from the server's monotonic clock,
 independent of browser time. Cancellation no longer blocks with an alert and has
 a neutral status. Polls are serialized and rearmed after errors. Corrected English
 “Auto”. Verified on .197; saved checkpoints remain compatible.
 
-**0.1.6 is installed on .197: startup, connection, elapsed time and cancellation status verified.**
-All analysis and deletion permissions are off again. The long test read every
-database page and all 4,440 metadata entries, then the load guard stopped the
-local output phase at 25.23 percent App CPU. The checkpoint is intact.
+**0.1.7 is installed on .197: saved attribute output completed and verified.**
+Eight supervised segments completed in 28 minutes 20 seconds: 1,309,719 groups,
+16,700 output rows, identical to the local reference, no duplicate keys and intact
+SQLite files. Across 112 samples per App, CPU peaked at 8.92 percent for the hygiene
+App and 5.71 percent for MariaDB; these are sampled App metrics, not total host load.
+All options, including credentials, match the pre-update checksum. All analysis
+and deletion permissions are off again. A nonfatal PyMySQL connection-cleanup
+warning remains to be fixed before publication; it did not prevent completion.
 Short attribute runs with cancellation and resume have also been verified across the update.
 Connection, Recorder schema 53, structure and main analysis were verified there.
-Full attribute analysis was stopped due to load and has not been qualified.
+The earlier 0.1.6 load stop was resumed without rereading completed source pages.
 All cockpit, chart and table views remain available.
 
 ### Load protection in 0.1.4
@@ -38,8 +42,8 @@ All cockpit, chart and table views remain available.
 - This is not a CPU quota. Individual queries may still cause load spikes. Large
   databases may exceed these limits; there is no automatic resume or false full result.
 - Credentials and completed local results were preserved during the update.
-  Cancellation and resume were verified in two short runs on .197. A full scan
-  and its sustained load have not yet been qualified.
+  Cancellation and resume were verified in two short runs on .197. The later
+  0.1.7 completion test and its measured load are documented above.
 
 ### Resumable attributes in 0.1.5
 
