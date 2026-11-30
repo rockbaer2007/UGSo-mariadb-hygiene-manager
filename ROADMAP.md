@@ -15,6 +15,21 @@
   Urheberschaft weise ich selbstverständlich deutlich in der Dokumentation hin.“
 - Repository-/Installationslink und den tatsächlichen Funktions-/Prüfstand vor
   dem Versenden ergänzen; keine noch ungeprüften Funktionen als fertig darstellen.
+- Ergänzung des Nutzers: Die Nachricht erklärt auch die konkreten Anpassungen
+  **und warum sie nötig waren**, nicht nur den Fork und den Dank:
+  - MariaDB-Schnittstelle und angepasste SQL-Abfragen, weil der eigene HA-Recorder
+    MariaDB verwendet und die ursprüngliche App auf SQLite ausgerichtet ist.
+  - Kleine fortsetzbare Analyseblöcke, Abfrage-/Laufzeitlimits, Pausen und Abbruch,
+    um die Last auf dem gemeinsam genutzten HA-System zu reduzieren.
+  - UGSo-Aufbau und DE/EN/FR-Sprachauswahl für konsistente eigene Apps;
+    übersichtliche Cockpits, Tabellen, Diagramme und Prognosen von RS erhalten.
+  - Datenbank-/Schema-Abgleich und begrenzte Recorder-Löschaufträge sowie
+    Cache-/Metadaten-Schutz, damit die MariaDB-Variante gezielt und sicher arbeitet.
+    Den tatsächlichen lokalen bzw. HA-Prüfstand hierzu ausdrücklich nennen.
+  - Eigene Paketkennung, ursprüngliche MIT-Lizenz und Quellenverweise erhalten,
+    um Variante und Original sauber zu unterscheiden und die Vorarbeit zu würdigen.
+  Erklärung freundlich als Anpassung an die eigene Umgebung formulieren;
+  keine pauschale Kritik am Original. Erst nach gesondertem Veröffentlichungsschritt versenden.
 
 ## Lokaler Stand 0.1.7 – Löschprüfung 30.11.2026
 
