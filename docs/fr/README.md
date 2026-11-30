@@ -53,6 +53,10 @@ d’une garantie pour un scan long.
 Essai supplémentaire avec 0.1.6 : environ 8,6 secondes, affichage de 0 à 8 secondes,
 statut neutre immédiat après arrêt sans dialogue ni rechargement. Sur trois mesures,
 CPU de l’application au maximum 0,97 pour cent, MariaDB 0,17 pour cent. Toutes les autorisations remises sur arrêt.
+La tranche de trois minutes est également vérifiée : arrêt automatique après 180 secondes,
+curseur enregistré avancé. Sur 23 mesures par application pendant le scan, CPU maximale
+de 1,51 pour cent pour Hygiene et 0,86 pour cent pour MariaDB. Autorisations désactivées
+après le test. Un scan complet avec sa phase finale reste à qualifier.
 
 ## Affichage
 

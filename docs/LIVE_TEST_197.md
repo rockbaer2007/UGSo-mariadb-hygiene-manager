@@ -359,3 +359,39 @@ Der Nutzer beendet die Sitzung; Teststand auf .197 ausdrücklich stehen lassen.
   waren zunächst ohne Wirkung und funktionierten nach regulärem Neuladen nach dem
   Neustart. Das betrifft nicht den erfolgreich ohne Neuladen geprüften Abbruch.
 - Keine Löschintegration installiert, nichts gelöscht oder veröffentlicht.
+
+## Drei-Minuten-Abschnitt auf .197 – 0.1.6
+
+- Nutzerfreigabe „leg los“ zum angekündigten vollständigen Analyseabschnitt bis
+  zum Drei-Minuten-Limit. Keine Freigabe zum automatischen Fortsetzen weiterer Abschnitte.
+- Vorherige App-Sicherung `a998be22`, „Vor UGSo 0.1.6 Drei-Minuten-Test - 2026-11-30“.
+  Nur Attribute vorübergehend freigegeben und eigene App zum Einlesen neu gestartet.
+- Start über separaten Attributknopf. Serverlog 15:31:38,122 bis 15:34:38,123:
+  automatisches Ende nach 180,001 Sekunden mit „Analyse nach drei Minuten beendet;
+  keine automatische Wiederholung“. Kein manueller Abbruch. UI zeigt sofort
+  angehaltenen Lauf und ermöglicht manuelle Fortsetzung.
+- Separate Statistikbeobachtung über Supervisor mit konservativem Lastwächter:
+  Bei mehr als 25 Prozent Hygiene-App- oder 50 Prozent MariaDB-App-CPU wäre nur
+  die Hygiene-App gestoppt worden. Der Wächter hat nicht ausgelöst.
+- Je 23 Stichproben innerhalb der ersten 180 Sekunden: Hygiene-App min. 0,68,
+  max. 1,51, Mittel 1,063 Prozent; MariaDB min. 0,16, max. 0,86, Mittel 0,365 Prozent.
+  Maximaler App-RAM 105.484.288 Bytes. Insgesamt 74 Stichproben einschließlich
+  Nachlauf; API-Latenz verlängert die Messung auf ca. 292 Sekunden, nicht die Analyse.
+  Keine feste CPU-Quote, keine Aussage zur gesamten Hostlast oder zu ungemessenen Spitzen.
+- Vollständige Messdaten lokal gesichert:
+  M:/backups/UGSo-db-three-minute-stats-20261130.json.
+- Nach Ende Attributfreigabe false, komplette Options-Prüfsumme wieder identisch.
+  Nur eigene App neu gestartet. Automatische Analysen und beide Löschfreigaben
+  blieben aus. UI bestätigt keine laufende Analyse und ausgeblendeten Attributknopf.
+- Anschließende App-Sicherung `71026fa2`, „Nach UGSo 0.1.6 Drei-Minuten-Test - Fortschritt“;
+  lokale Kopie M:/backups/UGSo-attribute-test-0.1.6-three-minute.tar und ausgelesene SQLite-Datei.
+  Gleiche Zielkennung, Startzeit und obere ID 352237907 wie vor dem Test. Cursor
+  steigt von 341740268 auf 341904268, Gruppen von 4.677 auf 30.613.
+  complete=0 und phase=states, weiterhin kein fertiger Attributcache publiziert.
+- Zeitlimit und Erhalt des Fortschritts sind damit live geprüft. Gesamter Scan
+  einschließlich Metadaten-/Abschlussphase bleibt offen. Im Herzschlag steht noch
+  „0 Zuordnungen“, obwohl die Block-ID weiterläuft; Fortschrittsbeschriftung nacharbeiten.
+- Keine HA-/MariaDB-/Zigbee-/MQTT-Neustarts, keine Löschintegration, nichts gelöscht.
+- Zusätzlich Nutzerwunsch zur späteren Veröffentlichung im Sammelrepo, wertschätzender
+  Nachricht an Andreas Felsch und ausdrücklicher Würdigung der hervorragenden
+  RS-Vorarbeit in der Doku dauerhaft in ROADMAP.md festgehalten. Noch nichts versendet/veröffentlicht.

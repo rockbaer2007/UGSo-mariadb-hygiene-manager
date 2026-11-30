@@ -1,5 +1,21 @@
 # UGSo MariaDB Hygiene Manager – Roadmap
 
+## Zur späteren Veröffentlichung vorgemerkt – Nutzerwunsch 30.11.2026
+
+- Nach abgeschlossener Prüfung ins UGSo-Sammelrepo aufnehmen. Noch keine Veröffentlichung auslösen.
+- Den Originalautor Andreas Felsch / Raketenschnecke persönlich und wertschätzend
+  informieren; erst beim späteren Veröffentlichungsschritt versenden.
+- README und Doku DE/EN/FR sollen die hervorragende Vorarbeit von RS ausdrücklich
+  würdigen und Originalprojekt, Autor und erhaltene MIT-Lizenz deutlich verlinken.
+- Sinngemäßer Nachrichtenentwurf:
+  „Hallo Andreas, ich habe mir erlaubt, auf Basis deines RS DB Hygiene Managers
+  eine Variante für MariaDB zu erstellen. Dank deiner hervorragenden Vorarbeit
+  und der übersichtlichen Anzeigen war es vergleichsweise einfach, die Variante
+  darauf aufzubauen. Vielen Dank für deine Arbeit! Auf den Ursprung und deine
+  Urheberschaft weise ich selbstverständlich deutlich in der Dokumentation hin.“
+- Repository-/Installationslink und den tatsächlichen Funktions-/Prüfstand vor
+  dem Versenden ergänzen; keine noch ungeprüften Funktionen als fertig darstellen.
+
 ## Stand 0.1.6 lokal und auf .197 – 30.11.2026
 
 Die Bereiche 1 bis 4 sind lokal umgesetzt: eigene Paketidentität, MariaDB-
@@ -34,6 +50,9 @@ Abbruch neutral darstellen und EN „Auto“ korrigiert. Live-Prüfung auf .197 
 8,6 Sekunden Kurzlauf erfolgreich: korrekte Anzeige und Abbruch ohne Neuladen.
 Fortsetzung des vorhandenen Checkpoints über das Update hinweg bestätigt.
 Alle Freigaben danach wieder aus. Vollständiger Durchlauf weiter offen.
+Der Drei-Minuten-Abschnitt ist live erfolgreich geprüft: automatischer Stopp nach
+180 Sekunden mit erhaltenem, weitergelaufenem Checkpoint und niedrigen CPU-Stichproben.
+Metadaten-/Abschlussphase und vollständige Attributauswertung weiterhin offen.
 Die Löschintegration wurde nicht installiert. Siehe [Live-Prüfbericht](docs/LIVE_TEST_197.md).
 
 ## Ausgangspunkt und Status

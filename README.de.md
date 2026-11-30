@@ -54,6 +54,10 @@ keine Messung der gesamten Hostlast und keine Obergrenze für einen langen Scan.
 Zusätzlich mit 0.1.6: rund 8,6 Sekunden; Anzeige 0 bis 8 Sekunden, Abbruch ohne
 Dialog oder Neuladen sofort neutral sichtbar. App-CPU an drei Messpunkten maximal
 0,97 Prozent, MariaDB maximal 0,17 Prozent. Alle Freigaben danach wieder aus.
+Der Drei-Minuten-Abschnitt ist ebenfalls live geprüft: automatisches Anhalten nach
+180 Sekunden, gespeicherter Cursor weitergelaufen. Bei 23 Messpunkten je App während
+des Laufs maximal 1,51 Prozent Hygiene-App-CPU und 0,86 Prozent MariaDB-CPU.
+Danach alle Freigaben wieder aus. Ein vollständiger Scan einschließlich Abschlussphase bleibt offen.
 
 ## Oberfläche und Anzeigen
 

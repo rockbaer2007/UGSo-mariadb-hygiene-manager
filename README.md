@@ -52,6 +52,10 @@ per-App statistics, not total host load or a guarantee for a long scan.
 Additional 0.1.6 run: about 8.6 seconds, displaying 0–8 seconds and immediately
 showing a neutral cancelled status without a dialog or reload. Across three samples,
 App CPU peaked at 0.97 percent and MariaDB at 0.17 percent. All permissions were reset to off.
+The three-minute section was also verified live: automatic pause after 180 seconds
+and an advanced saved cursor. Across 23 samples per App during the run, peak CPU
+was 1.51 percent for Hygiene and 0.86 percent for MariaDB. Permissions were reset to off.
+A complete scan including the final phase has not yet been qualified.
 
 [Deutsch](README.de.md) · [Français](docs/fr/README.md) · [Upstream documentation (historical SQLite version)](docs/UPSTREAM_README.md)
 
