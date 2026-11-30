@@ -1,4 +1,5 @@
 import importlib.util
+import gc
 import json
 import os
 from pathlib import Path
@@ -101,6 +102,55 @@ class SQLiteTests(unittest.TestCase):
 
 @unittest.skipUnless(os.environ.get('UGSO_TEST_MARIADB_PORT'), 'local MariaDB not configured')
 class MariaDBTests(unittest.TestCase):
+    def test_stream_cleanup_does_not_read_closed_socket(self):
+        failures = []
+        with patch.object(sys, 'unraisablehook', failures.append):
+            for operation in ('completed', 'abort', 'transport_closed'):
+                with self.subTest(operation=operation):
+                    db = datenbank.MariaDB(self.opts)
+                    result = db.execute('SELECT state_id FROM states ORDER BY state_id')
+                    self.assertIsNotNone(result.fetchone())
+                    if operation == 'completed':
+                        db.close()
+                    else:
+                        # A stopped scan must not drain unread rows. Also cover
+                        # transport cleanup by the outer load-limit context.
+                        if operation == 'transport_closed':
+                            db.con.close()
+                        with patch.object(db.con, '_read_packet', side_effect=AssertionError('drained on abort')):
+                            db.abort()
+                    db.abort()  # Final cleanup after normal close is harmless.
+                    del result, db
+                    gc.collect()
+        self.assertEqual(failures, [], [str(x.exc_value) for x in failures])
+
+    def test_saved_output_resume_closes_recorder_before_local_work(self):
+        import attribut_scan
+        output = str(Path(self.temp.name) / 'cleanup-output.db')
+        # Stop exactly at the local output boundary; preserve a real checkpoint.
+        with patch.object(attribut_scan, 'ausgabe', side_effect=RuntimeError('test output pause')):
+            with self.assertRaisesRegex(RuntimeError, 'test output pause'):
+                analyse.attribut_analyse('mariadb', output)
+        failures = []
+        real_output = attribut_scan.ausgabe
+        real_open = datenbank.oeffne
+        connections = []
+        def capture(*args, **kwargs):
+            db = real_open(*args, **kwargs)
+            connections.append(db)
+            return db
+        def output_after_close(*args, **kwargs):
+            self.assertFalse(connections[-1].con.open)
+            self.assertIsNone(connections[-1].active)
+            return real_output(*args, **kwargs)
+        with patch.object(sys, 'unraisablehook', failures.append), \
+             patch.object(datenbank, 'oeffne', side_effect=capture), \
+             patch.object(attribut_scan, 'ausgabe', side_effect=output_after_close):
+            result = analyse.attribut_analyse('mariadb', output)
+            gc.collect()
+        self.assertTrue(result['fortgesetzt'])
+        self.assertEqual(failures, [], [str(x.exc_value) for x in failures])
+
     def test_attribute_scan_resumes_committed_pages_and_preserves_old_cache(self):
         import attribut_scan
         import lastschutz

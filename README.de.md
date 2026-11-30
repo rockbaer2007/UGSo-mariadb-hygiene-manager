@@ -3,6 +3,11 @@
 Eigenständiger Fork von [RS DB Hygiene Manager](https://github.com/Raketenschnecke/rs-db-hygiene-manager)
 von Andreas Felsch. [MIT-Lizenz und Urheberrecht](LICENSE) bleiben erhalten.
 
+**Lokale Korrektur 0.1.8:** PyMySQL-Warnung beim Schließen behoben und mit echter
+lokaler MariaDB abgesichert. 88 Python- und neun UI-Tests bestanden; optionaler
+Vorschautest übersprungen. Einstellungen und Checkpoint-Format unverändert.
+Noch nicht auf HA installiert: .197 bleibt auf 0.1.7. [Prüfbericht](docs/CONNECTION_CLEANUP_TESTS.md).
+
 **Lokaler Teststand 0.1.7:** Löschpakete, Recorder-Cachepflege, MariaDB-Zeitlimits
 und Metadaten-Schutz sind überarbeitet. 85 Python-Tests einschließlich echter
 lokaler MariaDB-Transaktionen und vollständiger Wiederherstellung künstlicher
@@ -25,8 +30,8 @@ mit intakten SQLite-Dateien. Je 112 Stichproben: höchstens 8,92 Prozent Hygiene
 und 5,71 Prozent MariaDB-CPU; App-Metriken, keine gesamte Hostlast oder Spitzengarantie.
 Alle Optionen einschließlich Anmeldung stimmen mit der Prüfsumme vor dem Update
 überein. Sämtliche Analyse- und Löschfreigaben sind wieder aus. Eine nicht fatale
-PyMySQL-Warnung beim Schließen der Verbindung bleibt vor Veröffentlichung zu beheben;
-sie hat den Abschluss nicht verhindert.
+PyMySQL-Warnung beim Schließen der Verbindung hat den Abschluss nicht verhindert;
+ihre lokale Korrektur 0.1.8 ist noch nicht auf HA geprüft.
 Kurze Attributläufe mit Abbruch und Fortsetzung sind auch über das Update hinweg geprüft.
 Verbindung, Recorder-Schema 53, Struktur und Hauptanalyse wurden dort geprüft;
 der frühere Laststopp von 0.1.6 wurde ohne erneutes Lesen fertiger Quellblöcke fortgesetzt.

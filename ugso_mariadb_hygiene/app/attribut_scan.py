@@ -202,7 +202,7 @@ def analyse(ha, pfad, schema, tag, ersetzen, fortschritt):
             info['meta_cursor'] = str(rows[-1][0])
 
         # Local completion needs no open Recorder transaction or connection.
-        ha.abort()
+        ha.close()
         return ausgabe(local,pfad,schema,tag,ersetzen,fortschritt,info,start,resumed)
     finally:
         local.close()

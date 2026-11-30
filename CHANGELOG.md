@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.8 – Clean read-connection shutdown – 2026-11-30
+
+- Close the fully read Recorder connection normally before local attribute output.
+- When cancelling, discard the closed connection's streaming result without draining unread rows. Prevent PyMySQL cursor/result destructors from reading the closed socket; repeated cleanup is safe.
+- Reproduce the 0.1.7 warning with a real local MariaDB and verify saved-output resume, normal close, abort and an already closed transport without unraisable exceptions.
+- 88 Python tests passed with local MariaDB; nine UI tests passed, optional preview test skipped. Settings/schema/checkpoint formats unchanged. Local build only; .197 remains on 0.1.7, no deletion integration installed and no publication.
+
 ## 0.1.7 – Local deletion qualification – 2026-11-30
 
 - Resume local attribute aggregation and cache publication in paused 500-row pages; retain the completed Recorder-read checkpoint when the final phase stops.

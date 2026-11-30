@@ -1,5 +1,12 @@
 # Changelog
 
+## UGSo 0.1.8 – Verbindung sauber schließen
+
+- Fertig gelesene Recorder-Verbindung vor der lokalen Attributausgabe regulär schließen.
+- Bei Abbruch Streaming-Ergebnis ohne Nachlesen verwerfen. PyMySQL-Cursor und Ergebnis greifen bei der Freigabe nicht mehr auf den geschlossenen Socket zu; wiederholtes Aufräumen ist sicher.
+- Warnung mit lokaler MariaDB reproduziert und behoben: gespeicherten Abschluss, reguläres Schließen, Abbruch und bereits geschlossenen Transport geprüft.
+- 88 Python-Tests und neun UI-Tests bestanden; optionaler Vorschautest übersprungen. Nur lokal vorbereitet; .197 bleibt auf 0.1.7. Einstellungen und Checkpoint-Format unverändert, keine Löschintegration installiert.
+
 ## UGSo 0.1.7 – Löschprüfung mit künstlichen Daten
 
 - Lokale Attributauswertung und Cache-Aufbau in fortsetzbare, pausierende 500er-Pakete zerlegt. Fertige Datenbank-Lesephase bleibt erhalten.

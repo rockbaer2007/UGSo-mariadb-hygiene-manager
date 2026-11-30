@@ -65,10 +65,14 @@ Der gesicherte Zwischenstand ist intakt und steht bereits in phase=output.
 - Private Mess- und Ergebnisnachweise unter `M:/backups/UGSo-db-outputtest-20261130.json`
   und `M:/backups/UGSo-attribute-output-live-proof-20261130.json`.
 
-## Vor Veröffentlichung offen
+## Warnung im Live-Test 0.1.7
 
 PyMySQL meldet beim Freigeben eines Streaming-Cursors nach vorzeitig geschlossenem
 Socket eine nicht fatale Deallocator-Warnung (`NoneType ... settimeout`). Der Job
 läuft weiter und das vollständige Ergebnis ist nachgewiesen. Das ist kein fehlerfreies
 Protokoll: sauberes Schließen der fertig gelesenen Verbindung separat korrigieren
 und gezielt prüfen. Den ausdrücklich freigegebenen 0.1.7-Teststand nicht still ändern.
+
+Nachtrag: in 0.1.8 lokal behoben und mit echter MariaDB geprüft, siehe
+[CONNECTION_CLEANUP_TESTS.md](CONNECTION_CLEANUP_TESTS.md). .197 unverändert auf 0.1.7;
+Live-Prüfung der Korrektur noch offen.

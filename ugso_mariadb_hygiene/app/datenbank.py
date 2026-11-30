@@ -263,16 +263,33 @@ class MariaDB:
                 grenzen.pause = min(30, max(0.5, 2 * (time.monotonic() - start)))
 
     def close(self):
-        if self.active:
-            self.active.close()
-        self.con.rollback()
-        self.con.close()
+        try:
+            if self.con.open:
+                if self.active:
+                    self.active.close()
+                self.con.rollback()
+        finally:
+            self.abort()
 
     def abort(self):
         """Close a read-only scan without draining an unfinished result."""
-        if self.con.open:
-            self.con.close()
-        self.active = None
+        try:
+            if self.con.open:
+                self.con.close()
+        finally:
+            # PyMySQL 1.x destructors otherwise drain the now closed socket.
+            # Invalidate only results of this discarded connection; never read
+            # outstanding rows or alter the Recorder during cancellation.
+            result = self.con._result
+            if result is not None:
+                result.unbuffered_active = False
+            if self.active is not None and self.active.cursor is not None:
+                cursor = self.active.cursor
+                if cursor._result is not None:
+                    cursor._result.unbuffered_active = False
+                cursor.connection = None
+                self.active.cursor = None
+            self.active = None
 
     def tables(self):
         return {r[0] for r in self.execute('SELECT TABLE_NAME FROM information_schema.TABLES WHERE TABLE_SCHEMA = ?', (self.schema,))}

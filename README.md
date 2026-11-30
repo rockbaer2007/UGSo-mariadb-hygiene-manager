@@ -4,6 +4,11 @@ MariaDB support and a multilingual UGSo interface for the Home Assistant Recorde
 Fork of [RS DB Hygiene Manager](https://github.com/Raketenschnecke/rs-db-hygiene-manager)
 by Andreas Felsch. The original [MIT license and copyright](LICENSE) are retained.
 
+**Local fix 0.1.8:** the PyMySQL cleanup warning is fixed and covered by real local
+MariaDB regression tests. 88 Python tests and nine UI tests passed; the optional
+preview test was skipped. Settings and checkpoint formats are unchanged. Not
+installed on HA: .197 remains on 0.1.7. [Cleanup test report](docs/CONNECTION_CLEANUP_TESTS.md).
+
 **Local test build 0.1.7:** deletion batches, Recorder cache updates, MariaDB
 timeouts and metadata protection have been strengthened. 85 Python tests passed,
 including real local MariaDB transactions and full synthetic dump restoration.
@@ -25,7 +30,7 @@ SQLite files. Across 112 samples per App, CPU peaked at 8.92 percent for the hyg
 App and 5.71 percent for MariaDB; these are sampled App metrics, not total host load.
 All options, including credentials, match the pre-update checksum. All analysis
 and deletion permissions are off again. A nonfatal PyMySQL connection-cleanup
-warning remains to be fixed before publication; it did not prevent completion.
+warning did not prevent completion; its local 0.1.8 fix has not yet been tested on HA.
 Short attribute runs with cancellation and resume have also been verified across the update.
 Connection, Recorder schema 53, structure and main analysis were verified there.
 The earlier 0.1.6 load stop was resumed without rereading completed source pages.
