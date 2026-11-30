@@ -4,6 +4,7 @@ from contextlib import contextmanager
 from pathlib import Path
 from types import SimpleNamespace
 import unittest
+from unittest.mock import AsyncMock, Mock
 
 SOURCE=Path(__file__).resolve().parents[1]/'custom_components/ugso_mariadb_hygiene/__init__.py'
 
@@ -40,6 +41,23 @@ class GuardTests(unittest.TestCase):
     def test_other_dialects_rejected(self):
         self.instance.dialect_name='postgresql'
         with self.assertRaises(RuntimeError):self.namespace['_pruefe_recorder'](self.hass)
+
+
+class PurgeServiceTests(unittest.IsolatedAsyncioTestCase):
+    async def test_mariadb_large_write_is_refused_before_queueing(self):
+        tree=ast.parse(SOURCE.read_text(encoding='utf-8'))
+        nodes=[ast.ImportFrom(module='__future__',names=[ast.alias(name='annotations')],level=0)]
+        nodes += [node for node in tree.body if isinstance(node,ast.AsyncFunctionDef) and node.name=='_purge']
+        instance=SimpleNamespace(dialect_name='mysql',queue_task=Mock())
+        namespace={'HomeAssistantError':RuntimeError,'DOMAIN':'test','time':__import__('time'),
+            'SupportedDialect':SimpleNamespace(MYSQL='mysql'),'kern':SimpleNamespace(BATCH=500),
+            '_pruefe_recorder':lambda hass:instance,'_pruefe_ziel':Mock()}
+        exec(compile(ast.fix_missing_locations(ast.Module(body=nodes,type_ignores=[])),str(SOURCE),'exec'),namespace)
+        hass=SimpleNamespace(async_add_executor_job=AsyncMock())
+        call=SimpleNamespace(data={'alle':True,'tabelle':'statistics','mit_meta':False,'nur_zaehlen':False,'max_zeilen':501})
+        with self.assertRaisesRegex(RuntimeError,'500'):
+            await namespace['_purge'](hass,call)
+        instance.queue_task.assert_not_called()
 
 
 if __name__=='__main__':unittest.main()

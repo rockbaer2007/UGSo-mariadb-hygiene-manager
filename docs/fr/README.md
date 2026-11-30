@@ -3,13 +3,21 @@
 Fork indépendant de [RS DB Hygiene Manager](https://github.com/Raketenschnecke/rs-db-hygiene-manager)
 d’Andreas Felsch. La [licence MIT et les droits d’auteur](../../LICENSE) sont conservés.
 
+**Version locale de test 0.1.7 :** lots de suppression, caches Recorder,
+limites MariaDB et protection des métadonnées renforcés. 79 tests Python réussis,
+dont des transactions MariaDB locales et une restauration complète de données
+artificielles. Voir le [rapport de tests](../DELETE_TESTS.md) en allemand.
+Non installée dans HA ; aucune suppression de données réelles autorisée.
+
 **0.1.6 :** durée calculée par l’horloge monotone du serveur,
 indépendante de l’heure du navigateur. Arrêt sans alerte bloquante, statut neutre.
 Requêtes de statut sérialisées et reprogrammées après erreur. « Auto » corrigé en
 anglais. Vérifiée sur .197 ; points de reprise toujours compatibles.
 
 **0.1.6 est installée sur .197 : démarrage, connexion, durée et affichage après arrêt vérifiés.**
-L’application fonctionne sans analyse ; analyses automatiques, attributs et suppressions désactivés.
+Analyses automatiques et suppressions restent désactivées. Un test temporaire
+de lecture complète des attributs est en cours, par segments avec pauses et
+surveillance de charge ; son résultat final reste à vérifier.
 De courts essais avec arrêt et reprise sont également vérifiés après la mise à jour.
 Connexion, schéma Recorder 53, structure et analyse principale vérifiés.
 L’analyse complète des attributs a été arrêtée et n’est pas qualifiée.

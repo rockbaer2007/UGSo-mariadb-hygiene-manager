@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.7 – Local deletion qualification – 2026-11-30
+
+- Commit each selected row batch together with its unreferenced payload cleanup; evict Recorder caches after every committed batch, even if a later batch fails.
+- Protect shared payloads, newest states and missing-timestamp references. Validate finite cutoffs and integer row limits.
+- Clear statistic metadata only after both long- and short-term tables are empty; preserve the explicit table and row limit.
+- Bound MariaDB purge calls to 500 rows, pause outside the Recorder thread and scope five-second SQL / two-second lock limits to each statement.
+- Cover the actual SQLAlchemy adapter, timeouts, partial failures, limits, preview and complete synthetic dump restoration locally. Not installed on HA; no production deletion approval implied.
+
 ## 0.1.6 – Reliable elapsed time and cancellation status – 2026-11-30
 
 - Return monotonic server elapsed time so browser clock differences cannot inflate job duration.

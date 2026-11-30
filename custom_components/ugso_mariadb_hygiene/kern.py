@@ -12,7 +12,9 @@ Tabellen:
     states_attribute                    (Punkt 254) States bleiben, ihr Verweis auf die Attribute wird getrennt
 Gelöscht wird paketweise (BATCH Zeilen je DELETE, Commit je Paket) bis höchstens max_zeilen.
 """
-BATCH = 5000
+import math
+
+BATCH = 500
 IN_CHUNK = 900          # Größe der IN-Listen beim Prüfen der event_data
 TABELLEN = ("statistics", "statistics_short_term", "events", "states_attribute")
 
@@ -31,17 +33,77 @@ def _bloecke(liste, n):
         yield liste[i:i + n]
 
 
-def loesche(db, tabelle, namen, grenze_ts=None, max_zeilen=100_000, nur_zaehlen=False, alle=False):
+def _grenzen(max_zeilen, grenze_ts, alle=False):
+    if isinstance(max_zeilen, bool) or not isinstance(max_zeilen, int) or not 1 <= max_zeilen <= 1_000_000:
+        raise KernFehler("max_zeilen muss eine ganze Zahl zwischen 1 und 1000000 sein")
+    if not alle:
+        if grenze_ts is None or isinstance(grenze_ts, bool):
+            raise KernFehler("endliche Löschgrenze erforderlich")
+        try:
+            valid = math.isfinite(float(grenze_ts)) and float(grenze_ts) >= 0
+        except (TypeError, ValueError, OverflowError):
+            valid = False
+        if not valid:
+            raise KernFehler("endliche Löschgrenze erforderlich")
+
+
+def _paket_abschliessen(db, erg, anzahl, data_ids=(), attr_ids=(), statistik_ids=(), nach_commit=None):
+    """Commit main rows and their unreferenced payloads together, then evict caches.
+
+    A later batch may fail. Earlier committed payload deletions must already be
+    absent from the Recorder caches when its queue handles the next write.
+    """
+    delta = {"freie_data_ids": [], "freie_attr_ids": [],
+             "event_data_geloescht": 0, "attr_zeilen_geloescht": 0,
+             "statistik_ids": list(statistik_ids)}
+    for ids, table, key, parent, count, free in (
+        (data_ids, "event_data", "data_id", "events", "event_data_geloescht", "freie_data_ids"),
+        (attr_ids, "state_attributes", "attributes_id", "states", "attr_zeilen_geloescht", "freie_attr_ids"),
+    ):
+        for teil in _bloecke(sorted(set(ids)), IN_CHUNK):
+            used = {value for (value,) in db.query(
+                f"SELECT DISTINCT {key} FROM {parent} WHERE {key} IN ({_ids_text(teil)})")}
+            unused = [value for value in teil if value not in used]
+            if unused:
+                delta[count] += db.execute(f"DELETE FROM {table} WHERE {key} IN ({_ids_text(unused)})")
+                delta[free] += unused
+    db.commit()
+    erg["geloescht"] += anzahl
+    for count, free in (("event_data_geloescht", "freie_data_ids"),
+                        ("attr_zeilen_geloescht", "freie_attr_ids")):
+        if free in erg:
+            erg[count] += delta[count]
+            erg[free] += delta[free]
+    if nach_commit:
+        nach_commit(delta)
+
+
+def leere_statistik_ids(db, namen):
+    """Only clear metadata after BOTH statistic tables are empty for that ID.
+
+    HA clear_statistics also deletes short-term rows; calling it on a nonempty
+    series would silently bypass the explicit row limit and the selected table.
+    """
+    selected = set(namen)
+    return [name for ident, name in db.query(
+        "SELECT id, statistic_id FROM statistics_meta m "
+        "WHERE NOT EXISTS (SELECT 1 FROM statistics s WHERE s.metadata_id=m.id) "
+        "AND NOT EXISTS (SELECT 1 FROM statistics_short_term k WHERE k.metadata_id=m.id)")
+        if name in selected]
+
+
+def loesche(db, tabelle, namen, grenze_ts=None, max_zeilen=100_000, nur_zaehlen=False, alle=False, nach_commit=None):
     """Löscht Zeilen älter als grenze_ts (oder alle) für die genannten statistic_ids bzw. event_types.
 
     Rückgabe: {vorher, geloescht, rest, unbekannt, event_data_geloescht, freie_data_ids}
     """
     if tabelle not in TABELLEN:
         raise KernFehler(f"unbekannte Tabelle {tabelle}")
+    _grenzen(max_zeilen, grenze_ts, alle)
     if tabelle == "states_attribute":
         if alle or grenze_ts is None:
             raise KernFehler("states_attribute braucht grenze_ts und kein „alle“")
-        return kuerze_attribute(db, namen, grenze_ts, max_zeilen, nur_zaehlen)
+        return kuerze_attribute(db, namen, grenze_ts, max_zeilen, nur_zaehlen, nach_commit)
     if not namen:
         raise KernFehler("keine statistic_ids bzw. event_types – ein Aufruf ohne Liste ist nicht erlaubt")
     if alle and tabelle == "events":
@@ -70,11 +132,11 @@ def loesche(db, tabelle, namen, grenze_ts=None, max_zeilen=100_000, nur_zaehlen=
         erg["rest"] = erg["vorher"]
         return erg
 
-    data_ids = set()
     while erg["geloescht"] < max_zeilen:
         n = min(BATCH, max_zeilen - erg["geloescht"])
+        data_ids = set()
         if tabelle == "events":
-            zeilen = db.query(f"SELECT event_id, data_id FROM events WHERE {bed} LIMIT {int(n)}", par)
+            zeilen = db.query(f"SELECT event_id, data_id FROM events WHERE {bed} ORDER BY event_id LIMIT {int(n)}", par)
             if not zeilen:
                 break
             data_ids |= {d for _e, d in zeilen if d is not None}
@@ -88,20 +150,8 @@ def loesche(db, tabelle, namen, grenze_ts=None, max_zeilen=100_000, nur_zaehlen=
             k = db.execute(f"DELETE FROM {tabelle} WHERE {pk} IN ({_ids_text(r[0] for r in zeilen)})")
         if not k:
             break
-        erg["geloescht"] += k
-        db.commit()
-
-    if data_ids:
-        # event_data wird von mehreren Events geteilt: nur löschen, was kein Event mehr benutzt
-        benutzt = set()
-        kandidaten = sorted(data_ids)
-        for teil in _bloecke(kandidaten, IN_CHUNK):
-            benutzt |= {d for (d,) in db.query(f"SELECT DISTINCT data_id FROM events WHERE data_id IN ({_ids_text(teil)})")}
-        frei = sorted(data_ids - benutzt)
-        for teil in _bloecke(frei, IN_CHUNK):
-            erg["event_data_geloescht"] += db.execute(f"DELETE FROM event_data WHERE data_id IN ({_ids_text(teil)})")
-        db.commit()
-        erg["freie_data_ids"] = frei
+        _paket_abschliessen(db, erg, k, data_ids=data_ids,
+                           statistik_ids=ids if tabelle == "statistics_short_term" else (), nach_commit=nach_commit)
     erg["rest"] = erg["vorher"] - erg["geloescht"]
     return erg
 
@@ -120,7 +170,7 @@ def _wegfallende_attr(db, bed, par):
     return frei
 
 
-def kuerze_attribute(db, namen, grenze_ts, max_zeilen=100_000, nur_zaehlen=False):
+def kuerze_attribute(db, namen, grenze_ts, max_zeilen=100_000, nur_zaehlen=False, nach_commit=None):
     """Punkt 254: Attribute alter States abtrennen. Bei den genannten Entitäten (entity_id) wird für States mit
     last_updated_ts < grenze_ts der Verweis states.attributes_id auf NULL gesetzt; die States (Werte, Zeiten) bleiben.
     Der jeweils neueste State jeder Entität behält seine Attribute. Danach werden die state_attributes-Zeilen gelöscht,
@@ -134,6 +184,7 @@ def kuerze_attribute(db, namen, grenze_ts, max_zeilen=100_000, nur_zaehlen=False
     """
     if not namen:
         raise KernFehler("keine entity_ids – ein Aufruf ohne Liste ist nicht erlaubt")
+    _grenzen(max_zeilen, grenze_ts)
     if max_zeilen < 1:
         raise KernFehler("max_zeilen muss mindestens 1 sein")
     bekannt = {e: m for e, m in db.query("SELECT entity_id, metadata_id FROM states_meta")}
@@ -159,30 +210,16 @@ def kuerze_attribute(db, namen, grenze_ts, max_zeilen=100_000, nur_zaehlen=False
         erg["rest"] = erg["vorher"]
         return erg
 
-    attr_ids = set()
     for b in teile:
         while erg["geloescht"] < max_zeilen:
             n = min(BATCH, max_zeilen - erg["geloescht"])
-            zeilen = db.query(f"SELECT state_id, attributes_id FROM states WHERE {b} LIMIT {int(n)}", par)
+            zeilen = db.query(f"SELECT state_id, attributes_id FROM states WHERE {b} ORDER BY state_id LIMIT {int(n)}", par)
             if not zeilen:
                 break
-            attr_ids |= {a for _s, a in zeilen}
+            attr_ids = {a for _s, a in zeilen}
             k = db.execute(f"UPDATE states SET attributes_id = NULL WHERE state_id IN ({_ids_text(s for s, _a in zeilen)})")
             if not k:
                 break
-            erg["geloescht"] += k
-            db.commit()
-
-    if attr_ids:
-        # Attribute werden von vielen States geteilt: nur löschen, was kein State mehr benutzt
-        benutzt = set()
-        kandidaten = sorted(attr_ids)
-        for teil in _bloecke(kandidaten, IN_CHUNK):
-            benutzt |= {a for (a,) in db.query(f"SELECT DISTINCT attributes_id FROM states WHERE attributes_id IN ({_ids_text(teil)})")}
-        frei = sorted(attr_ids - benutzt)
-        for teil in _bloecke(frei, IN_CHUNK):
-            erg["attr_zeilen_geloescht"] += db.execute(f"DELETE FROM state_attributes WHERE attributes_id IN ({_ids_text(teil)})")
-        db.commit()
-        erg["freie_attr_ids"] = frei
+            _paket_abschliessen(db, erg, k, attr_ids=attr_ids, nach_commit=nach_commit)
     erg["rest"] = erg["vorher"] - erg["geloescht"]
     return erg

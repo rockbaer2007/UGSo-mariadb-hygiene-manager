@@ -4,13 +4,20 @@ MariaDB support and a multilingual UGSo interface for the Home Assistant Recorde
 Fork of [RS DB Hygiene Manager](https://github.com/Raketenschnecke/rs-db-hygiene-manager)
 by Andreas Felsch. The original [MIT license and copyright](LICENSE) are retained.
 
+**Local test build 0.1.7:** deletion batches, Recorder cache updates, MariaDB
+timeouts and metadata protection have been strengthened. 79 Python tests passed,
+including real local MariaDB transactions and full synthetic dump restoration.
+See the [deletion test report](docs/DELETE_TESTS.md). This build is not installed
+on HA and does not authorize production deletion.
+
 **0.1.6:** elapsed time comes from the server's monotonic clock,
 independent of browser time. Cancellation no longer blocks with an alert and has
 a neutral status. Polls are serialized and rearmed after errors. Corrected English
 “Auto”. Verified on .197; saved checkpoints remain compatible.
 
 **0.1.6 is installed on .197: startup, connection, elapsed time and cancellation status verified.**
-The App is running without analysis; automatic scans, attributes and deletion permissions are off.
+Automatic scans and deletion remain off. A temporary supervised read-only full
+attribute test is running in short segments with rests; its final result is pending.
 Short attribute runs with cancellation and resume have also been verified across the update.
 Connection, Recorder schema 53, structure and main analysis were verified there.
 Full attribute analysis was stopped due to load and has not been qualified.

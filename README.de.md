@@ -3,13 +3,21 @@
 Eigenständiger Fork von [RS DB Hygiene Manager](https://github.com/Raketenschnecke/rs-db-hygiene-manager)
 von Andreas Felsch. [MIT-Lizenz und Urheberrecht](LICENSE) bleiben erhalten.
 
+**Lokaler Teststand 0.1.7:** Löschpakete, Recorder-Cachepflege, MariaDB-Zeitlimits
+und Metadaten-Schutz sind überarbeitet. 79 Python-Tests einschließlich echter
+lokaler MariaDB-Transaktionen und vollständiger Wiederherstellung künstlicher
+Daten bestanden. Siehe [Löschprüfbericht](docs/DELETE_TESTS.md).
+Noch nicht auf HA installiert; kein realer Löschlauf freigegeben.
+
 **0.1.6:** Laufzeit serverseitig mit monotoner Uhr statt aus der
 Browseruhr berechnen; Abbruch ohne blockierenden Dialog und mit neutralem Status.
 Statusabfragen werden serialisiert und nach Fehlern erneut eingeplant. EN „Auto“
 korrigiert. Auf .197 geprüft; gespeicherte Checkpoints bleiben kompatibel.
 
 **0.1.6 ist auf .197 installiert: Start, Verbindung, Laufzeit und Abbruchanzeige geprüft.**
-Die App läuft ohne Analyse; automatische Analysen, Attribute und Löschfreigaben sind aus.
+Automatische Analysen und Löschfreigaben bleiben aus. Ein temporär überwachter,
+vollständiger Attribut-Lesetest läuft in kurzen Abschnitten mit Ruhepausen;
+das abschließende Ergebnis steht noch aus.
 Kurze Attributläufe mit Abbruch und Fortsetzung sind auch über das Update hinweg geprüft.
 Verbindung, Recorder-Schema 53, Struktur und Hauptanalyse wurden dort geprüft;
 die vollständige Attributanalyse wurde wegen hoher Last abgebrochen und ist nicht qualifiziert.

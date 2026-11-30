@@ -16,7 +16,18 @@
 - Repository-/Installationslink und den tatsächlichen Funktions-/Prüfstand vor
   dem Versenden ergänzen; keine noch ungeprüften Funktionen als fertig darstellen.
 
-## Stand 0.1.6 lokal und auf .197 – 30.11.2026
+## Lokaler Stand 0.1.7 – Löschprüfung 30.11.2026
+
+- 79 Python-Tests einschließlich echter lokaler MariaDB-Transaktionen bestanden.
+- Kleine bestätigte Löschpakete, sofortige Recorder-Cachepflege, Metadaten-Schutz,
+  SQL-/Sperrwarte-Limits und vollständige Wiederherstellung künstlicher Daten geprüft.
+- Nur lokaler Teststand; Bericht: [DELETE_TESTS.md](docs/DELETE_TESTS.md).
+- Auf .197 bleibt 0.1.6 installiert, ohne Löschintegration und ohne Löschfreigaben.
+  Vollständiger Attribut-Lesetest mit temporärer Steuerung in Drei-Minuten-Abschnitten
+  und 30 Sekunden Ruhe läuft noch; Abschlussphase und Endergebnis nicht bestätigt.
+- Erst danach konkrete HA-Prüfung der Löschanbindung und passende Sicherung planen.
+
+## Stand 0.1.6 auf .197 – 30.11.2026
 
 Die Bereiche 1 bis 4 sind lokal umgesetzt: eigene Paketidentität, MariaDB-
 Analyse, UGSo-Oberfläche mit DE/EN/FR sowie angepasste Recorder-Löschaufträge.

@@ -1,0 +1,59 @@
+# Lokale Löschprüfung 0.1.7
+
+Stand 30.11.2026. Ausschließlich künstliche Recorder-Daten, SQLite und portable
+MariaDB 11.4.5 auf `127.0.0.1:13316`. Keine Löschintegration auf .197 installiert,
+keine Recorder-Daten dort gelöscht. Version 0.1.6 bleibt dort unverändert.
+
+## Sicherung und Prüfumfang
+
+Vor den Änderungen: verifiziertes Git-Bundle
+`M:/backups/UGSo-mariadb-hygiene-manager-before-full-test-20261130.bundle`.
+79 Python-Tests erfolgreich, davon 33 neue Lösch-/Anbindungstests und fünf Tests
+für die temporäre Steuerung des vollständigen Lesetests.
+Zehn UI-/DOM-Tests einschließlich vollständiger synthetischer Vorschau mit allen
+Ansichten, Diagrammen und DE/EN/FR ebenfalls erfolgreich. Syntax- und Diff-Prüfung bestanden.
+
+- Vorschau verändert keine Quelltabelle und keinen Recorder-Cache.
+- Explizite Auswahl, unbekannte Namen und exakte Zeitgrenze; andere Entitäten,
+  andere Tabellen und Daten direkt auf der Grenze bleiben erhalten.
+- Mehrere Pakete mit 500 Zeilen, Grenze 501 bei 503 künstlichen Datensätzen.
+- Gemeinsam genutzte Eventdaten und Attribute bleiben erhalten, solange eine
+  andere Zeile darauf verweist; neueste States und Verweise ohne Zeitstempel geschützt.
+- Fehler im zweiten Paket: erstes Paket samt Nutzdaten bleibt bestätigt;
+  aktuelles Paket wird zurückgerollt. Bereits entfernte Nutzdaten sind zuvor
+  aus dem Recorder-Cache entfernt. Kein automatischer Wiederholungsversuch.
+- Fehler beim Commit: keine Cache-Eviction, Rollback erhält alle betroffenen Daten.
+- Die tatsächliche SQLAlchemy-Adapterklasse läuft gegen lokale MariaDB;
+  fünf Sekunden Abfrage- und zwei Sekunden Sperrwarte-Limit geprüft.
+  Die Einstellungen gelten nur je Anweisung und bleiben danach unverändert.
+- Vollständiger SQL-Dump vor dem Löschen, Wiederherstellung in eine zweite
+  künstliche Datenbank, Vergleich sämtlicher Werte in neun Recorder-Tabellen.
+- Statistik-Metadaten erst nach leerer Kurzzeit- **und** Langzeitstatistik entfernen.
+  Andernfalls Metadaten erhalten und im Ergebnis/Protokoll ausweisen.
+- App verteilt MariaDB-Aufträge auf maximal 500 Zeilen und pausiert außerhalb
+  des Recorder-Threads. Überdimensionierte direkte Löschaufrufe werden abgewiesen.
+- Hauptschalter aus: manueller API-Aufruf startet keinen Lösch-Worker.
+
+Die Recorder-Aufgabe wird im Test mit der tatsächlichen Task-Methode und
+Cachepflege, aber simuliertem HA-Rahmen ausgeführt. Das ersetzt keine Prüfung
+einer installierten Integration samt echter Recorder-Warteschlange.
+
+## Abgleich mit den Herstellerquellen
+
+- [HA 2026.11.3 Recorder-Aufgaben](https://github.com/home-assistant/core/blob/2026.11.3/homeassistant/components/recorder/tasks.py)
+- [HA 2026.11.3 Statistik und Kurzzeit-Cache](https://github.com/home-assistant/core/blob/2026.11.3/homeassistant/components/recorder/statistics.py)
+- [HA 2026.11.3 Statistik-Metadaten](https://github.com/home-assistant/core/blob/2026.11.3/homeassistant/components/recorder/table_managers/statistics_meta.py)
+- [MariaDB: Einstellungen je Anweisung](https://mariadb.com/docs/server/reference/sql-statements/administrative-sql-statements/set-commands/set-statement)
+
+SQL-Zeitlimits sind keine CPU-Quote und kein garantiert sekundengenauer Abbruch.
+Die Integration nutzt Recorder-internen Code; HA-Updates müssen erneut geprüft werden.
+
+## Vor echten Löschläufen weiterhin offen
+
+- Vollständigen Attribut-Lesetest auf .197 einschließlich Abschlussphase auswerten.
+- Frische Hauptanalyse, konkrete kleine Auswahl und Vergleich von Vorschau und
+  tatsächlich gewählter Datenbank. Hauptanalysen sind noch nicht fortsetzbar.
+- Erst danach separat über Installation und einen konkret begrenzten HA-Test
+  entscheiden. Vor realem Löschen HA und MariaDB frisch sichern.
+- Eine vollständige Wiederherstellung auf HA selbst und Belastung während echter
+  Recorder-Löschaufträge sind noch nicht geprüft. Keine Veröffentlichung.

@@ -10,7 +10,7 @@ wofür HA keinen eigenen Dienst je Entität bzw. Event-Typ hat. Ab 0.4.5 (Punkt 
 States einzelner Entitäten vor einem exakten Zeitpunkt (z. B. lokale Mitternacht) über HAs PurgeEntitiesTask. Die Arbeit läuft als Aufgabe in der Warteschlange
 des Recorders – wie HAs eigener Purge –, damit es keine Sperrkonflikte gibt und die Caches des Recorders stimmen.
 
-Schutz: Die Integration arbeitet nur mit SQLite und nur bei Recorder-Schemas, die in kompatibilitaet.json freigegeben sind (Punkt 302).
+Schutz: SQLite und MariaDB nur bei freigegebenem Recorder-Schema und passender Zielidentität.
 Sie nutzt interne Schnittstellen des Recorders und muss nach HA-Updates geprüft werden.
 """
 from __future__ import annotations
@@ -95,17 +95,32 @@ SCHEMA_STATES = vol.Schema({
 class _Db:
     """Adapter für kern.loesche auf eine SQLAlchemy-Session."""
 
-    def __init__(self, session):
+    def __init__(self, session, mariadb=False):
         self.s = session
+        self.mariadb = mariadb
+
+    def statement(self, sql):
+        # Per statement only: never change the shared Recorder session settings.
+        return text(("SET STATEMENT max_statement_time=5, innodb_lock_wait_timeout=2 FOR " if self.mariadb else "") + sql)
 
     def query(self, sql, params=None):
-        return self.s.execute(text(sql), params or {}).all()
+        return self.s.execute(self.statement(sql), params or {}).all()
 
     def execute(self, sql, params=None):
-        return self.s.execute(text(sql), params or {}).rowcount
+        return self.s.execute(self.statement(sql), params or {}).rowcount
 
     def commit(self):
         self.s.commit()
+
+
+def _cache_bereinigen(instance, ergebnis):
+    """Evict each committed batch, including when a later batch fails."""
+    if frei := set(ergebnis.get("freie_data_ids", ())):
+        instance.event_data_manager.evict_purged(frei)
+    if frei := set(ergebnis.get("freie_attr_ids", ())):
+        instance.state_attributes_manager.evict_purged(frei)
+    if ids := ergebnis.get("statistik_ids"):
+        rec_statistics.get_short_term_statistics_run_cache(instance.hass).remove_metadata_ids(ids)
 
 
 @dataclass(slots=True)
@@ -122,19 +137,20 @@ class PurgeTask(RecorderTask):
             beginn = time.time()
             grenze = None if a["alle"] else (a["vor_ts"] if a.get("vor_ts") is not None else time.time() - a["keep_days"] * TAG)
             with session_scope(session=instance.get_session()) as session:
-                erg = kern.loesche(_Db(session), a["tabelle"], a["namen"], grenze, a["max_zeilen"], a["nur_zaehlen"], a["alle"])
-            frei = set(erg.pop("freie_data_ids"))
-            if frei:
-                # wie HAs eigener Purge: gelöschte event_data aus dem Cache nehmen, sonst zeigen neue Events darauf
-                instance.event_data_manager.evict_purged(frei)
-            frei_attr = set(erg.pop("freie_attr_ids", ()))
-            if frei_attr:
-                # Punkt 254: ebenso gelöschte state_attributes (sonst verweisen neue States auf eine gelöschte Zeile)
-                instance.state_attributes_manager.evict_purged(frei_attr)
+                db = _Db(session, mariadb=instance.dialect_name == SupportedDialect.MYSQL)
+                erg = kern.loesche(db, a["tabelle"], a["namen"], grenze, a["max_zeilen"], a["nur_zaehlen"], a["alle"],
+                                  nach_commit=lambda teil: _cache_bereinigen(instance, teil))
+                leere_ids = (kern.leere_statistik_ids(db, a["namen"])
+                             if a["mit_meta"] and not a["nur_zaehlen"] and erg["rest"] == 0 else [])
+            erg.pop("freie_data_ids")
+            erg.pop("freie_attr_ids", None)
             if a["mit_meta"] and not a["nur_zaehlen"] and erg["rest"] == 0:
-                # Langzeit „keine“ für Verwaiste / Statistik ohne Entität: samt statistics_meta (HA-Funktion)
-                rec_statistics.clear_statistics(instance, list(a["namen"]))
-                erg["meta_geloescht"] = True
+                # HA's helper also removes short-term rows. Only call it for
+                # series proven empty in both tables, preserving the row limit.
+                if leere_ids:
+                    rec_statistics.clear_statistics(instance, leere_ids)
+                erg["meta_geloescht"] = bool(leere_ids)
+                erg["meta_behalten"] = sorted(set(a["namen"]) - set(leere_ids))
             erg["dauer_s"] = round(time.time() - beginn, 2)
             _LOGGER.info("purge %s: %s Zeilen gelöscht, Rest %s (%s s)", a["tabelle"], erg["geloescht"], erg["rest"], erg["dauer_s"])
             self.hass.loop.call_soon_threadsafe(_setze, self.future, erg, None)
@@ -218,6 +234,8 @@ async def _purge(hass: HomeAssistant, call: ServiceCall) -> ServiceResponse:
         raise HomeAssistantError(f"{DOMAIN}: mit_meta nur zusammen mit alle: true für statistics")
     instance = _pruefe_recorder(hass)
     await hass.async_add_executor_job(_pruefe_ziel, instance, a)
+    if instance.dialect_name == SupportedDialect.MYSQL and not a["nur_zaehlen"] and a["max_zeilen"] > kern.BATCH:
+        raise HomeAssistantError(f"MariaDB: höchstens {kern.BATCH} Zeilen je Löschaufruf; weitere Pakete einzeln starten")
     future = hass.loop.create_future()
     instance.queue_task(PurgeTask(hass, a, future))
     try:

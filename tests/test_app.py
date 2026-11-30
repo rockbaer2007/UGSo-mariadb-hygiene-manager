@@ -106,5 +106,15 @@ class AppTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(con.execute('SELECT COUNT(*) FROM states').fetchone()[0],5)
         con.close()
 
+    async def test_disabled_manual_deletion_never_starts_worker(self):
+        with patch.object(main,'_starte_lauf') as start, patch.dict(os.environ,{'SUPERVISOR_TOKEN':'synthetic-test-only'}):
+            response=await self.client.post('/api/loeschen/start',json={})
+            self.assertEqual(response.status,409)
+            self.assertIn('Hauptschalter aus',(await response.json())['fehler'])
+            start.assert_not_called()
+        con=sqlite3.connect(self.db)
+        self.assertEqual(con.execute('SELECT COUNT(*) FROM states').fetchone()[0],5)
+        con.close()
+
 
 if __name__=='__main__':unittest.main()

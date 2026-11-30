@@ -1,5 +1,13 @@
 # Changelog
 
+## UGSo 0.1.7 – Löschprüfung mit künstlichen Daten
+
+- Ausgewählte Zeilen und unbenutzte Nutzdaten gemeinsam je Paket bestätigen; Recorder-Caches sofort danach aktualisieren, auch bei späteren Paketfehlern.
+- Gemeinsam genutzte Daten, neueste States und Verweise ohne Zeitstempel erhalten. Endliche Grenzen und ganze Zeilenlimits prüfen.
+- Statistik-Metadaten erst entfernen, wenn Langzeit- und Kurzzeitstatistik leer sind; kein Umgehen der Tabellen- oder Zeilengrenze.
+- MariaDB: maximal 500 Zeilen je Löschaufruf, Pause außerhalb des Recorders und je SQL-Anweisung fünf Sekunden Laufzeit- sowie zwei Sekunden Sperrwarte-Limit.
+- Lokal geprüfter Teststand; nicht auf HA installiert. Kein realer Löschlauf freigegeben.
+
 ## UGSo 0.1.6 – Laufzeit und Abbruchanzeige
 
 - Laufzeit aus monotoner Serveruhr statt Differenz zwischen Browser- und Serveruhr.

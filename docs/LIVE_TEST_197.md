@@ -395,3 +395,25 @@ Der Nutzer beendet die Sitzung; Teststand auf .197 ausdrücklich stehen lassen.
 - Zusätzlich Nutzerwunsch zur späteren Veröffentlichung im Sammelrepo, wertschätzender
   Nachricht an Andreas Felsch und ausdrücklicher Würdigung der hervorragenden
   RS-Vorarbeit in der Doku dauerhaft in ROADMAP.md festgehalten. Noch nichts versendet/veröffentlicht.
+
+## Vollständiger Attribut-Lesetest – laufende Prüfung am 30.11.2026
+
+- Auftrag „mach die tests und dann geh die löschfunktion an“. Vorbereitete temporäre
+  Teststeuerung auf dem PC geprüft, fünf isolierte Tests erfolgreich.
+- Frische eigene App-Sicherung `4647ed6e`, „Vor UGSo vollständigem Attributtest 0.1.6 - 2026-11-30“.
+- Einmalig bestehende App-Anmeldung aus dieser Sicherung im Arbeitsspeicher der
+  vorhandenen SSH-App verwenden, ausschließlich am festen eigenen App-Host.
+  Keine neue Anmeldung, kein Token im Browser oder im Testprotokoll speichern.
+- Nur Attributanalyse vorübergehend freigeben; automatische Analysen und beide
+  Löschfreigaben bleiben aus. App 0.1.6 und bestehende Einstellungen erhalten.
+- Nach regulärem 180-Sekunden-Stopp 30 Sekunden Ruhe, dann den Checkpoint fortsetzen.
+  Bei anderen Fehlern keine Wiederholung. Maximal sechs Stunden Testdauer.
+- Lastwächter stoppt ausschließlich die Hygiene-App bei über 25 Prozent eigener
+  oder über 50 Prozent MariaDB-App-CPU. Keine feste CPU-Quote oder Aussage über
+  sämtliche ungemessenen Spitzen. HA, MariaDB, MQTT und Zigbee nicht neu starten.
+- Fortschritt ohne Zugangsdaten unter `/share/ugso-db-fulltest-20261130/progress.json`;
+  Datei `STOP` im selben Testordner beendet den Ablauf nach dem nächsten Prüftakt.
+- Reguläre Pausen und erneuter Start mehrerer Abschnitte bereits bestätigt.
+  **Vollständiger Abschluss ist noch nicht bestätigt.** Nach Ende müssen Freigabe,
+  übrige Optionen, finale Caches und Nachsicherung kontrolliert werden.
+- Löschänderungen 0.1.7 bleiben separat lokal; siehe [Löschprüfbericht](DELETE_TESTS.md).

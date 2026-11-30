@@ -640,7 +640,8 @@ def rufe_dienst_b(art, name, keep_days, alle, mit_meta, max_zeilen, token, url=D
         raise LoeschFehler("interner Fehler: Aufruf der Integration ohne Namen verhindert")
     if not alle and not (0 if vor_ts is not None else MIN_KEEP_DAYS) <= int(keep_days) <= MAX_KEEP_DAYS_B:
         raise LoeschFehler(f"interner Fehler: keep_days {keep_days} außerhalb {MIN_KEEP_DAYS}–{MAX_KEEP_DAYS_B}")
-    daten = {"tabelle": ART_B[art], "namen": [name], "max_zeilen": int(max_zeilen), "alle": bool(alle), "mit_meta": bool(mit_meta), **datenbank.schutzdaten()}
+    guard = datenbank.schutzdaten()
+    daten = {"tabelle": ART_B[art], "namen": [name], "max_zeilen": min(int(max_zeilen), 500) if guard else int(max_zeilen), "alle": bool(alle), "mit_meta": bool(mit_meta), **guard}
     if not alle and vor_ts is not None:
         if vor_ts > time.time():
             raise LoeschFehler("interner Fehler: Löschgrenze in der Zukunft verhindert")
@@ -651,6 +652,8 @@ def rufe_dienst_b(art, name, keep_days, alle, mit_meta, max_zeilen, token, url=D
                                  headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=960) as r:
         antwort = json.load(r)
+    if guard:
+        time.sleep(0.5)  # Outside HA's Recorder thread, before the next small packet.
     return antwort.get("service_response", antwort)
 
 
@@ -960,6 +963,8 @@ class Lauf:
                     _LOG.warning("Attribute %s: Integration kennt states_attribute nicht (HTTP %s) – bitte aktualisieren", a["name"], x.code)
                     break
                 aufrufe += 1
+                if antwort.get("meta_behalten"):
+                    eintrag["meta_behalten"] = antwort["meta_behalten"]
                 if eintrag["vorher"] is None:
                     eintrag["vorher"] = antwort.get("vorher", 0)
                     if a["art"] == "attr" and antwort.get("behalten") is not None:
