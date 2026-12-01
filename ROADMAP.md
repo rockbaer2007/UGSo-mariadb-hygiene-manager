@@ -1,6 +1,6 @@
 # UGSo MariaDB Hygiene Manager – Roadmap
 
-## Veröffentlichung 0.1.13 – Freigabe am 01.12.2026 erteilt
+## Veröffentlichung 0.1.13 – am 01.12.2026 veröffentlicht
 
 - Nutzer hat Korrektur des Übersetzungsfehlers, Veröffentlichung, Doku und Nachricht
   an Raketenschnecke ausdrücklich freigegeben. Grundlegende Entwicklung im Original
@@ -21,10 +21,13 @@
   Hauptanalyse-Dialoge DE/EN/FR erfolgreich geprüft, ohne neuen Job. Freigaben aus.
 - In 0.1.13 geschützt übersetzte Fragmente nicht erneut ersetzen; englischer Fehler
   „Attributess“ lokal korrigiert, alle 112 Python- und 16 UI-Tests erfolgreich.
-- Noch auszuführen: freigegebene Veröffentlichung und Doku-Auslieferung/CI sowie
-  Nachricht. SQLite-Attribut-/Löschprüfung bleibt separat, 0.1.13 noch nicht auf HA.
+- Veröffentlichung mit ZIPs im Sammelrepo und Quellrepo abgeschlossen; Release-CI
+  einschließlich Docker amd64/aarch64 erfolgreich. Doku DE/EN/FR gebaut und geprüft.
+- Nachricht an Raketenschnecke gesendet: https://github.com/Raketenschnecke/rs-db-hygiene-manager/issues/1
+- Weiter offen: SQLite-Attribut-/Löschprüfung auf HA und geprüfte vollständige
+  App-Datenmigration von lokaler zur Repo-Installation. 0.1.13 noch nicht auf HA.
 - [Freigabe-/Prüfstand](docs/RELEASE_0.1.11.md) und
-  [noch nicht gesendeter Nachrichtentwurf](docs/UPSTREAM_MESSAGE_DRAFT.de.md).
+  [gesendete Nachricht](docs/UPSTREAM_MESSAGE_DRAFT.de.md).
 - Historische Sitzungsnotizen unten sind keine offenen aktuellen Aufträge.
 
 ## Wiederaufnahme – 01.12.2026
