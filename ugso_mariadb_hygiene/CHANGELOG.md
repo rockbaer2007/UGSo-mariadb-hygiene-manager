@@ -1,5 +1,12 @@
 # Changelog
 
+## UGSo 0.1.10 – Oberfläche für die reine Zählvorschau
+
+- Kompaktes Formular mit Statistik-ID, Vorschlägen aus der Analyse, lokaler Zeitgrenze und frischem Recorder-Ergebnis. Veraltete Ergebnisse bei Eingabeänderung ausblenden.
+- Doppelte Anfragen sperren, widersprüchliche Antworten abweisen, keine automatische Wiederholung. DE/EN/FR sowie landesübliche Zahlen und Datumsanzeige.
+- Alle 101 Python-Tests mit echter lokaler MariaDB und 14 UI-Tests bestanden. Einstellungen und Checkpoints unverändert; Live-Prüfungen separat dokumentiert.
+- Auf .197 geprüft: Einstellungen erhalten, 191 passende alte Kurzzeitzeilen gezählt, 0 gelöscht, Integration wieder deaktiviert. MariaDB auf .177 installiert; Recorder-Migration zum Erhalt der Historie noch offen.
+
 ## UGSo 0.1.9 – Reine Zählvorschau aus der App
 
 - Neue Ingress-Backend-Schnittstelle für genau eine Kurzzeit-Statistik und vergangene Zeitgrenze. Nur Zählmodus, kein Lösch-Worker, keine Metadatenbereinigung.

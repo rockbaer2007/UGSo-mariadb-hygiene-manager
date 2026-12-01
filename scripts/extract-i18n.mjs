@@ -26,6 +26,7 @@ for (const entries of Object.values(JSON.parse(fs.readFileSync('scripts/locale-o
 }
 for (const m of html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)) walk(parse(m[1], { ecmaVersion: 'latest' }));
 walk(parse(fs.readFileSync('ugso_mariadb_hygiene/app/static/ugso.js','utf8'), {ecmaVersion:'latest'}));
+walk(parse(fs.readFileSync('ugso_mariadb_hygiene/app/static/count-preview.js','utf8'), {ecmaVersion:'latest'}));
 for (const locale of ['de','en']) {
   const strings = JSON.parse(fs.readFileSync(`custom_components/ugso_mariadb_hygiene/translations/${locale}.json`,'utf8'));
   const visit = obj => { for (const v of Object.values(obj)) { if (typeof v === 'string') values.add(v.replace(/\s+/g,' ').trim()); else if (v && typeof v === 'object') visit(v); } };

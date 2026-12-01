@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.10 – Count preview interface – 2026-12-01
+
+- Add a compact, independent count-only form with analysis suggestions, explicit statistic ID and local cutoff. Clear stale results when inputs change.
+- Display fresh Recorder counts and zero deletions; block duplicate requests, reject inconsistent replies and never retry automatically. DE/EN/FR labels and locale-aware dates/numbers.
+- All 101 Python tests with real local MariaDB and all 14 UI tests passed. Settings and checkpoint formats unchanged; live tests documented separately.
+- Verified on .197: settings preserved, 191 matching old short-term rows counted, zero deleted, integration disabled again. MariaDB installed on .177; Recorder migration pending to preserve history.
+
 ## 0.1.9 – Read-only App-to-Recorder count preview – 2026-12-01
 
 - Add an Ingress-only backend endpoint for one explicit short-term statistic and past cutoff. Fixed `nur_zaehlen=true`, no metadata cleanup, no broad selection and no deletion worker.

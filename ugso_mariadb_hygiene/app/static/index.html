@@ -814,6 +814,7 @@ table.ana-t.fest thead tr.titelzeile th { position: relative; padding-right: 14p
 </style>
 <link rel="stylesheet" href="assets/ugso.css">
 <script src="assets/ugso.js" defer></script>
+<script src="assets/count-preview.js" defer></script>
 </head>
 <body>
 <!-- Punkt 278: Wartesignal, sichtbar bis die ersten Tabellen geladen sind (ohne JavaScript-Abhängigkeit sichtbar; JS blendet aus) -->
@@ -1297,6 +1298,24 @@ actions:
     </div>
   </section>
   <section id="tab-loeschen" hidden>
+    <details class="count-preview" id="countPreview">
+      <summary>Frische Zählvorschau · 5-Minuten-Statistik</summary>
+      <p>Nur zählen, nichts löschen. Vorschläge stammen aus der letzten Analyse; die Anzahl wird frisch im Recorder gelesen.</p>
+      <form id="countPreviewForm" class="count-preview-form">
+        <label>Statistik-ID<input id="countStatistic" list="countStatistics" required maxlength="255" placeholder="sensor.meine_statistik" autocomplete="off"></label>
+        <datalist id="countStatistics"></datalist>
+        <label>Strikt vor diesem Zeitpunkt<input id="countCutoff" type="datetime-local" required step="1"></label>
+        <button id="countPreviewSubmit" type="submit">Nur zählen</button>
+      </form>
+      <p class="sub">Die Zeitgrenze verwendet die lokale Zeitzone dieses Browsers. Es werden keine Freigaben oder Regeln geändert.</p>
+      <p id="countPreviewStatus" role="status" aria-live="polite"></p>
+      <dl id="countPreviewResult" class="count-preview-result" hidden>
+        <div><dt>Statistik-ID</dt><dd><code id="countResultName"></code></dd></div>
+        <div><dt>Zeitgrenze</dt><dd id="countResultCutoff"></dd></div>
+        <div><dt>Passende alte Zeilen</dt><dd id="countResultRows"></dd></div>
+        <div><dt>Gelöscht</dt><dd id="countResultDeleted"></dd></div>
+      </dl>
+    </details>
     <div class="loeschkasten" id="lKasten">lade …</div>
     <!-- Punkt 163 (0.5.4): Knöpfe, die sich nur auf die Tabelle beziehen (oben bleiben Umfang und Plan) -->
     <div class="leiste" id="lTabLeiste">

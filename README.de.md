@@ -3,6 +3,14 @@
 Eigenständiger Fork von [RS DB Hygiene Manager](https://github.com/Raketenschnecke/rs-db-hygiene-manager)
 von Andreas Felsch. [MIT-Lizenz und Urheberrecht](LICENSE) bleiben erhalten.
 
+**Lokaler Stand 0.1.10:** eigener Zählvorschau-Dialog im Reiter Löschen mit
+Statistik-ID, lokaler Zeitgrenze, frischem Ergebnis und DE/EN/FR-Beschriftung.
+Keine Änderung von Freigaben, Regeln oder Recorder-Zeilen. Alle 101 Python-Tests
+mit lokaler MariaDB und 14 UI-Tests bestanden. Auf .197 mit erhaltenen Einstellungen
+geprüft: 191 passende alte Kurzzeitzeilen gezählt, 0 gelöscht, Integration wieder
+deaktiviert. Auf .177 ist MariaDB installiert; Migration zum Erhalt der Historie
+noch offen. [Aktueller Prüfbericht](docs/COUNT_UI_LIVE_TESTS.md).
+
 **Lokaler Stand 0.1.9:** reine App-Recorder-Zählvorschau für eine Kurzzeitstatistik
 und vergangene Zeitgrenze als Ingress-Backend-API umgesetzt. Schreiboptionen werden
 abgewiesen, kein Lösch-Worker gestartet. 101 Python-Tests einschließlich tatsächlichem

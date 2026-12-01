@@ -2,6 +2,23 @@
 
 ## Wiederaufnahme – 01.12.2026
 
+- Aktueller Folgestand 0.1.10: Zählvorschau-Oberfläche DE/EN/FR fertig, alle
+  101 Python-Tests mit echter lokaler MariaDB und 14 UI-Tests bestanden.
+- Auf .197 nach App-Backup 50d809dd aktualisiert. Einstellungen-Hash erhalten,
+  alle Freigaben aus. Über die Oberfläche 191 passende alte Kurzzeitzeilen von
+  sensor.fake_wecker vor 29.11.2026 00:00 CET gezählt, 0 gelöscht. DE/EN/FR geprüft;
+  Integration nach explizit erlaubter Aktivierung wieder deaktiviert.
+- .177: aktuelle Vollsicherung 195.38 MB vom 01.12. 09:43 geprüft, MariaDB 4.0.0
+  installiert, noch gestoppt. Vorhandene SQLite-Historie 7.385.088 Bytes, Schema 53,
+  konsistente Kopien auf HA erstellt. Recorder unverändert, Migration zuerst prüfen.
+  Eigene App/Integration auf .177 noch nicht installiert. Direkter Transfer zum PC
+  nicht erreichbar; Code-Server-Download nur .crdownload, Browser an Nutzer übergeben.
+- Nächster Schritt: Download in Chrome prüfen und Steuerung zurückgeben; Kopie
+  verifizieren, Migration zunächst isoliert qualifizieren. Kein Umschalten auf eine
+  leere Datenbank. Keine weitere Löschung oder Veröffentlichung freigegeben.
+- [Aktueller Prüfbericht](docs/COUNT_UI_LIVE_TESTS.md), ZIP 0.1.10 lokal unter
+  M:/backups. Ältere Einträge unten sind der historische Stand vor dieser Prüfung.
+
 - Nutzerauftrag zum Fortsetzen; gespeicherten Stand geprüft. Keine neue Freigabe
   für zusätzliche Recorder-Löschungen oder Veröffentlichung daraus ableiten.
 - 0.1.9 ausschließlich lokal vorbereitet: App-Recorder-Zählvorschau für genau eine

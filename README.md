@@ -4,6 +4,14 @@ MariaDB support and a multilingual UGSo interface for the Home Assistant Recorde
 Fork of [RS DB Hygiene Manager](https://github.com/Raketenschnecke/rs-db-hygiene-manager)
 by Andreas Felsch. The original [MIT license and copyright](LICENSE) are retained.
 
+**Local build 0.1.10:** the Deletion tab now offers an explicit count-only form,
+with a statistic ID, local cutoff, fresh result and DE/EN/FR labels. No permissions,
+rules or Recorder rows are changed. All 101 Python tests with local MariaDB and
+14 UI tests passed. Updated on .197 with settings preserved: 191 matching old
+short-term rows counted, zero deleted; integration disabled again. On .177,
+MariaDB is installed; Recorder migration remains pending to preserve history.
+[Live test and migration status](docs/COUNT_UI_LIVE_TESTS.md).
+
 **Local build 0.1.9:** a read-only App-to-Recorder count preview for one short-term
 statistic and past cutoff is implemented as an Ingress backend API. Write options
 are rejected; no deletion worker starts. 101 Python tests passed, including the

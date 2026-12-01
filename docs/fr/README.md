@@ -1,5 +1,14 @@
 # UGSo MariaDB Hygiene Manager
 
+**Version locale 0.1.10 :** formulaire de comptage dans l’onglet Supprimer,
+avec ID de statistique, date limite locale, résultat actuel et libellés DE/EN/FR.
+Aucune autorisation, règle ou ligne Recorder n’est modifiée. Les 101 tests Python
+avec MariaDB locale et les 14 tests d’interface ont réussi. Vérification réelle
+documentée séparément : sur .197, 191 anciennes lignes correspondantes comptées,
+aucune suppression, paramètres conservés et intégration à nouveau désactivée.
+MariaDB est installée sur .177 ; migration en attente pour préserver l’historique.
+[Rapport actuel](../COUNT_UI_LIVE_TESTS.md).
+
 Fork indépendant de [RS DB Hygiene Manager](https://github.com/Raketenschnecke/rs-db-hygiene-manager)
 d’Andreas Felsch. La [licence MIT et les droits d’auteur](../../LICENSE) sont conservés.
 
