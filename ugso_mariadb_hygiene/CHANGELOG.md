@@ -2,6 +2,8 @@
 
 ## UGSo 0.1.11 – Anmeldung und fehlendes Recorder-Schema unterscheiden
 
+- Pi 5 .177: Recorder-Historie nach lokaler Qualifizierung vollständig auf MariaDB 11.8.9 übernommen, alle 13 Tabellen und historische Werte vor/nach Neustart geprüft, Original-SQLite behalten. Leseanalyse in 29,8 Sekunden, DE/EN/FR geprüft; Testintegration danach deaktiviert und drei Vollsicherungen erhalten. Administrative Einmalübernahme, keine automatische App-Migrationsfunktion.
+
 - Erfolgreiche Verbindung mit leerer oder unvollständiger Datenbank meldet jetzt das fehlende Recorder-Schema. Fehlender Schema-Versionseintrag wird von Anmelde-/Transportfehlern getrennt.
 - Nur Metadaten lesen; keine Initialisierung, Migration, Freigabeänderung oder Recorder-Umstellung. Treiberfehler weiterhin ohne Geheimnisse, Meldungen DE/EN/FR.
 - 106 Python-Tests mit echter lokaler MariaDB bestanden: leere Datenbank unverändert, Teilschema, fehlender Versionsmarker und Geheimnisschutz. 13 UI-Tests bestanden, optionale Gesamtvorschau übersprungen.

@@ -1,5 +1,9 @@
 # Zählvorschau 0.1.10 und Raspberry-Vorbereitung – 01.12.2026
 
+**Aktueller Folgestand:** Download vollständig geprüft, Migration mit Historie auf
+.177 erfolgreich abgeschlossen. Details im [Migrationsnachweis](RECORDER_MIGRATION_177.md).
+Die Abschnitte unten dokumentieren die vorangegangenen Prüfschritte chronologisch.
+
 ## Lokale Prüfung
 
 Vor Änderungen vollständiges Git-Bundle unter

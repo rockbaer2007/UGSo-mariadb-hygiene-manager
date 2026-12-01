@@ -2,6 +2,8 @@
 
 ## 0.1.11 – Distinguish login from missing Recorder schema – 2026-12-01
 
+- Pi 5 .177: qualified history-preserving Recorder migration to MariaDB 11.8.9, all 13 tables and historical values verified before/after restart, original SQLite retained. Read-only App analysis completed in 29.8 seconds; DE/EN/FR checked, test integration disabled afterwards, three full backups retained. Administrative one-shot workflow, not an automatic App migration feature.
+
 - Successful connections to a fresh or incomplete database now report a missing Recorder schema instead of suggesting a wrong password. Missing schema-version rows are handled separately from authentication/transport failures.
 - Read-only metadata queries; no initialization, data migration, permission changes or Recorder reconfiguration. Preserve generic redaction for driver errors. DE/EN/FR messages.
 - 106 Python tests passed with real local MariaDB, including empty-database preservation, partial schema, missing version marker and credential redaction; 13 UI tests passed, optional preview skipped.

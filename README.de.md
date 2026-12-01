@@ -15,9 +15,13 @@ noch offen. [Aktueller Prüfbericht](docs/COUNT_UI_LIVE_TESTS.md).
 oder unvollständigem Recorder-Schema. Sie legt keine Tabellen an und stellt den
 Recorder nicht um. Meldungen DE/EN/FR; 106 Python-Tests mit echter lokaler MariaDB
 und 13 UI-Tests bestanden (optionale Gesamtvorschau übersprungen). Die SQLite-Historie
-auf dem Raspberry bleibt bis zur geprüften Migration erhalten.
+auf dem Raspberry wurde vor der Umstellung geprüft übernommen; die ursprüngliche
+SQLite-Datei bleibt als Stand vor der Umstellung erhalten.
 Nach Vollsicherung 0088fbdc auf .177 geprüft: Einstellungen erhalten, korrekte
-Meldung DE/EN/FR. MariaDB und App laufen, der Recorder bleibt auf SQLite.
+Meldung DE/EN/FR. Der Recorder auf .177 verwendet nun MariaDB: alle 13 Tabellen,
+30.358 historische Zustände und 5.764 Ereignisse erhalten, Verlaufs-API geprüft.
+Leseanalyse in 29,8 Sekunden abgeschlossen, Integration nach Prüfung wieder
+deaktiviert. [Migrationsnachweis](docs/RECORDER_MIGRATION_177.md).
 
 **Lokaler Stand 0.1.9:** reine App-Recorder-Zählvorschau für eine Kurzzeitstatistik
 und vergangene Zeitgrenze als Ingress-Backend-API umgesetzt. Schreiboptionen werden

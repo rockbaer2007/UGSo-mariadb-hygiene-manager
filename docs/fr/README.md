@@ -13,9 +13,13 @@ MariaDB est installée sur .177 ; migration en attente pour préserver l’histo
 absent ou incomplet. Aucune table créée, aucun changement de Recorder. Messages
 DE/EN/FR ; 106 tests Python avec MariaDB locale et 13 tests d’interface réussis
 (aperçu global facultatif ignoré). L’historique SQLite reste conservé sur le Raspberry
-jusqu’à la vérification de la migration.
+jusqu’à la vérification de la migration, désormais terminée. Le fichier SQLite
+d’origine reste conservé comme copie antérieure au basculement.
 Vérifié sur .177 après sauvegarde complète 0088fbdc : paramètres conservés et
-message correct en DE/EN/FR. MariaDB et l’application fonctionnent ; Recorder reste sur SQLite.
+message correct en DE/EN/FR. Recorder utilise désormais MariaDB sur .177 : les
+13 tables, 30 358 états historiques et 5 764 événements conservés, API d’historique
+vérifiée. Analyse en lecture seule terminée en 29,8 secondes, intégration à nouveau
+désactivée après les tests. [Rapport de migration](../RECORDER_MIGRATION_177.md).
 
 Fork indépendant de [RS DB Hygiene Manager](https://github.com/Raketenschnecke/rs-db-hygiene-manager)
 d’Andreas Felsch. La [licence MIT et les droits d’auteur](../../LICENSE) sont conservés.

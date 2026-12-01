@@ -2,6 +2,29 @@
 
 ## Wiederaufnahme – 01.12.2026
 
+- **Abgeschlossen: .177 Recorder mit erhaltener Historie an MariaDB angebunden.**
+  Download nach Nutzerhinweis vollständig, SHA und SQLite-Integrität korrekt.
+  Lokale Qualifizierung aller 13 Tabellen, künstlicher Grenzwerte, Nichtleer-
+  Schutz, Auto-ID-Schreiben mit Rollback und Dump-Wiederherstellung bestanden.
+- Nach frischer Vollsicherung 6565f53b Core angehalten, Schlusskopie mit 30.358
+  States und 5.764 Events importiert, alle Zeilen/Werte/Indizes/Referenzen geprüft,
+  db_url als !secret ergänzt und Core gestartet. Historie per HA-API verfügbar,
+  neue Recorder-Zeilen in MariaDB nachgewiesen; Original-SQLite unverändert behalten.
+- App 0.1.11 auf .177 erfolgreich verbunden und Leseanalyse in 29,8 Sekunden
+  abgeschlossen, DE/EN/FR geprüft. Hygiene-Integration loaded und Dienste geprüft,
+  danach deaktiviert; sämtliche App-Freigaben aus. Keine Recorder-Löschung.
+- Vollsicherung nach Umstellung 4d85969e. Drei vollständige Backups erhalten:
+  0088fbdc, 6565f53b, 4d85969e; Teilbackups nicht angefasst. 106 bestehende Python-
+  Tests sowie sechs neue Rückfalltests bestanden. Keine Veröffentlichung/kein Push.
+- Auch nach abschließender Sicherung Recorder-Schreiben per genau einem eigenen
+  Probeereignis in MariaDB und App-Verbindung Schema 53 bestätigt. Kein Geräte-
+  service aufgerufen. App bleibt für den Nutzer als geprüftes Cockpit geöffnet.
+- [Migrationsnachweis](docs/RECORDER_MIGRATION_177.md). .197 unverändert auf
+  geprüftem Stand 0.1.10. Offen bleiben allgemeine Produktfreigabe bzw. zusätzliche
+  Löschumfänge; aus diesem Auftrag keine weitere Löschfreigabe ableiten.
+- Frühere Hinweise unten zum .crdownload und offenen Recorder-Wechsel sind jetzt
+  historische Zwischenschritte, keine aktuellen Blockaden.
+
 - Neuester Stand **0.1.11**, lokales ZIP vorbereitet und auf .177 nach echter
   Vollsicherung **0088fbdc** eingespielt. MariaDB und App laufen; eigener SELECT-
   Benutzer, erfolgreicher lesender SQL-Zugang. Alle Freigaben aus, Einstellungen-

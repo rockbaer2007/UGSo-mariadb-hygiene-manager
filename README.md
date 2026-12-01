@@ -15,9 +15,13 @@ MariaDB is installed; Recorder migration remains pending to preserve history.
 **0.1.11:** connection checks distinguish a successful login from an empty or
 incomplete Recorder schema. They never create tables or switch Recorder. DE/EN/FR
 messages; 106 Python tests with real local MariaDB and 13 UI tests passed (optional
-preview skipped). The Raspberry Pi keeps its SQLite history until migration is verified.
+preview skipped). The Raspberry Pi history was migrated and verified before switching
+Recorder to MariaDB; the original SQLite file is retained as a pre-cutover copy.
 Verified on .177 after full backup 0088fbdc: settings preserved and the corrected
-message works in DE/EN/FR. MariaDB and the App are running; Recorder remains on SQLite.
+message works in DE/EN/FR. Recorder now uses MariaDB on .177: all 13 tables preserved,
+30,358 historical states and 5,764 events retained, history API verified. Read-only
+analysis completed in 29.8 seconds; integration disabled again after testing.
+[Migration evidence](docs/RECORDER_MIGRATION_177.md).
 
 **Local build 0.1.9:** a read-only App-to-Recorder count preview for one short-term
 statistic and past cutoff is implemented as an Ingress backend API. Write options
