@@ -106,6 +106,44 @@ class AppTests(unittest.IsolatedAsyncioTestCase):
         self.assertTrue(result['read_only'])
         self.assertEqual(result['schema'],53)
 
+    async def test_connection_reports_empty_database_without_initializing_it(self):
+        empty = str(self.base/'empty-recorder.db')
+        sqlite3.connect(empty).close()
+        before = Path(empty).read_bytes()
+        with patch.object(main, 'optionen', return_value={'db_typ':'sqlite','db_pfad':empty}):
+            response = await self.client.post('/api/database/test', json={})
+            result = await response.json()
+        self.assertEqual(response.status,409)
+        self.assertTrue(result['connected'])
+        self.assertFalse(result['schema_ready'])
+        self.assertTrue(result['read_only'])
+        self.assertEqual(set(result['fehlende_tabellen']),datenbank.RECORDER_TABELLEN)
+        self.assertIn('Recorder-Schema',result['fehler'])
+        self.assertEqual(Path(empty).read_bytes(),before)
+
+    async def test_connection_reports_missing_table_without_authentication_error(self):
+        con=sqlite3.connect(self.db);con.execute('DROP TABLE statistics_short_term');con.close()
+        response=await self.client.post('/api/database/test',json={})
+        result=await response.json()
+        self.assertEqual(response.status,409)
+        self.assertTrue(result['connected'])
+        self.assertEqual(result['fehlende_tabellen'],['statistics_short_term'])
+        self.assertNotIn('Passwort',result['fehler'])
+
+    async def test_connection_reports_missing_schema_marker(self):
+        con=sqlite3.connect(self.db);con.execute('DELETE FROM schema_changes');con.commit();con.close()
+        result=await (await self.client.post('/api/database/test',json={})).json()
+        self.assertTrue(result['connected'])
+        self.assertFalse(result['schema_ready'])
+        self.assertIsNone(result['schema'])
+        self.assertEqual(result['fehlende_tabellen'],[])
+
+    async def test_connection_failure_never_exposes_driver_credentials(self):
+        with patch.object(main.datenbank,'verbindungsstatus',side_effect=RuntimeError('never-return-this')):
+            response=await self.client.post('/api/database/test',json={})
+            self.assertEqual(response.status,400)
+            self.assertNotIn('never-return-this',await response.text())
+
     async def test_cancel_route_does_not_stop_unrelated_jobs(self):
         response = await self.client.post('/api/analyse/abbrechen', json={})
         self.assertEqual(response.status, 409)

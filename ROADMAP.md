@@ -2,6 +2,29 @@
 
 ## Wiederaufnahme – 01.12.2026
 
+- Neuester Stand **0.1.11**, lokales ZIP vorbereitet und auf .177 nach echter
+  Vollsicherung **0088fbdc** eingespielt. MariaDB und App laufen; eigener SELECT-
+  Benutzer, erfolgreicher lesender SQL-Zugang. Alle Freigaben aus, Einstellungen-
+  und Konfigurations-Hashes unverändert. Recorder bleibt auf SQLite.
+- Leeres MariaDB-Ziel hatte eine irreführende Passwort-/Verbindungsfehlermeldung
+  ausgelöst. Korrigiert: Anmeldung von fehlendem Recorder-Schema unterscheiden,
+  keine Tabellen erzeugen oder Recorder umstellen. Live-Meldung DE/EN/FR geprüft.
+- 106 Python-Tests mit echter lokaler MariaDB und 13 UI-Tests bestanden; optionale
+  Gesamtvorschau übersprungen. Git-Bundle vor 0.1.11 geprüft.
+- SQLite-Kopie auf HA unverändert und quick_check=ok: 7.385.088 Bytes, 30.257 States,
+  5.723 Events, Schema 53; keine Statistiken. 141189 war eine höchste ID, keine
+  Zeilenanzahl. Anmeldungen nur privat auf HA gespeichert, nicht ausgegeben.
+- Drei Backups insgesamt vorhanden: e07c5643 und 479c7d67 sind laut Supervisor
+  partial, 0088fbdc ist full. Die frühere Bezeichnung Vollsicherung für 479c7d67
+  wird im aktuellen Prüfbericht korrigiert. Keine Bereinigung erforderlich.
+- **Offen:** Historiedownload weiterhin nur .crdownload. Nutzer hat „behalten“
+  geantwortet; Rückfrage nach tatsächlichem Abschluss bzw. anderem Speicherpfad
+  gestellt. Nicht umbenannt oder als fertige Migrationsquelle gelesen. Danach
+  zuerst isolierte Migration prüfen; noch kein HA-Neustart oder Aktivieren der
+  bereitgestellten Integration 0.1.11 auf .177. .197 unverändert geprüft auf 0.1.10.
+- Keine Recorder-Löschung und keine Veröffentlichung/kein Push. Aktuelle Details:
+  [Prüfbericht](docs/COUNT_UI_LIVE_TESTS.md). Ältere Angaben unten sind historisch.
+
 - Aktueller Folgestand 0.1.10: Zählvorschau-Oberfläche DE/EN/FR fertig, alle
   101 Python-Tests mit echter lokaler MariaDB und 14 UI-Tests bestanden.
 - Auf .197 nach App-Backup 50d809dd aktualisiert. Einstellungen-Hash erhalten,

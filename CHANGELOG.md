@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.11 – Distinguish login from missing Recorder schema – 2026-12-01
+
+- Successful connections to a fresh or incomplete database now report a missing Recorder schema instead of suggesting a wrong password. Missing schema-version rows are handled separately from authentication/transport failures.
+- Read-only metadata queries; no initialization, data migration, permission changes or Recorder reconfiguration. Preserve generic redaction for driver errors. DE/EN/FR messages.
+- 106 Python tests passed with real local MariaDB, including empty-database preservation, partial schema, missing version marker and credential redaction; 13 UI tests passed, optional preview skipped.
+
 ## 0.1.10 – Count preview interface – 2026-12-01
 
 - Add a compact, independent count-only form with analysis suggestions, explicit statistic ID and local cutoff. Clear stale results when inputs change.

@@ -3228,5 +3228,6 @@
   "Ungültige JSON-Auswahl.": "Ungültige JSON-Auswahl.",
   "Nur name und vor_ts sind für die Zählvorschau erlaubt.": "Nur name und vor_ts sind für die Zählvorschau erlaubt.",
   "Zählvorschau wartet, bis der laufende Job beendet ist.": "Zählvorschau wartet, bis der laufende Job beendet ist.",
-  "Zählvorschau fehlgeschlagen; kein Löschlauf gestartet.": "Zählvorschau fehlgeschlagen; kein Löschlauf gestartet."
+  "Zählvorschau fehlgeschlagen; kein Löschlauf gestartet.": "Zählvorschau fehlgeschlagen; kein Löschlauf gestartet.",
+  "Datenbank verbunden, aber das Recorder-Schema fehlt oder ist unvollständig. Recorder erst nach geprüfter Datenübernahme umstellen.": "Datenbank verbunden, aber das Recorder-Schema fehlt oder ist unvollständig. Recorder erst nach geprüfter Datenübernahme umstellen."
 }

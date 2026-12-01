@@ -65,3 +65,65 @@ Der Nutzer hat ausdrücklich dem eigenen `/config`-Ordner im vorhandenen Studio
 Code Server vertraut, damit das Terminal genutzt werden kann. Keine weitere
 Sicherheitsfunktion geändert, kein neuer SSH-Dienst oder Netzwerkport auf HA geöffnet.
 Zwei HA-Backups sichtbar, daher derzeit keine Bereinigung erforderlich.
+
+## Fortsetzung nach Download-Rückmeldung
+
+Testpaket 0.1.10 per vorhandenem Code-Server-Upload auf .177 übertragen,
+SHA-256 geprüft; 45 eigene App-Dateien und 24 eigene Integrationsdateien in
+zuvor nicht vorhandene Zielordner geschrieben. Vorhandene Dateien unverändert.
+MariaDB 4.0.0 und App 0.1.10 gestartet, alle vier App-Freigaben aus.
+Integration nur als Dateien installiert, noch kein HA-Neustart oder Konfigurationseintrag.
+
+Frische MariaDB-Vorgaben enthielten den Benutzernamen `homeassistant`, aber kein
+Passwort. Einmalig starke getrennte Anmeldungen für Recorder und `ugso_reader`
+erzeugt, per Supervisor-Konfiguration gespeichert; Leser nur mit SELECT-Rechten
+auf `homeassistant`. Private Kopie der erzeugten Anmeldungen unter `/share/`
+mit Dateimodus 0600. Keine Zugangsdaten ausgegeben oder in dieses Repo übernommen.
+
+Unabhängige Prüfung mit vorhandenem MariaDB-Client: Verbindung als `ugso_reader`
+erfolgreich, MariaDB **11.8.9**, Sitzungsmodus `tx_read_only=1`, **0 Tabellen**.
+Die leere Zieldatenbank ist erwartbar; der Recorder wurde nicht umgestellt.
+Der bisherige App-Test meldete diesen Zustand irreführend als Verbindungsfehler.
+Diagnosekorrektur 0.1.11 daher vorbereitet; 106 Python-Tests mit echter lokaler
+MariaDB bestanden, 13 UI-Tests bestanden und die optionale Gesamtvorschau übersprungen.
+
+SQLite-Backupkopie auf HA: `PRAGMA quick_check` = `ok`, SHA-256
+`a8a0ca5f157d4910b439a59ae7e764aaca3ac5c738f88f17948597673130ff88`.
+Exakte Bestände: 30.257 States, 5.723 Events, 808 Attributzeilen, 408 Event-Payloads,
+37 States-Metadaten, 14 Event-Typen, 6 Recorder-Läufe, 4.387 Statistik-Läufe,
+ein Schema-Eintrag, keine Kurz-/Langzeitstatistiken oder Statistik-Metadaten.
+Die zuvor genannte Zahl 141189 ist die höchste state_id, nicht die Zeilenanzahl.
+Der laufende Recorder erreichte inzwischen state_id 141237; configuration.yaml
+hat weiterhin weder einen recorder-Abschnitt noch db_url.
+
+Die lokale Historiedatei ist weiterhin nur `.crdownload`. Nicht umbenannt,
+geöffnet oder als fertige Migrationsquelle verwendet. Rückfrage an den Nutzer,
+ob Chrome den Download tatsächlich abgeschlossen oder anderswo gespeichert hat.
+Keine Migration, kein Wechsel auf eine leere Datenbank und keine Löschung.
+
+## .177 – 0.1.11 live geprüft
+
+Vor Update native **Vollsicherung 0088fbdc** vom 01.12.2026 10:15:43 CET
+erstellt. Supervisor führt diese ausdrücklich als `full`. Die früheren Sicherungen
+e07c5643 (25.11.) und 479c7d67 (01.12. 09:43) werden technisch als `partial` geführt;
+der frühere Ausdruck „Vollsicherung“ für die per Oberfläche zusammengestellte
+479c7d67 war insofern ungenau. Aktuell drei Sicherungen insgesamt, daher nichts
+bereinigt. Die neue echte Vollsicherung enthält den eingerichteten Stand.
+
+69 eigene Paketdateien SHA-geprüft aktualisiert, App auf 0.1.11 gestartet.
+Options-Hash und configuration.yaml-Hash vor/nach Update identisch. Alle vier
+Freigaben aus. Integrationsdateien 0.1.11 vorhanden, aber mangels nötiger
+Recorder-Umstellung noch kein HA-Neustart und keine Aktivierung vorgenommen.
+
+App-Knopf **Verbindung prüfen** meldet jetzt korrekt „Datenbank verbunden,
+aber das Recorder-Schema fehlt oder ist unvollständig“. EN/FR-Übersetzung an der
+laufenden Oberfläche geprüft und DE wiederhergestellt. Keine Tabellen angelegt.
+Vollanalyse bewusst nicht gestartet, solange das Ziel keine Recorder-Daten hat.
+Abschließende Supervisor-Prüfung: MariaDB und App gestartet, jeweils 0,0 % CPU
+als Momentaufnahme; Speicher etwa 77 MB bzw. 41 MB. Kein Belastungstest daraus
+ableiten. Einstellungs-/Konfigurationsnachweise privat auf HA erhalten.
+
+.197 unverändert auf dem zuvor geprüften App-Stand 0.1.10, Integration deaktiviert.
+Keine weitere Löschzeile und keine Veröffentlichung. Offener Schritt bleibt
+die vom Browser vollständig freigegebene Historiekopie auf dem PC und danach
+die isolierte Migrationsprüfung. Eine `.crdownload` wird dafür nicht verwendet.

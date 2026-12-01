@@ -9,6 +9,14 @@ aucune suppression, paramètres conservés et intégration à nouveau désactiv�
 MariaDB est installée sur .177 ; migration en attente pour préserver l’historique.
 [Rapport actuel](../COUNT_UI_LIVE_TESTS.md).
 
+**0.1.11 :** le contrôle distingue une connexion réussie d’un schéma Recorder
+absent ou incomplet. Aucune table créée, aucun changement de Recorder. Messages
+DE/EN/FR ; 106 tests Python avec MariaDB locale et 13 tests d’interface réussis
+(aperçu global facultatif ignoré). L’historique SQLite reste conservé sur le Raspberry
+jusqu’à la vérification de la migration.
+Vérifié sur .177 après sauvegarde complète 0088fbdc : paramètres conservés et
+message correct en DE/EN/FR. MariaDB et l’application fonctionnent ; Recorder reste sur SQLite.
+
 Fork indépendant de [RS DB Hygiene Manager](https://github.com/Raketenschnecke/rs-db-hygiene-manager)
 d’Andreas Felsch. La [licence MIT et les droits d’auteur](../../LICENSE) sont conservés.
 

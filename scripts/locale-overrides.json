@@ -1,5 +1,6 @@
 {
   "en": {
+    "Datenbank verbunden, aber das Recorder-Schema fehlt oder ist unvollständig. Recorder erst nach geprüfter Datenübernahme umstellen.": "Database connected, but the Recorder schema is missing or incomplete. Switch Recorder only after verifying the data migration.",
     "Frische Zählvorschau · 5-Minuten-Statistik": "Fresh count preview · 5-minute statistics",
     "Nur zählen, nichts löschen. Vorschläge stammen aus der letzten Analyse; die Anzahl wird frisch im Recorder gelesen.": "Count only, delete nothing. Suggestions come from the latest analysis; the count is read freshly from Recorder.",
     "Statistik-ID": "Statistic ID",
@@ -37,6 +38,7 @@
     "Analyse, Aufbewahrung und kontrollierte Bereinigung": "Analysis, retention and controlled cleanup"
   },
   "fr": {
+    "Datenbank verbunden, aber das Recorder-Schema fehlt oder ist unvollständig. Recorder erst nach geprüfter Datenübernahme umstellen.": "Base de données connectée, mais le schéma Recorder est absent ou incomplet. Ne basculer Recorder qu’après vérification du transfert des données.",
     "Frische Zählvorschau · 5-Minuten-Statistik": "Aperçu du comptage actuel · statistiques sur 5 minutes",
     "Nur zählen, nichts löschen. Vorschläge stammen aus der letzten Analyse; die Anzahl wird frisch im Recorder gelesen.": "Compter uniquement, sans supprimer. Les suggestions proviennent de la dernière analyse ; le comptage est lu dans Recorder.",
     "Statistik-ID": "ID de statistique",

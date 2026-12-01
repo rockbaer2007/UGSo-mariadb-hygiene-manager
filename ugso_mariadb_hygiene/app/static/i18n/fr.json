@@ -3228,5 +3228,6 @@
   "Ungültige JSON-Auswahl.": "Sélection JSON invalide.",
   "Nur name und vor_ts sind für die Zählvorschau erlaubt.": "Seuls name et vor_ts sont autorisés pour le comptage.",
   "Zählvorschau wartet, bis der laufende Job beendet ist.": "Le comptage attend la fin de la tâche en cours.",
-  "Zählvorschau fehlgeschlagen; kein Löschlauf gestartet.": "Échec du comptage ; aucune suppression lancée."
+  "Zählvorschau fehlgeschlagen; kein Löschlauf gestartet.": "Échec du comptage ; aucune suppression lancée.",
+  "Datenbank verbunden, aber das Recorder-Schema fehlt oder ist unvollständig. Recorder erst nach geprüfter Datenübernahme umstellen.": "Base de données connectée, mais le schéma Recorder est absent ou incomplet. Ne basculer Recorder qu’après vérification du transfert des données."
 }

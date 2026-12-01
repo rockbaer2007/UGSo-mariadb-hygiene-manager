@@ -12,6 +12,13 @@ short-term rows counted, zero deleted; integration disabled again. On .177,
 MariaDB is installed; Recorder migration remains pending to preserve history.
 [Live test and migration status](docs/COUNT_UI_LIVE_TESTS.md).
 
+**0.1.11:** connection checks distinguish a successful login from an empty or
+incomplete Recorder schema. They never create tables or switch Recorder. DE/EN/FR
+messages; 106 Python tests with real local MariaDB and 13 UI tests passed (optional
+preview skipped). The Raspberry Pi keeps its SQLite history until migration is verified.
+Verified on .177 after full backup 0088fbdc: settings preserved and the corrected
+message works in DE/EN/FR. MariaDB and the App are running; Recorder remains on SQLite.
+
 **Local build 0.1.9:** a read-only App-to-Recorder count preview for one short-term
 statistic and past cutoff is implemented as an Ingress backend API. Write options
 are rejected; no deletion worker starts. 101 Python tests passed, including the

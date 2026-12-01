@@ -209,6 +209,35 @@ class StreamErgebnis:
                 grenzen.pause = min(30, max(grenzen.pause, 2 * (time.monotonic() - self.start)))
 
 
+RECORDER_TABELLEN = frozenset({
+    'states', 'states_meta', 'state_attributes', 'events', 'event_data', 'event_types',
+    'statistics', 'statistics_meta', 'statistics_short_term', 'statistics_runs',
+    'recorder_runs', 'schema_changes', 'migration_changes',
+})
+
+
+def verbindungsstatus(target):
+    """Distinguish login from missing Recorder tables; never initialize a database."""
+    backend = 'mariadb' if target == 'mariadb' else 'sqlite'
+    con = oeffne(target)
+    try:
+        con.execute('SELECT 1').fetchone()
+        query = ("SELECT table_name FROM information_schema.tables WHERE table_schema=DATABASE() AND table_type='BASE TABLE'"
+                 if backend == 'mariadb' else "SELECT name FROM sqlite_master WHERE type='table'")
+        missing = sorted(RECORDER_TABELLEN - {row[0] for row in con.execute(query).fetchall()})
+        schema, entries = None, 0
+        if not missing:
+            entries = con.execute('SELECT COUNT(*) FROM schema_changes').fetchone()[0]
+            row = con.execute('SELECT schema_version FROM schema_changes ORDER BY change_id DESC LIMIT 1').fetchone()
+            schema = int(row[0]) if row and row[0] is not None else None
+        ready = not missing and schema is not None
+        return {'ok': ready, 'connected': True, 'schema_ready': ready,
+                'backend': backend, 'schema': schema, 'schema_entries': entries,
+                'fehlende_tabellen': missing, 'read_only': True}
+    finally:
+        con.close()
+
+
 class MariaDB:
     dialect = 'mariadb'
 

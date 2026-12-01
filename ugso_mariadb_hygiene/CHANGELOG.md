@@ -1,5 +1,11 @@
 # Changelog
 
+## UGSo 0.1.11 – Anmeldung und fehlendes Recorder-Schema unterscheiden
+
+- Erfolgreiche Verbindung mit leerer oder unvollständiger Datenbank meldet jetzt das fehlende Recorder-Schema. Fehlender Schema-Versionseintrag wird von Anmelde-/Transportfehlern getrennt.
+- Nur Metadaten lesen; keine Initialisierung, Migration, Freigabeänderung oder Recorder-Umstellung. Treiberfehler weiterhin ohne Geheimnisse, Meldungen DE/EN/FR.
+- 106 Python-Tests mit echter lokaler MariaDB bestanden: leere Datenbank unverändert, Teilschema, fehlender Versionsmarker und Geheimnisschutz. 13 UI-Tests bestanden, optionale Gesamtvorschau übersprungen.
+
 ## UGSo 0.1.10 – Oberfläche für die reine Zählvorschau
 
 - Kompaktes Formular mit Statistik-ID, Vorschlägen aus der Analyse, lokaler Zeitgrenze und frischem Recorder-Ergebnis. Veraltete Ergebnisse bei Eingabeänderung ausblenden.

@@ -230,12 +230,34 @@ class MariaDBTests(unittest.TestCase):
         cls.admin.close(); cls.env.stop(); cls.temp.cleanup()
 
     def test_connection_and_readonly(self):
+        status = datenbank.verbindungsstatus('mariadb')
+        self.assertTrue(status['connected'])
+        self.assertTrue(status['schema_ready'])
+        self.assertEqual(status['schema'],53)
         db = datenbank.oeffne('mariadb')
         self.assertEqual(db.execute('SELECT COUNT(*) FROM states').fetchone()[0],5)
         for sql in ['DELETE FROM states','UPDATE states SET state=1','SET autocommit=1']:
             with self.assertRaises(sqlite3.DatabaseError): db.execute(sql)
         self.assertEqual(db.execute("SELECT CAST(1.9 AS INTEGER), CAST('33.25' AS REAL)").fetchone(),(1,33.25))
         db.close()
+
+    def test_empty_mariadb_is_connected_but_not_initialized(self):
+        empty = self.name + '_empty'
+        with self.admin.cursor() as cur:
+            cur.execute(f'CREATE DATABASE `{empty}` CHARACTER SET utf8mb4')
+            cur.execute(f"GRANT SELECT ON `{empty}`.* TO 'ugso_readonly'@'%'")
+        try:
+            with patch.object(datenbank,'optionen',return_value={**self.opts,'db_name':empty}):
+                result=datenbank.verbindungsstatus('mariadb')
+            self.assertTrue(result['connected'])
+            self.assertFalse(result['ok'])
+            self.assertFalse(result['schema_ready'])
+            self.assertEqual(set(result['fehlende_tabellen']),datenbank.RECORDER_TABELLEN)
+            with self.admin.cursor() as cur:
+                cur.execute('SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=%s',(empty,))
+                self.assertEqual(cur.fetchone()[0],0)
+        finally:
+            with self.admin.cursor() as cur:cur.execute(f'DROP DATABASE `{empty}`')
 
     @unittest.skipUnless(os.environ.get('UGSO_TEST_MARIADB_BIN'), 'MariaDB dump/client not configured')
     def test_backup_restore(self):

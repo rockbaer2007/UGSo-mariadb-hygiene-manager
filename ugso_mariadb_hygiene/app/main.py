@@ -339,7 +339,7 @@ if IM_ADDON and os.environ.get("DBH_ERLAUBT"):
 
 # Punkt 164 (0.5.4): Name und Version dieser App (vom Supervisor; ohne Supervisor aus DBH_APP_NAME/DBH_APP_VERSION) –
 # die Oberfläche zeigt damit, ob sie zur stabilen App oder zur Beta gehört
-APP = {"name": os.environ.get("DBH_APP_NAME", "UGSo MariaDB Hygiene Manager"), "version": os.environ.get("DBH_APP_VERSION", "0.1.10")}
+APP = {"name": os.environ.get("DBH_APP_NAME", "UGSo MariaDB Hygiene Manager"), "version": os.environ.get("DBH_APP_VERSION", "0.1.11")}
 SCHLUESSEL = {"wert": None}     # Zugang der Integration (Punkt 62), beim Start aus /data gelesen bzw. erzeugt
 
 
@@ -381,15 +381,11 @@ async def index(_request):
 
 async def database_test(_request):
     target = datenbank.ziel(optionen())
-    def check():
-        con = datenbank.oeffne(target)
-        try:
-            count = con.execute("SELECT COUNT(*) FROM schema_changes").fetchone()[0]
-            return {"ok": True, "backend": "mariadb" if target == "mariadb" else "sqlite", "schema": kompat.schema_der_db(target), "schema_entries": count, "read_only": True}
-        finally:
-            con.close()
     try:
-        return web.json_response(await asyncio.to_thread(check))
+        result = await asyncio.to_thread(datenbank.verbindungsstatus, target)
+        if not result['schema_ready']:
+            result['fehler'] = 'Datenbank verbunden, aber das Recorder-Schema fehlt oder ist unvollständig. Recorder erst nach geprüfter Datenübernahme umstellen.'
+        return web.json_response(result, status=200 if result['ok'] else 409)
     except Exception:
         return web.json_response({"ok": False, "fehler": "Datenbankverbindung fehlgeschlagen. Host, Benutzer, Passwort, TLS und Leserechte prüfen."}, status=400)
 
