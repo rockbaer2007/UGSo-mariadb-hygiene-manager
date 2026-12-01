@@ -16,8 +16,11 @@
   1ce26637, Recorder-Konfiguration erhalten, keine Löschung oder Löschintegration.
 - Lokal 0.1.12: backendabhängiger Hinweisstreifen und Analyse-/Attributdialog
   DE/EN/FR umgesetzt; 112 Python- und 15 UI-Tests erfolgreich, ZIP vorbereitet.
-- Offen: optionaler HA-Nachtest der 0.1.12-Texte; SQLite-Attribut-/Löschprüfung
-  separat. .193 bleibt 0.1.11, Veröffentlichung und Nachricht weiter gesperrt.
+- 0.1.12 vom Benutzer auf .193 installiert; SQLite-Verbindung und neue Hinweise/
+  Hauptanalyse-Dialoge DE/EN/FR erfolgreich geprüft, ohne neuen Job. Freigaben aus.
+- Offen: kleiner englischer Pluralfehler „Attributess“ in zusammengesetzter
+  Dialogübersetzung; SQLite-Attribut-/Löschprüfung separat. Veröffentlichung und
+  Nachricht weiter gesperrt.
 - [Freigabe-/Prüfstand](docs/RELEASE_0.1.11.md) und
   [noch nicht gesendeter Nachrichtentwurf](docs/UPSTREAM_MESSAGE_DRAFT.de.md).
 - Historische Sitzungsnotizen unten sind keine offenen aktuellen Aufträge.
