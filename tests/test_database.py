@@ -137,8 +137,17 @@ class MariaDBTests(unittest.TestCase):
                 with self.assertRaises(lastschutz.AnalyseGestoppt):
                     analyse.analyse('mariadb', target, [], set(), set(), 10)
             self.assertEqual(Path(target).read_bytes(), b'old main cache')
-            analyse.analyse('mariadb', target, [], set(), set(), 10,
-                            struktur_pfad=str(Path(self.temp.name)/'main-page-structure.db'))
+            # Accelerate real budget boundaries, not query answers: the same
+            # MariaDB scan must finish through multiple automatic rest periods.
+            import threading
+            stop_event = threading.Event()
+            with patch.object(lastschutz, 'ABSCHNITT_S', 0.02), \
+                 patch.object(lastschutz, 'ERHOLUNG_S', 0.001), \
+                 patch.object(stop_event, 'wait', wraps=stop_event.wait) as waits, \
+                 lastschutz.begrenzt(stop_event):
+                analyse.analyse('mariadb', target, [], set(), set(), 10,
+                                struktur_pfad=str(Path(self.temp.name)/'main-page-structure.db'))
+            self.assertGreater(sum(c.args == (0.001,) for c in waits.call_args_list), 2)
         analyse.analyse(reference, local, [], set(), set(), 10)
         for table in ('entitaet','st_tage','lts_tage','kurz_tage','ev_tage','lts_ohne_entitaet'):
             with closing(sqlite3.connect(target)) as m, closing(sqlite3.connect(local)) as s:

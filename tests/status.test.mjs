@@ -67,6 +67,29 @@ test('cancel requests refresh status without a blocking alert',async()=>{
   }finally{await w.happyDOM.abort();}
 });
 
+test('automatic rest keeps the same job active and cancellation available',async()=>{
+  const w=view();
+  try{
+    w.render({...active,job:{art:'analyse',start:1,dauer_s:182,pause_s:30}});
+    assert.match(w.document.querySelector('#lauf').textContent,/Entlastungspause.*automatisch fortgesetzt/);
+    assert.equal(w.document.querySelector('#btnAnalyse').disabled,true);
+    assert.equal(w.document.querySelector('#btnAnalyseStop').hidden,false);
+    w.render({...active,job:{art:'analyse',start:1,dauer_s:215}});
+    assert.doesNotMatch(w.document.querySelector('#lauf').textContent,/Entlastungspause/);
+    w.render({...active,job:null,letzter_job:{ok:true},fehler:null});
+    assert.equal(w.document.querySelector('#lauf').hidden,true);
+  }finally{await w.happyDOM.abort();}
+});
+
+test('attribute cancellation distinguishes the successfully completed main analysis',async()=>{
+  const w=view();
+  try{
+    w.render({...active,job:null,letzter_job:{abgebrochen:true,analyse_fertig:true},fehler:'attribute budget'});
+    assert.match(w.document.querySelector('#lauf').textContent,/Hauptanalyse abgeschlossen; Attributanalyse angehalten/);
+    assert.equal(w.document.querySelector('#lauf').classList.contains('fehlerbox'),false);
+  }finally{await w.happyDOM.abort();}
+});
+
 test('polling serializes requests and rearms its timer after an error',async()=>{
   const w=new Window({settings:{enableJavaScriptEvaluation:true}});
   try{

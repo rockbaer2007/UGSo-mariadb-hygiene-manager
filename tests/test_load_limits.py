@@ -41,8 +41,74 @@ class LimitTests(unittest.TestCase):
         self.assertTrue(result['attribute']['uebersprungen'])
         scan.assert_not_called()
 
+    def test_main_continues_after_interruptible_rest_and_restores_phase_budget(self):
+        stop = Mock()
+        stop.is_set.return_value = False
+        stop.wait.return_value = False
+        progress = {}
+        with lastschutz.begrenzt(stop) as limits:
+            with lastschutz.automatische_hauptanalyse(progress):
+                for _ in range(3):
+                    limits.start -= 181
+                    limits.pruefen()
+                    self.assertNotIn('pause_s', progress)
+            self.assertFalse(limits.automatisch)
+            limits.pruefen()
+        self.assertEqual(stop.wait.call_count, 3)
+        stop.wait.assert_called_with(30)
+
+    def test_abort_during_rest_never_resumes_and_clears_pause_status(self):
+        stop = Mock()
+        stop.is_set.return_value = False
+        def cancel(seconds):
+            self.assertEqual(progress['pause_s'], 30)
+            return True
+        stop.wait.side_effect = cancel
+        progress = {}
+        with lastschutz.begrenzt(stop) as limits:
+            with self.assertRaisesRegex(lastschutz.AnalyseGestoppt, 'abgebrochen'):
+                with lastschutz.automatische_hauptanalyse(progress):
+                    limits.start -= 181
+                    limits.pruefen()
+            self.assertNotIn('pause_s', progress)
+
+    def test_sql_stop_is_not_automatically_retried(self):
+        with lastschutz.begrenzt() as limits:
+            with self.assertRaisesRegex(lastschutz.AnalyseGestoppt, 'SQL timeout'):
+                with lastschutz.automatische_hauptanalyse({}):
+                    raise lastschutz.AnalyseGestoppt('SQL timeout')
+            self.assertFalse(limits.automatisch)
+
 
 class JobTests(unittest.IsolatedAsyncioTestCase):
+    async def wait_for_job(self):
+        for _ in range(200):
+            if main.Z.job is None:
+                return
+            await asyncio.sleep(0.01)
+        self.fail('worker did not finish')
+
+    async def test_successful_publication_after_deadline_is_not_reported_as_stopped(self):
+        def worker():
+            lastschutz.AKTIV.get().start -= 181
+            return {'published': True}
+        with patch.object(main, 'Z', main.Zustand()), patch.object(main, '_bericht_vorberechnen'):
+            self.assertTrue(await main.starte_job('analyse', worker))
+            await self.wait_for_job()
+            self.assertTrue(main.Z.letzter_job['ok'])
+            self.assertIsNone(main.Z.letzter_fehler)
+
+    async def test_attribute_stop_keeps_completed_main_phase_explicit(self):
+        with patch.object(main, 'Z', main.Zustand()), \
+             patch.object(main, 'optionen', return_value={'attribut_analyse_freigegeben': True}), \
+             patch.object(main, '_analyse_sync', return_value={'published': True}), \
+             patch.object(main, '_attribut_sync', side_effect=lastschutz.AnalyseGestoppt('attribute budget')):
+            self.assertTrue(await main.starte_job('beide'))
+            await self.wait_for_job()
+            self.assertFalse(main.Z.letzter_job['ok'])
+            self.assertTrue(main.Z.letzter_job['analyse_fertig'])
+            self.assertEqual(main.Z.letzter_job['schritt'], 'attribute')
+
     async def test_cancel_waits_for_worker_and_prevents_second_job(self):
         started = threading.Event()
         def worker():
