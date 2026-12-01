@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.9 – Read-only App-to-Recorder count preview – 2026-12-01
+
+- Add an Ingress-only backend endpoint for one explicit short-term statistic and past cutoff. Fixed `nur_zaehlen=true`, no metadata cleanup, no broad selection and no deletion worker.
+- Reject write options, wildcard names, invalid cutoffs, running jobs, inactive services and inconsistent count responses. Do not retry failed responses or expose transport credentials.
+- Exercise App dispatch through the actual Recorder task and SQLAlchemy adapter against synthetic local MariaDB. No source rows or Recorder caches changed by the preview.
+- 101 Python tests passed, including HTTP access/payload guards. Backend only, no new UI control yet. Local build; .197 left untouched on 0.1.8, no further deletion, installation or publication.
+
 ## 0.1.8 – Clean read-connection shutdown – 2026-11-30
 
 - Separately authorized live deletion test on .197: fresh HA/MariaDB/App backup, integration installed, Recorder preview 192/0, exactly one old short-term test row removed, 191 remain. Protected snapshots unchanged; integration disabled and purge services absent afterwards, settings preserved. No general purge authorization.

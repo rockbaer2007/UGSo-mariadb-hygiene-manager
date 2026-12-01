@@ -18,6 +18,7 @@ import fnmatch
 import hashlib
 import json
 import logging
+import math
 import os
 import sqlite3
 import datenbank
@@ -633,7 +634,7 @@ DIENST_EXAKT_URL = "http://supervisor/core/api/services/ugso_mariadb_hygiene/pur
 B_PRO_AUFRUF = 100_000        # Zeilen je Aufruf der Mini-Integration (ca. 1 s Arbeit im Recorder)
 
 
-def rufe_dienst_b(art, name, keep_days, alle, mit_meta, max_zeilen, token, url=DIENST_B_URL, vor_ts=None):
+def rufe_dienst_b(art, name, keep_days, alle, mit_meta, max_zeilen, token, url=DIENST_B_URL, vor_ts=None, *, nur_zaehlen=False):
     """Ein Aufruf von ugso_mariadb_hygiene.purge für genau eine statistic_id bzw. einen Event-Typ; liefert die Antwort.
     Ab 0.4.12 (Punkt 121) mit vor_ts = exakte Grenze (lokale Mitternacht) statt keep_days."""
     if not name:
@@ -641,7 +642,7 @@ def rufe_dienst_b(art, name, keep_days, alle, mit_meta, max_zeilen, token, url=D
     if not alle and not (0 if vor_ts is not None else MIN_KEEP_DAYS) <= int(keep_days) <= MAX_KEEP_DAYS_B:
         raise LoeschFehler(f"interner Fehler: keep_days {keep_days} außerhalb {MIN_KEEP_DAYS}–{MAX_KEEP_DAYS_B}")
     guard = datenbank.schutzdaten()
-    daten = {"tabelle": ART_B[art], "namen": [name], "max_zeilen": min(int(max_zeilen), 500) if guard else int(max_zeilen), "alle": bool(alle), "mit_meta": bool(mit_meta), **guard}
+    daten = {"tabelle": ART_B[art], "namen": [name], "max_zeilen": min(int(max_zeilen), 500) if guard else int(max_zeilen), "alle": bool(alle), "mit_meta": bool(mit_meta), "nur_zaehlen": bool(nur_zaehlen), **guard}
     if not alle and vor_ts is not None:
         if vor_ts > time.time():
             raise LoeschFehler("interner Fehler: Löschgrenze in der Zukunft verhindert")
@@ -655,6 +656,34 @@ def rufe_dienst_b(art, name, keep_days, alle, mit_meta, max_zeilen, token, url=D
     if guard:
         time.sleep(0.5)  # Outside HA's Recorder thread, before the next small packet.
     return antwort.get("service_response", antwort)
+
+
+def zaehlvorschau_kurz(name, vor_ts, token, url=DIENST_B_URL):
+    """Count one explicit short-term series; never turn a preview into a purge.
+
+    This calls the Recorder's real read-only mode, not the older analysis cache.
+    No flags, rules, jobs or completed caches are modified here.
+    """
+    if (not isinstance(name,str) or not name or len(name)>255 or name!=name.strip()
+            or any(c in name for c in '*?\x00\n\r')):
+        raise LoeschFehler('Genau eine vollständige Statistik-ID ohne Muster erforderlich.')
+    if (isinstance(vor_ts,bool) or not isinstance(vor_ts,(int,float))
+            or not math.isfinite(vor_ts) or not 0 < vor_ts <= time.time()):
+        raise LoeschFehler('Eine endliche Zeitgrenze in der Vergangenheit ist erforderlich.')
+    if 'purge' not in integration_dienste(token):
+        raise LoeschFehler('Zählvorschau nicht verfügbar: Löschintegration ist nicht aktiv oder nicht erreichbar.')
+    result = rufe_dienst_b('kurz',name,1,False,False,1,token,url=url,
+                          vor_ts=float(vor_ts),nur_zaehlen=True)
+    if (not isinstance(result,dict)
+            or any(type(result.get(key)) is not int for key in ('vorher','geloescht','rest'))
+            or result.get('geloescht') != 0
+            or any(result.get(key,0) for key in ('event_data_geloescht','attr_zeilen_geloescht','meta_geloescht'))
+            or result['vorher']<0 or result.get('rest') != result['vorher']):
+        raise LoeschFehler('Ungültige Zählantwort; keine automatische Wiederholung.')
+    if result.get('unbekannt'):
+        raise LoeschFehler('Statistik-ID wurde im Recorder nicht gefunden.')
+    return {'nur_zaehlen':True,'tabelle':'statistics_short_term','name':name,
+            'vor_ts':float(vor_ts),'max_zeilen':1,'ergebnis':result}
 
 
 def integration_dienste(token, url="http://supervisor/core/api/services"):

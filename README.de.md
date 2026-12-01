@@ -3,6 +3,13 @@
 Eigenständiger Fork von [RS DB Hygiene Manager](https://github.com/Raketenschnecke/rs-db-hygiene-manager)
 von Andreas Felsch. [MIT-Lizenz und Urheberrecht](LICENSE) bleiben erhalten.
 
+**Lokaler Stand 0.1.9:** reine App-Recorder-Zählvorschau für eine Kurzzeitstatistik
+und vergangene Zeitgrenze als Ingress-Backend-API umgesetzt. Schreiboptionen werden
+abgewiesen, kein Lösch-Worker gestartet. 101 Python-Tests einschließlich tatsächlichem
+Recorder-Aufgabencode und SQLAlchemy-Adapter mit künstlicher lokaler MariaDB bestanden.
+Noch kein neuer Oberflächenknopf, kein Update auf .197 und keine weitere Löschung.
+[Prüfbericht](docs/APP_COUNT_PREVIEW_TESTS.md).
+
 **0.1.8:** PyMySQL-Warnung beim Schließen behoben und mit echter
 lokaler MariaDB abgesichert. 88 Python- und neun UI-Tests bestanden; optionaler
 Vorschautest übersprungen. Einstellungen und Checkpoint-Format unverändert.

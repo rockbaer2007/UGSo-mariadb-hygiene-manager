@@ -1,5 +1,20 @@
 # UGSo MariaDB Hygiene Manager – Roadmap
 
+## Wiederaufnahme – 01.12.2026
+
+- Nutzerauftrag zum Fortsetzen; gespeicherten Stand geprüft. Keine neue Freigabe
+  für zusätzliche Recorder-Löschungen oder Veröffentlichung daraus ableiten.
+- 0.1.9 ausschließlich lokal vorbereitet: App-Recorder-Zählvorschau für genau eine
+  Kurzzeitstatistik und vergangene Grenze, ohne Schreiboptionen oder Lösch-Worker.
+- 101 Python-Tests einschließlich tatsächlichem Aufgabencode und SQLAlchemy-Adapter
+  mit künstlicher lokaler MariaDB bestanden. App-API, Ingress-Zugang, Fehler und
+  Daten-/Cache-Erhalt geprüft. [Prüfbericht](docs/APP_COUNT_PREVIEW_TESTS.md).
+- Vor Änderung verifiziertes Git-Bundle; Einstellungen und Checkpoint-Format unverändert.
+  Heute kein Zugriff oder Update auf HA, keine weitere Recorder-Zeile gelöscht.
+  Letzter dokumentierter .197-Stand bleibt 0.1.8 mit deaktivierter Integration.
+- Offen: Oberfläche für die neue Backend-Zählvorschau und gesondert abgestimmte
+  reine Live-Prüfung der App-Anbindung. Noch keine allgemeine Löschqualifizierung.
+
 ## Gesicherter Feierabendstand – 30.11.2026
 
 - Nutzer beendet die Arbeit für heute. Keine weiteren HA-Zugriffe, Installationen,

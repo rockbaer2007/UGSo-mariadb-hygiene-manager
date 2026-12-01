@@ -7,7 +7,8 @@ import sqlite3
 import sys
 import tempfile
 import unittest
-from unittest.mock import patch
+from types import SimpleNamespace
+from unittest.mock import patch, AsyncMock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'ugso_mariadb_hygiene/app'))
@@ -21,6 +22,37 @@ from fixtures import seed
 
 
 class AppTests(unittest.IsolatedAsyncioTestCase):
+    async def test_preview_remains_ingress_only_even_with_app_key(self):
+        request=SimpleNamespace(path='/api/loeschen/zaehlvorschau',remote='192.0.2.1',
+                                headers={'X-DBH-Schluessel':'synthetic'})
+        handler=AsyncMock()
+        response=await main.nur_ingress(request,handler)
+        self.assertEqual(response.status,403);handler.assert_not_called()
+
+    async def test_recorder_preview_works_with_deletion_disabled_without_worker(self):
+        result={'nur_zaehlen':True,'ergebnis':{'vorher':9,'geloescht':0,'rest':9}}
+        with patch.object(main.loeschen,'zaehlvorschau_kurz',return_value=result) as preview, \
+             patch.object(main,'_starte_lauf') as start:
+            response=await self.client.post('/api/loeschen/zaehlvorschau',json={'name':'sensor.test','vor_ts':100})
+            self.assertEqual(response.status,200);self.assertEqual(await response.json(),result)
+            preview.assert_called_once();start.assert_not_called()
+        self.assertFalse(main.optionen().get('loeschen_freigegeben'))
+
+    async def test_preview_cannot_accept_write_fields_or_run_during_job(self):
+        with patch.object(main.loeschen,'zaehlvorschau_kurz') as preview:
+            for extra in ({'nur_zaehlen':False},{'alle':True},{'max_zeilen':500},{'tabelle':'events'}):
+                response=await self.client.post('/api/loeschen/zaehlvorschau',json={'name':'sensor.test','vor_ts':100,**extra})
+                self.assertEqual(response.status,400)
+            main.Z.job={'art':'analyse'}
+            response=await self.client.post('/api/loeschen/zaehlvorschau',json={'name':'sensor.test','vor_ts':100})
+            self.assertEqual(response.status,409);preview.assert_not_called()
+
+    async def test_preview_does_not_expose_transport_errors(self):
+        with patch.object(main.loeschen,'zaehlvorschau_kurz',side_effect=RuntimeError('sensitive-test-token')):
+            response=await self.client.post('/api/loeschen/zaehlvorschau',json={'name':'sensor.test','vor_ts':100})
+            self.assertEqual(response.status,502)
+            self.assertNotIn('sensitive-test-token',await response.text())
+
     async def asyncSetUp(self):
         self.tmp=tempfile.TemporaryDirectory()
         self.base=Path(self.tmp.name)

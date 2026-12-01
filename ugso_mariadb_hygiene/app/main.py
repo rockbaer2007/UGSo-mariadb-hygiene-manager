@@ -339,7 +339,7 @@ if IM_ADDON and os.environ.get("DBH_ERLAUBT"):
 
 # Punkt 164 (0.5.4): Name und Version dieser App (vom Supervisor; ohne Supervisor aus DBH_APP_NAME/DBH_APP_VERSION) –
 # die Oberfläche zeigt damit, ob sie zur stabilen App oder zur Beta gehört
-APP = {"name": os.environ.get("DBH_APP_NAME", "UGSo MariaDB Hygiene Manager"), "version": os.environ.get("DBH_APP_VERSION", "0.1.8")}
+APP = {"name": os.environ.get("DBH_APP_NAME", "UGSo MariaDB Hygiene Manager"), "version": os.environ.get("DBH_APP_VERSION", "0.1.9")}
 SCHLUESSEL = {"wert": None}     # Zugang der Integration (Punkt 62), beim Start aus /data gelesen bzw. erzeugt
 
 
@@ -1325,6 +1325,27 @@ async def loesch_plan(request):
     return web.json_response(p)
 
 
+async def loesch_zaehlvorschau(request):
+    """Explicit, bounded short-term preview; never start the deletion worker."""
+    try:
+        data = await request.json()
+    except (ValueError,TypeError):
+        return web.json_response({'fehler':'Ungültige JSON-Auswahl.'},status=400)
+    if not isinstance(data,dict) or set(data) != {'name','vor_ts'}:
+        return web.json_response({'fehler':'Nur name und vor_ts sind für die Zählvorschau erlaubt.'},status=400)
+    if Z.job or Z.lauf:
+        return web.json_response({'fehler':'Zählvorschau wartet, bis der laufende Job beendet ist.'},status=409)
+    try:
+        result = await asyncio.to_thread(loeschen.zaehlvorschau_kurz,
+            data['name'],data['vor_ts'],os.environ.get('SUPERVISOR_TOKEN'))
+    except loeschen.LoeschFehler as exc:
+        return web.json_response({'fehler':str(exc)},status=409)
+    except Exception:
+        # Do not expose headers, credentials, connection details or request bodies.
+        return web.json_response({'fehler':'Zählvorschau fehlgeschlagen; kein Löschlauf gestartet.'},status=502)
+    return web.json_response(result)
+
+
 async def loesch_start(request):
     body = await request.json()
     p = await _loesch_plan(body.get("regel") or None, bool(body.get("ausnahme")))
@@ -1961,6 +1982,7 @@ def erstelle_app():
         web.post("/api/regeln/import", regeln_import),
         web.get("/api/lts_ohne_entitaet", lts_ohne),
         web.get("/api/loeschen/plan", loesch_plan),
+        web.post("/api/loeschen/zaehlvorschau", loesch_zaehlvorschau),
         web.post("/api/loeschen/start", loesch_start),
         web.post("/api/loeschen/abbrechen", loesch_abbrechen),
         web.get("/api/loeschen/protokoll", loesch_protokoll),

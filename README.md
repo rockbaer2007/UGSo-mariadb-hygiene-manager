@@ -4,6 +4,12 @@ MariaDB support and a multilingual UGSo interface for the Home Assistant Recorde
 Fork of [RS DB Hygiene Manager](https://github.com/Raketenschnecke/rs-db-hygiene-manager)
 by Andreas Felsch. The original [MIT license and copyright](LICENSE) are retained.
 
+**Local build 0.1.9:** a read-only App-to-Recorder count preview for one short-term
+statistic and past cutoff is implemented as an Ingress backend API. Write options
+are rejected; no deletion worker starts. 101 Python tests passed, including the
+actual task and SQLAlchemy adapter on synthetic local MariaDB. No UI button yet,
+no update on .197 and no further deletion. [Test report](docs/APP_COUNT_PREVIEW_TESTS.md).
+
 **0.1.8:** the PyMySQL cleanup warning is fixed and covered by real local
 MariaDB regression tests. 88 Python tests and nine UI tests passed; the optional
 preview test was skipped. Installed on .197: five successful connection checks,

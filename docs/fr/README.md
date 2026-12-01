@@ -3,6 +3,13 @@
 Fork indépendant de [RS DB Hygiene Manager](https://github.com/Raketenschnecke/rs-db-hygiene-manager)
 d’Andreas Felsch. La [licence MIT et les droits d’auteur](../../LICENSE) sont conservés.
 
+**Version locale 0.1.9 :** prévisualisation App-Recorder en lecture seule pour une
+statistique courte et une limite passée, via API backend Ingress. Options d’écriture
+refusées, aucun traitement de suppression lancé. 101 tests Python réussis, avec le
+véritable code de tâche Recorder et l’adaptateur SQLAlchemy sur MariaDB locale
+artificielle. Aucun nouveau bouton, aucune mise à jour sur .197 ni suppression
+supplémentaire. [Rapport](../APP_COUNT_PREVIEW_TESTS.md).
+
 **0.1.8 :** avertissement PyMySQL à la fermeture corrigé et testé
 avec MariaDB locale réelle. 88 tests Python et neuf tests d’interface réussis ;
 test de prévisualisation facultatif ignoré. Options et format des points de reprise

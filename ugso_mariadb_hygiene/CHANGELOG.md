@@ -1,5 +1,12 @@
 # Changelog
 
+## UGSo 0.1.9 – Reine Zählvorschau aus der App
+
+- Neue Ingress-Backend-Schnittstelle für genau eine Kurzzeit-Statistik und vergangene Zeitgrenze. Nur Zählmodus, kein Lösch-Worker, keine Metadatenbereinigung.
+- Schreiboptionen, Muster, ungültige Grenzen, laufende Jobs, inaktive Dienste und widersprüchliche Antworten abweisen. Keine automatische Wiederholung oder Zugangsdaten in Fehlermeldungen.
+- App-Dispatcher mit tatsächlichem Recorder-Aufgabencode und SQLAlchemy-Adapter gegen künstliche lokale MariaDB geprüft: Daten und Caches unverändert.
+- 101 Python-Tests bestanden. Noch kein neuer Oberflächenknopf; nur lokal vorbereitet, .197 heute nicht verändert, keine weitere Löschung oder Veröffentlichung.
+
 ## UGSo 0.1.8 – Verbindung sauber schließen
 
 - Gesondert freigegebener Einzeltest auf .197: HA/MariaDB/App frisch gesichert, Integration installiert, Recorder-Vorschau 192/0, genau eine alte Kurzzeit-Testzeile entfernt, Rest 191. Vergleichswerte erhalten; Integration danach deaktiviert, Dienste entfernt, Einstellungen unverändert. Keine Freigabe für allgemeine Löschläufe.
