@@ -34,6 +34,50 @@ async function setup() {
   return window;
 }
 
+test('database notices and actual start dialogs follow backend and locale without starting jobs',async()=>{
+  const window=await setup();
+  try {
+    const inline=[...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)]
+      .map(m=>m[1]).find(s=>s.includes('async function pruefe()'));
+    const nodes=parse(inline,{ecmaVersion:'latest'}).body;
+    const handlers=['#btnAnalyse','#btnAttribut'].map(id=>{
+      const node=nodes.find(n=>n.type==='ExpressionStatement' && n.expression.type==='AssignmentExpression' &&
+        n.expression.left.property?.name==='onclick' && n.expression.left.object.arguments?.[0]?.value===id);
+      assert.ok(node,id);return inline.slice(node.start,node.end);
+    });
+    window.messages=[];
+    window.eval('const $=s=>document.querySelector(s); const S={status:{}}; const standDaten=()=>null; '+
+      'async function frage(title,message){window.messages.push(message);return false;} '+
+      'function starteJob(){throw Error("No analysis may start in this UI test");} '+handlers.join('\n'));
+    const root=window.document;
+    const languages={de:[/Datei/,/fünf Sekunden/,/gelten hier nicht/],en:[/file/,/five seconds/,/do not apply/],fr:[/fichier/,/cinq secondes/,/ne s’appliquent pas/]};
+    for (const [locale,[file,limit,notApplicable]] of Object.entries(languages)) {
+      root.querySelector(`[data-locale="${locale}"]`).click();await new Promise(r=>setTimeout(r,90));
+      window.UGSo.setDatabaseType('sqlite');
+      assert.match(root.querySelector('#databaseNotice').textContent,/^SQLite\s*:/u);
+      assert.match(root.querySelector('#databaseNotice').textContent,file);
+      await root.querySelector('#btnAnalyse').onclick();await new Promise(r=>setTimeout(r,60));
+      // The helper supplies source strings to the existing translated dialog renderer.
+      assert.match(window.UGSo.t(window.messages.at(-1)),notApplicable);
+      assert.doesNotMatch(window.UGSo.t(window.messages.at(-1)),limit);
+      await root.querySelector('#btnAttribut').onclick();
+      assert.match(window.UGSo.t(window.messages.at(-1)),notApplicable);
+      assert.doesNotMatch(window.messages.at(-1),/500/);
+      window.UGSo.setDatabaseType('mariadb');
+      assert.match(root.querySelector('#databaseNotice').textContent,/^MariaDB\s*:/u);
+      await root.querySelector('#btnAnalyse').onclick();
+      assert.match(window.UGSo.t(window.messages.at(-1)),limit);
+      await root.querySelector('#btnAttribut').onclick();assert.match(window.messages.at(-1),/500/);
+      window.UGSo.setDatabaseType(undefined);
+      assert.doesNotMatch(root.querySelector('#databaseNotice').textContent,/MariaDB|SQLite/);
+      await root.querySelector('#btnAnalyse').onclick();assert.doesNotMatch(window.messages.at(-1),/MariaDB|SQLite|fünf Sekunden/);
+    }
+    window.UGSo.setDatabaseType('sqlite');
+    root.querySelector('[data-locale="de"]').click();await new Promise(r=>setTimeout(r,90));
+    assert.match(root.querySelector('#databaseNotice').textContent,/SQLite: Die Recorder-Datei/);
+  }finally{await window.happyDOM.abort();}
+});
+
 test('language buttons translate views and preserve source entity identifiers',async()=>{
   const window=await setup();
   try {

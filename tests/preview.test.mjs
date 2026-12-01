@@ -27,6 +27,14 @@ test('complete inherited UI loads synthetic analysis, charts, tables and all thr
     await new Promise(r=>setTimeout(r,1200));
     assert.ok(window.document.querySelector('#dashKopf').textContent.includes('Entitäten'));
     assert.ok(window.document.querySelector('#dpTab').textContent.includes('states'));
+    assert.match(window.document.querySelector('#databaseNotice').textContent,/^SQLite:/);
+    window.document.querySelector('#btnAnalyse').click();await new Promise(r=>setTimeout(r,100));
+    const dialog=window.document.querySelector('dialog#frage');
+    assert.ok(dialog?.open,'analysis confirmation visible');
+    assert.match(dialog.textContent,/MariaDB-Abfragezeitlimits und -Pausen gelten hier nicht/);
+    assert.doesNotMatch(dialog.textContent,/fünf Sekunden je SQL-Abfrage/);
+    const cancel=[...dialog.querySelectorAll('button')].find(b=>b.textContent==='Abbrechen');
+    assert.ok(cancel);cancel.click();
     for (const tab of ['ana','ent','events','opt','regeln','probe','hilfe','dash']) {
       window.document.querySelector(`[data-tab="${tab}"]`).click();
       await new Promise(r=>setTimeout(r,150));

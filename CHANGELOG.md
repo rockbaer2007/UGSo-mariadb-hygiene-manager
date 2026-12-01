@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.12 – Backend-specific notices – 2026-12-01
+
+- Render the notice from the configured database type in the existing status response; neutral text until the type is known. No new request or credential exposure.
+- SQLite analysis confirmation no longer claims MariaDB's SQL timeouts/pauses, and the attribute dialog no longer promises resumable MariaDB pages. MariaDB retains its documented limits. DE/EN/FR, including backend/locale changes.
+- All 112 Python tests passed with isolated real MariaDB, including dump restoration; all 15 UI tests passed with the synthetic SQLite HTTP preview. Existing settings, database operations and cache formats unchanged.
+- Local update and collection package prepared only. HA .193 still has the verified 0.1.11; publication and upstream message remain on hold.
+
 ## 0.1.11 – Distinguish login from missing Recorder schema – 2026-12-01
 
 - Release preparation remains local at the user's request; publish through the UGSo HA Apps collection only after the pending SQLite live check and renewed approval. Upstream message drafted, not sent.

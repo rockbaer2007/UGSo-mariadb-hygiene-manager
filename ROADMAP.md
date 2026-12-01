@@ -14,8 +14,10 @@
 - .193: SQLite-Verbindung, Hauptanalyse (0,4 s; 97.208 Zustände, 507 Entitäten),
   Diagramme, Tabellen und Sprachwechsel erfolgreich geprüft. Vollsicherung
   1ce26637, Recorder-Konfiguration erhalten, keine Löschung oder Löschintegration.
-- Offen: backendabhängigen Hinweisstreifen und Analyse-Startdialog für SQLite
-  korrigieren; SQLite-Attribut-/Löschprüfung separat. Veröffentlichung weiter gesperrt.
+- Lokal 0.1.12: backendabhängiger Hinweisstreifen und Analyse-/Attributdialog
+  DE/EN/FR umgesetzt; 112 Python- und 15 UI-Tests erfolgreich, ZIP vorbereitet.
+- Offen: optionaler HA-Nachtest der 0.1.12-Texte; SQLite-Attribut-/Löschprüfung
+  separat. .193 bleibt 0.1.11, Veröffentlichung und Nachricht weiter gesperrt.
 - [Freigabe-/Prüfstand](docs/RELEASE_0.1.11.md) und
   [noch nicht gesendeter Nachrichtentwurf](docs/UPSTREAM_MESSAGE_DRAFT.de.md).
 - Historische Sitzungsnotizen unten sind keine offenen aktuellen Aufträge.
