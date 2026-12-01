@@ -1,5 +1,22 @@
 # UGSo MariaDB Hygiene Manager – Roadmap
 
+## Veröffentlichung vorbereitet – wartet auf SQLite-Live-Prüfung
+
+- Nutzer hat Veröffentlichung und Nachricht an Raketenschnecke ausdrücklich
+  zurückgestellt. Kein Push, Tag, Release oder Versand bis zu neuer Freigabe.
+- Verbindliches Veröffentlichungsziel: UGSo-Sammelrepo `ugso-ha-mqtt-addons`.
+  Das eigene Fork-Repo bleibt Quell-/Entwicklungsrepo; keinen zusätzlichen
+  App-Repository-Eintrag als primären Installationsweg bewerben.
+- README DE/EN/FR trennt MariaDB-Live-Prüfung von SQLite-Lesepfad und nennt
+  Lastmaßnahmen, Messgrenzen, Attribution und getrennte App-Installationen.
+- Frisch lokal: 112 Python-Tests mit echter MariaDB und alle 14 UI-/DOM-Tests
+  einschließlich künstlicher SQLite-HTTP-Vorschau erfolgreich.
+- .193 wird vom Nutzer gestartet. Erst nach Bereitschaftsmeldung frisch sichern
+  und SQLite-Verbindung, Analyse und Oberfläche prüfen; keine Löschung.
+- [Freigabe-/Prüfstand](docs/RELEASE_0.1.11.md) und
+  [noch nicht gesendeter Nachrichtentwurf](docs/UPSTREAM_MESSAGE_DRAFT.de.md).
+- Historische Sitzungsnotizen unten sind keine offenen aktuellen Aufträge.
+
 ## Wiederaufnahme – 01.12.2026
 
 - **Abgeschlossen: .177 Recorder mit erhaltener Historie an MariaDB angebunden.**

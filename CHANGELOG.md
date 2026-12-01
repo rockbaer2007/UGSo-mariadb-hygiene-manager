@@ -2,6 +2,9 @@
 
 ## 0.1.11 – Distinguish login from missing Recorder schema – 2026-12-01
 
+- Release preparation remains local at the user's request; publish through the UGSo HA Apps collection only after the pending SQLite live check and renewed approval. Upstream message drafted, not sent.
+- Fresh local verification: all 112 Python tests passed with real MariaDB, including dump restoration; all 14 UI tests passed with the synthetic SQLite HTTP preview. App 0.1.11 also verified on .197: settings and boot preserved, connection/schema 53 successful, DE/EN/FR checked, deletion integration disabled at test completion.
+
 - Pi 5 .177: qualified history-preserving Recorder migration to MariaDB 11.8.9, all 13 tables and historical values verified before/after restart, original SQLite retained. Read-only App analysis completed in 29.8 seconds; DE/EN/FR checked, test integration disabled afterwards, three full backups retained. Administrative one-shot workflow, not an automatic App migration feature.
 
 - Successful connections to a fresh or incomplete database now report a missing Recorder schema instead of suggesting a wrong password. Missing schema-version rows are handled separately from authentication/transport failures.
