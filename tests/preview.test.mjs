@@ -42,6 +42,10 @@ test('complete inherited UI loads synthetic analysis, charts, tables and all thr
     }
     window.document.querySelector('[data-locale="en"]').click();await new Promise(r=>setTimeout(r,250));
     assert.equal(window.document.querySelector('[data-tab="ent"]').textContent,'Entities');
+    window.document.querySelector('#btnAnalyse').click();await new Promise(r=>setTimeout(r,120));
+    assert.match(window.document.querySelector('#frageText').textContent,/Attributes require separate permission\./);
+    assert.doesNotMatch(window.document.querySelector('#frageText').textContent,/Attributess/);
+    window.document.querySelector('#frageNein').click();
     window.document.querySelector('[data-locale="fr"]').click();await new Promise(r=>setTimeout(r,250));
     assert.equal(window.document.querySelector('[data-tab="ent"]').textContent,'Entités');
     assert.deepEqual(errors,[]);

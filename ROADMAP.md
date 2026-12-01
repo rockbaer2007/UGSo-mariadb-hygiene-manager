@@ -1,9 +1,10 @@
 # UGSo MariaDB Hygiene Manager – Roadmap
 
-## Veröffentlichung vorbereitet – SQLite-Lesetest bestanden, Freigabe offen
+## Veröffentlichung 0.1.13 – Freigabe am 01.12.2026 erteilt
 
-- Nutzer hat Veröffentlichung und Nachricht an Raketenschnecke ausdrücklich
-  zurückgestellt. Kein Push, Tag, Release oder Versand bis zu neuer Freigabe.
+- Nutzer hat Korrektur des Übersetzungsfehlers, Veröffentlichung, Doku und Nachricht
+  an Raketenschnecke ausdrücklich freigegeben. Grundlegende Entwicklung im Original
+  verorten; UGSo hat erweitert und angepasst. Keine HA-Installation daraus ableiten.
 - Verbindliches Veröffentlichungsziel: UGSo-Sammelrepo `ugso-ha-mqtt-addons`.
   Das eigene Fork-Repo bleibt Quell-/Entwicklungsrepo; keinen zusätzlichen
   App-Repository-Eintrag als primären Installationsweg bewerben.
@@ -18,9 +19,10 @@
   DE/EN/FR umgesetzt; 112 Python- und 15 UI-Tests erfolgreich, ZIP vorbereitet.
 - 0.1.12 vom Benutzer auf .193 installiert; SQLite-Verbindung und neue Hinweise/
   Hauptanalyse-Dialoge DE/EN/FR erfolgreich geprüft, ohne neuen Job. Freigaben aus.
-- Offen: kleiner englischer Pluralfehler „Attributess“ in zusammengesetzter
-  Dialogübersetzung; SQLite-Attribut-/Löschprüfung separat. Veröffentlichung und
-  Nachricht weiter gesperrt.
+- In 0.1.13 geschützt übersetzte Fragmente nicht erneut ersetzen; englischer Fehler
+  „Attributess“ lokal korrigiert, alle 112 Python- und 16 UI-Tests erfolgreich.
+- Noch auszuführen: freigegebene Veröffentlichung und Doku-Auslieferung/CI sowie
+  Nachricht. SQLite-Attribut-/Löschprüfung bleibt separat, 0.1.13 noch nicht auf HA.
 - [Freigabe-/Prüfstand](docs/RELEASE_0.1.11.md) und
   [noch nicht gesendeter Nachrichtentwurf](docs/UPSTREAM_MESSAGE_DRAFT.de.md).
 - Historische Sitzungsnotizen unten sind keine offenen aktuellen Aufträge.

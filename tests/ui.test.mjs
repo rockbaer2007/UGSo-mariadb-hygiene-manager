@@ -111,6 +111,28 @@ test('manual theme and language preferences are stored independently',async()=>{
   } finally { await window.happyDOM.abort(); }
 });
 
+test('composed English dialogs never retranslate inserted Attributes fragments',async()=>{
+  const window=await setup();
+  try {
+    window.document.querySelector('[data-locale="en"]').click();await new Promise(r=>setTimeout(r,90));
+    for (const backend of ['sqlite','mariadb']) {
+      window.UGSo.setDatabaseType(backend);
+      const source='Liest Kennzahlen ein. '+window.UGSo.analysisStartText()+' Bisheriger Stand: sensor.ugso_test · 33.25 W';
+      const div=window.document.createElement('div');div.textContent=source;window.document.body.append(div);
+      await new Promise(r=>setTimeout(r,90));
+      assert.match(div.textContent,/Attributes require separate permission\./);
+      assert.doesNotMatch(div.textContent,/Attributess/);
+      assert.match(div.textContent,/sensor\.ugso_test · 33\.25 W/);
+      window.document.querySelector('[data-locale="de"]').click();await new Promise(r=>setTimeout(r,70));
+      assert.equal(div.textContent,source);
+      window.document.querySelector('[data-locale="en"]').click();await new Promise(r=>setTimeout(r,90));
+      assert.match(div.textContent,/Attributes require separate permission\./);
+      assert.doesNotMatch(div.textContent,/Attributess/);
+      div.remove();
+    }
+  }finally{await window.happyDOM.abort();}
+});
+
 test('newly rendered text and dialogs follow the chosen language; input values stay unchanged',async()=>{
   const window=await setup();
   try {

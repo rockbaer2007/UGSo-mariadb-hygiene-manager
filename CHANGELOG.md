@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.13 – Translation fix and first collection release – 2026-12-01
+
+- Protect inserted translations from later fragment replacements, correcting English “Attributess” in composed dialogs while retaining original text for language switches. Regression coverage in actual rendered dialogs and both backend prompts.
+- All 112 Python tests passed with isolated real MariaDB; all 16 UI tests passed, including full synthetic SQLite HTTP preview. Version 0.1.13 is locally tested; HA database analysis was verified with 0.1.11 and updated notices with 0.1.12.
+- Prominently credit Andreas Felsch / Raketenschnecke with fundamental design and original development. UGSo provides extensions and adaptations of RS DB Hygiene Manager under the original MIT attribution.
+- Publish via the UGSo HA Apps collection, with ZIP and DE/EN/FR documentation. Explicitly document that local-to-repository App replacement requires deliberate settings/rule/data transfer; ordinary same-App updates retain data.
+
 ## 0.1.12 – Backend-specific notices – 2026-12-01
 
 - Render the notice from the configured database type in the existing status response; neutral text until the type is known. No new request or credential exposure.
