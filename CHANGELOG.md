@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.14 — Bounded, resumable MariaDB main analysis — 2026-12-01
+
+- Replace full-table grouping of states, both statistics tables and events with indexed primary-key pages of at most 5,000 rows. Persist page aggregates and cursors together in an App-only checkpoint; retain the complete cache until successful publication.
+- Preserve SQL timeout (five seconds), adaptive pauses and cooperative three-minute budget. Resume incomplete scans on the next explicit analysis start, reduce the next page size after error 1969, exclude later inserts by initial upper IDs, and reset completed/expired/different-source checkpoints.
+- Reuse event counts in the structure view; page counts of large attribute/event payload tables, and limit column/attribute-length samples to 500 rows. Mark attribute-length samples and bytes explicitly in DE/EN/FR. SQLite grouping is retained.
+- No changes to App settings, credential storage, rules or deletion permissions. This release has not been installed or run on HA; qualification uses isolated local data.
+- Fresh verification: 119 Python and 17 UI tests passed, including real local MariaDB and synthetic SQLite preview. The bounded main analysis plus structure view completed 280,000 additional synthetic rows in 75.55 seconds with the five-second SQL timeout active; independent daily counts match.
+
 ## 0.1.13 – Translation fix and first collection release – 2026-12-01
 
 - Protect inserted translations from later fragment replacements, correcting English “Attributess” in composed dialogs while retaining original text for language switches. Regression coverage in actual rendered dialogs and both backend prompts.

@@ -1,5 +1,16 @@
 # UGSo MariaDB Hygiene Manager – Roadmap
 
+## Update 0.1.14 — 01.12.2026
+
+- Repo-App 0.1.13 auf .197 lesend geprüft: Verbindung/Schema korrekt, Regelimport
+  mit 11 Regeln erfolgreich. Hauptanalyse-GROUP-BY überschritt SQL-Limit 1969.
+- Korrektur 0.1.14: begrenzte ID-Pakete und lokale atomare Prüfpunkte der Hauptanalyse,
+  Struktur-Folgeabfragen begrenzt, Abbruch/Wiederaufnahme und Cache-Erhalt geprüft.
+- 119 Python- und 17 UI-Tests erfolgreich; 280.000 zusätzliche künstliche Zeilen
+  mit echter lokaler MariaDB in 75,55 Sekunden, identische Tageszahlen.
+- [Prüfbericht](docs/RELEASE_0.1.14.md). HA bleibt unverändert; echte HA-Prüfung
+  des neuen Hauptanalysepfads noch offen. Kein Recorder gelöscht.
+
 ## Veröffentlichung 0.1.13 – am 01.12.2026 veröffentlicht
 
 - Nutzer hat Korrektur des Übersetzungsfehlers, Veröffentlichung, Doku und Nachricht

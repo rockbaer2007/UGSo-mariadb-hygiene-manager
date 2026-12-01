@@ -9,6 +9,25 @@ const html = fs.readFileSync(base + 'index.html','utf8');
 const shell = fs.readFileSync(base + 'ugso.js','utf8');
 const bundles = Object.fromEntries(['de','en','fr'].map(l => [l,JSON.parse(fs.readFileSync(base+`i18n/${l}.json`,'utf8'))]));
 
+test('MariaDB attribute sample is labelled as a sample in all locales',async()=>{
+  const window=await setup();
+  try {
+    const inline=[...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)]
+      .map(m=>m[1]).find(s=>s.includes('function dashKarten('));
+    const node=parse(inline,{ecmaVersion:'latest'}).body.find(n=>n.type==='FunctionDeclaration' && n.id.name==='dashKarten');
+    window.eval('const D_ZWEIG={}; const esc=String,zahl=String,mb=String,dMio=String,dDatum=String,dProz=String; '+inline.slice(node.start,node.end));
+    const container=window.document.createElement('div');window.document.body.append(container);
+    for (const [locale,expected] of [['de',/Stichprobe/],['en',/Sample/],['fr',/Échantillon/]]) {
+      window.document.querySelector(`[data-locale="${locale}"]`).click();await new Promise(r=>setTimeout(r,80));
+      container.innerHTML=window.eval('dashKarten({details:{attr_laenge:[33,100],attr_laenge_geschaetzt:true}})');
+      await new Promise(r=>setTimeout(r,90));
+      const card=container.querySelectorAll('.d-karte')[2].textContent;
+      assert.match(card,expected);assert.match(card,/500/);assert.match(card,/33/);assert.match(card,/100/);
+      assert.doesNotMatch(card,/Zeichen/);
+    }
+  }finally{await window.happyDOM.abort();}
+});
+
 test('all inherited views and chart renderers remain available', () => {
   for (const key of ['dash','ana','ent','events','lts','opt','regeln','loeschen','protokoll','probe','hilfe']) assert.ok(html.includes(`data-tab="${key}"`),key);
   for (const key of ['dashDiagramm','dashPlatz','dashKarten','prognose','dashRing']) assert.ok(html.toLowerCase().includes(key.toLowerCase()),key);

@@ -102,6 +102,55 @@ class SQLiteTests(unittest.TestCase):
 
 @unittest.skipUnless(os.environ.get('UGSO_TEST_MARIADB_PORT'), 'local MariaDB not configured')
 class MariaDBTests(unittest.TestCase):
+    def test_paged_main_cache_matches_sqlite_with_real_mariadb(self):
+        import haupt_scan
+        import lastschutz
+        from fixtures import TABLES
+        reference = str(Path(self.temp.name)/'main-page-reference.db')
+        with closing(sqlite3.connect(reference)) as con:
+            seed(con)
+            for table in TABLES:
+                with self.admin.cursor() as cur:
+                    cur.execute('SELECT * FROM ' + table)
+                    rows = cur.fetchall()
+                con.execute('DELETE FROM ' + table)
+                if rows:
+                    converted = [tuple(v.isoformat(sep=' ') if isinstance(v, datetime) else v for v in row) for row in rows]
+                    con.executemany('INSERT INTO ' + table + ' VALUES (' + ','.join('?'*len(rows[0])) + ')', converted)
+            con.commit()
+        target = str(Path(self.temp.name)/'main-page-maria.db')
+        local = str(Path(self.temp.name)/'main-page-sqlite.db')
+        queries = []
+        execute = datenbank.MariaDB.execute
+        def capture(db, sql, params=()):
+            queries.append(sql)
+            return execute(db, sql, params)
+        with patch.object(haupt_scan, 'BLOCK', 2), patch.object(datenbank.MariaDB, 'execute', capture):
+            calls = 0
+            def stop():
+                nonlocal calls
+                calls += 1
+                if calls == 4:
+                    raise lastschutz.AnalyseGestoppt('test pause')
+            Path(target).write_bytes(b'old main cache')
+            with patch.object(haupt_scan, 'pruefen', side_effect=stop):
+                with self.assertRaises(lastschutz.AnalyseGestoppt):
+                    analyse.analyse('mariadb', target, [], set(), set(), 10)
+            self.assertEqual(Path(target).read_bytes(), b'old main cache')
+            analyse.analyse('mariadb', target, [], set(), set(), 10,
+                            struktur_pfad=str(Path(self.temp.name)/'main-page-structure.db'))
+        analyse.analyse(reference, local, [], set(), set(), 10)
+        for table in ('entitaet','st_tage','lts_tage','kurz_tage','ev_tage','lts_ohne_entitaet'):
+            with closing(sqlite3.connect(target)) as m, closing(sqlite3.connect(local)) as s:
+                self.assertEqual(m.execute('SELECT * FROM '+table+' ORDER BY 1,2').fetchall(),
+                                 s.execute('SELECT * FROM '+table+' ORDER BY 1,2').fetchall(), table)
+        with closing(sqlite3.connect(target+'.haupt.scan')) as checkpoint:
+            self.assertEqual(dict(checkpoint.execute('SELECT key,value FROM scan'))['complete'], '1')
+        for sql in queries:
+            for table in ('states','statistics','statistics_short_term','events'):
+                if f' FROM {table} GROUP BY' in sql:
+                    self.fail('Unbounded Recorder grouping: '+sql)
+
     def test_stream_cleanup_does_not_read_closed_socket(self):
         failures = []
         with patch.object(sys, 'unraisablehook', failures.append):
