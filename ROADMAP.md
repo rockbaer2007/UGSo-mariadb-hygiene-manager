@@ -1,6 +1,6 @@
 # UGSo MariaDB Hygiene Manager – Roadmap
 
-## Veröffentlichung vorbereitet – wartet auf SQLite-Live-Prüfung
+## Veröffentlichung vorbereitet – SQLite-Lesetest bestanden, Freigabe offen
 
 - Nutzer hat Veröffentlichung und Nachricht an Raketenschnecke ausdrücklich
   zurückgestellt. Kein Push, Tag, Release oder Versand bis zu neuer Freigabe.
@@ -11,8 +11,11 @@
   Lastmaßnahmen, Messgrenzen, Attribution und getrennte App-Installationen.
 - Frisch lokal: 112 Python-Tests mit echter MariaDB und alle 14 UI-/DOM-Tests
   einschließlich künstlicher SQLite-HTTP-Vorschau erfolgreich.
-- .193 wird vom Nutzer gestartet. Erst nach Bereitschaftsmeldung frisch sichern
-  und SQLite-Verbindung, Analyse und Oberfläche prüfen; keine Löschung.
+- .193: SQLite-Verbindung, Hauptanalyse (0,4 s; 97.208 Zustände, 507 Entitäten),
+  Diagramme, Tabellen und Sprachwechsel erfolgreich geprüft. Vollsicherung
+  1ce26637, Recorder-Konfiguration erhalten, keine Löschung oder Löschintegration.
+- Offen: backendabhängigen Hinweisstreifen und Analyse-Startdialog für SQLite
+  korrigieren; SQLite-Attribut-/Löschprüfung separat. Veröffentlichung weiter gesperrt.
 - [Freigabe-/Prüfstand](docs/RELEASE_0.1.11.md) und
   [noch nicht gesendeter Nachrichtentwurf](docs/UPSTREAM_MESSAGE_DRAFT.de.md).
 - Historische Sitzungsnotizen unten sind keine offenen aktuellen Aufträge.
